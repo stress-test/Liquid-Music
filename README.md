@@ -1,37 +1,38 @@
-# Cadenza Drip 2.0.0 cho Mochy
+# Cadenza Drip 2.1.0 cho Mochy
 
-**[Tải Cadenza-Drip-2.0.0-NhatNe.mochyymodule.zip](https://github.com/stress-test/Liquid-Music/raw/refs/heads/main/Cadenza-Drip-2.0.0-NhatNe.mochyymodule.zip)** · 1,31 MiB
+**[Tải Cadenza-Drip-2.1.0-NhatNe.mochyymodule.zip](https://github.com/stress-test/Liquid-Music/raw/refs/heads/main/Cadenza-Drip-2.1.0-NhatNe.mochyymodule.zip)** · 1.018 KiB · NhatNe
 
-Cadenza Drip của NhatNe dùng nền đen, chữ Y2K mạ chrome và biểu tượng kim cương. Ảnh bìa xoay trong vành CD bạc khi phát nhạc. Bạn có thể kéo thanh mini lên, đổi hướng giữa chừng và vuốt xuống để thu nhỏ.
+Trang chủ đặt ảnh tuyển tập và các bài vừa nghe lên trước. Trên màn hình phát, chữ C mạ chrome nằm phía trên đĩa bạc. Ảnh bìa của bài đang phát xoay ở giữa đĩa. Các nút phát, tạm dừng và chuyển bài dùng ánh bạc nhẹ. Thanh tua nằm dưới hàng nút để khi kéo lên, nút phát không đi ngang qua sóng âm.
 
-## Cài trên điện thoại
+## Cài đặt và nâng cấp
 
-1. Tải tệp ZIP ở đầu trang và giữ nguyên đuôi tệp. Đừng giải nén.
-2. Trong Mochy, vào **Settings → Module Manager → Add modules → Add from a file** rồi chọn ZIP.
-3. Tắt PearMochy và Cadenza 1.x nếu đang dùng. Mở **Cadenza Drip** rồi bật **Enable**. Nếu trình phát vẫn là kiểu cũ, vào **Cài đặt → Cadenza Drip** và chọn dùng trình phát này.
-4. Trong mục **Kéo trình phát**, bật **Open with your finger**, **Swipe down anywhere to close** và **High refresh rate**. Các tùy chọn này là cài đặt chung của Mochy.
+1. Tải tệp ZIP ở đầu trang và giữ nguyên tệp, không giải nén.
+2. Trong Mochy, vào **Settings → Module Manager → Add modules → Add from a file** và chọn tệp ZIP.
+3. Tắt PearMochy và Cadenza 1.x nếu đang bật. Chọn **Cadenza Drip → Enable**. Nếu Mochy vẫn hiện trình phát cũ, vào **Cài đặt → Cadenza Drip** rồi chọn dùng trình phát này.
+4. Trong mục **Kéo trình phát**, bật **Open with your finger**, **Swipe down anywhere to close** và **High refresh rate**. Các tùy chọn này áp dụng cho cả ứng dụng.
 
-Bản Drip dùng mã riêng `nhatne_cadenza_drip` để tránh nhận lại bố cục hoặc màu đã lưu ở bản 1.x. Bạn có thể giữ bản cũ trên máy và chỉ bật một giao diện mỗi lần.
+Bản 2.1 dùng cùng mã `nhatne_cadenza_drip` với bản 2.0. Nếu Mochy giữ lại lựa chọn trước đây, bạn có thể vào **Cài đặt → Cadenza Drip → Danh sách trang chủ** và chọn **Nghe gần đây**. Hai bản Drip dùng chung vị trí cài đặt.
 
-## Thử ngay
+## Dùng thử
 
-- Chạm logo **Cadenza** ở trang chủ để mở thống kê và cài đặt âm thanh. Dùng các thẻ bên dưới mục **Nghe lại** để đổi giữa các bài nghe nhiều, yêu thích và hàng đợi.
-- Trên thanh điều hướng, chọn ngôi sao để về trang chủ, quỹ đạo để khám phá, sóng phát thanh để mở **Drip FM** hoặc kệ đĩa để vào thư viện. Nút tìm kiếm nằm riêng bên phải.
-- Trong **Drip FM**, chạm một trong sáu thẻ để tìm nhạc theo thể loại. Nút **Tạo radio từ bài đang phát** dùng tính năng radio của Mochy.
-- Kéo thanh mini lên để mở đĩa. Chạm kim cương để lưu bài, tên nghệ sĩ để mở trang nghệ sĩ hoặc biểu tượng đĩa nhỏ để xem thông tin luồng nhạc. Chọn micrô để xem lời và nút cuối thanh kính để xem hàng đợi.
-- Vuốt xuống từ màn hình phát để thu nhỏ. Nếu thanh mini đã thu gọn, tiếp tục vuốt xuống có thể dừng nhạc và xóa hàng đợi theo cài đặt Mochy.
+- Chạm **After Hours** để tìm nhạc R&B. Mở **Radio** để chọn thể loại hoặc tạo đài từ bài đang phát.
+- Kéo thanh mini lên để mở trình phát. Bạn có thể đổi hướng khi đang kéo và vuốt xuống để thu nhỏ. Vuốt xuống thêm khi thanh mini đã thu gọn có thể dừng nhạc và xóa hàng đợi theo cài đặt Mochy.
+- Chạm chữ **C** để vào **Góc của bạn**, trái tim để lưu bài, tên nghệ sĩ để mở trang nghệ sĩ và sóng âm giữa hai mốc thời gian để xem thông tin bản phát.
+- Chọn **CD tĩnh** nếu muốn bìa đứng yên hoặc **Ảnh bìa** nếu muốn bìa vuông. Trong mục **Liquid Glass**, chọn **Nhẹ**, **Mượt** hoặc **Nét** tùy thiết bị.
 
-## Hiệu ứng và thiết bị
+## Chất liệu và hiệu năng
 
-Gói hướng tới [Mochy Music](https://github.com/The-Mochy-Projects/Mochy-Music) 10.6.7 trên Android 13 trở lên. Đây là module giao diện. Mochy quản lý nguồn nhạc, cử chỉ và nhịp khung hình.
+Module dành cho [Mochy Music](https://github.com/The-Mochy-Projects/Mochy-Music) 10.6.7 trên Android 13 trở lên. Mochy quản lý phát nhạc, thao tác kéo và nhịp khung hình.
 
-- Chọn **CD tĩnh** để dừng xoay bìa hoặc **Ảnh bìa** để xem bìa vuông. Kiểu mặc định là CD xoay.
-- Trong **Liquid Glass**, chọn **Mượt** để cân bằng chất lượng và mức tải. **Nhẹ** giảm hiệu ứng tách màu. **Nét** lấy thêm mẫu ở viền.
-- Kính lấy mẫu từ nội dung bên dưới. Trong lúc mở thanh mini, nền trình phát che dần lớp kính ở khoảng 18% quãng kéo đầu tiên. Lớp kính hiện lại khi thu nhỏ. Mochy có thể dùng kính mờ dự phòng nếu thiết bị thiếu hỗ trợ.
-- Tần số 120 Hz phụ thuộc màn hình, hệ điều hành, Mochy và GPU. Chưa đo tốc độ trên điện thoại thực.
+- Vân bạc, vùng phản sáng và vòng nhựa ở tâm CD được dựng sẵn để giảm tải mỗi khung hình. Khi phát nhạc, Mochy chỉ xoay lớp ảnh bìa ở bên dưới.
+- Lớp kính lấy mẫu trực tiếp từ nội dung phía dưới. Khi mở trình phát, nền theo màu album che dần lớp kính trong khoảng 18% đầu quãng kéo. Khi thu nhỏ, lớp kính hiện lại. Mochy có thể chuyển sang kính mờ trên thiết bị thiếu hỗ trợ.
+- Đã kiểm tra tệp cấu hình bằng bộ đọc module của Mochy và chạy thử bốn shader trên trình giả lập Android 15. Chưa đo được tốc độ khung hình trên điện thoại thực. Khả năng đạt 120 Hz phụ thuộc thiết bị và cài đặt hệ thống.
+
+## Phiên bản trước
+
+- [Cadenza Drip 2.0.0](https://github.com/stress-test/Liquid-Music/raw/refs/heads/main/Cadenza-Drip-2.0.0-NhatNe.mochyymodule.zip)
+- [Cadenza 1.1.0](https://github.com/stress-test/Liquid-Music/raw/refs/heads/main/Cadenza-1.1.0-NhatNe.mochyymodule.zip)
 
 ## Ghi công
 
-Bản 2.0 có 23 trang, 45 tài nguyên hình mới và 4 shader. Thiết kế của NhatNe kế thừa kỹ thuật kính từ Cadenza 1.x và Mochy. Cadenza ban đầu phát triển từ Pearmochy của Mochy. Gói kèm phông Manrope và Montserrat với giấy phép SIL Open Font License trong thư mục `fonts`.
-
-**[Tải lại Cadenza 1.1.0](https://github.com/stress-test/Liquid-Music/raw/refs/heads/main/Cadenza-1.1.0-NhatNe.mochyymodule.zip)** nếu bạn muốn dùng giao diện cũ.
+Thiết kế của NhatNe kế thừa kỹ thuật kính từ Cadenza 1.x và Mochy. Cadenza ban đầu phát triển từ Pearmochy của Mochy. Phông Manrope đi kèm giấy phép SIL Open Font License trong thư mục `fonts`.
