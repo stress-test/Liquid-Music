@@ -1,10 +1,10 @@
 {
   "id": "nhatne_luma",
   "name": "Luma",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "NhatNe",
   "category": "Interface",
-  "description": "Luma · NhatNe. Bìa lớn trên nền lấy màu từ album, điều khiển ở giữa và thanh kính thu gọn. Chạm hoa trên trình phát để đổi giao diện.",
+  "description": "Kính lỏng trên nền màu bìa. Chạm nút phát để thấy vệt sáng dịch chuyển, kéo qua các thẻ để phóng to biểu tượng. Chạm bông hoa để chỉnh kính.",
   "flairs": [
     "Full UI",
     "Liquid Glass",
@@ -154,7 +154,7 @@
       "key": "opticalDetail",
       "label": "Chi tiết kính",
       "type": "select",
-      "default": "0.5",
+      "default": "1",
       "options": [
         {
           "value": "0",
@@ -177,7 +177,7 @@
       "min": 0,
       "max": 1,
       "step": 0.05,
-      "default": 0.8
+      "default": 0.95
     },
     {
       "key": "sheetBend",
@@ -186,7 +186,7 @@
       "min": 0,
       "max": 1,
       "step": 0.05,
-      "default": 0.7
+      "default": 1
     },
     {
       "key": "glassButtons",
@@ -344,8 +344,12 @@
       "key": "keyCap",
       "label": "Nút phát",
       "type": "select",
-      "default": "sun",
+      "default": "glass",
       "options": [
+        {
+          "value": "glass",
+          "label": "Kính lỏng"
+        },
         {
           "value": "sun",
           "label": "Theo màu nhấn"
@@ -574,7 +578,7 @@
       "key": "miniCorner",
       "label": "Bo góc kính mini",
       "type": "slider",
-      "default": 31,
+      "default": 34,
       "min": 16,
       "max": 34,
       "step": 1
@@ -583,8 +587,24 @@
       "key": "glassProfile",
       "label": "Chất kính",
       "type": "select",
-      "default": "manual",
+      "default": "liquid",
       "options": [
+        {
+          "value": "liquid",
+          "label": "Kính lỏng",
+          "glass": {
+            "blur": 2,
+            "uniforms": {
+              "opticalDetail": 1,
+              "liquidness": 0.95,
+              "sheetBend": 1,
+              "curvature": 0.85,
+              "splitting": 0.25,
+              "glints": 0.95,
+              "tintOpacity": 0.12
+            }
+          }
+        },
         {
           "value": "manual",
           "label": "Tự chỉnh"
@@ -643,7 +663,7 @@
       "key": "blurDp",
       "label": "Độ mờ nền",
       "type": "slider",
-      "default": 5,
+      "default": 2,
       "min": 0,
       "max": 16,
       "step": 1
@@ -652,7 +672,7 @@
       "key": "curvature",
       "label": "Độ cong mép",
       "type": "slider",
-      "default": 0.75,
+      "default": 0.85,
       "min": 0,
       "max": 1,
       "step": 0.05
@@ -661,7 +681,7 @@
       "key": "splitting",
       "label": "Tách màu ở viền",
       "type": "slider",
-      "default": 0.05,
+      "default": 0.25,
       "min": 0,
       "max": 0.5,
       "step": 0.05
@@ -670,7 +690,7 @@
       "key": "glints",
       "label": "Độ sáng viền",
       "type": "slider",
-      "default": 0.55,
+      "default": 0.95,
       "min": 0,
       "max": 1,
       "step": 0.05
@@ -679,7 +699,7 @@
       "key": "tintOpacity",
       "label": "Độ đậm lớp phủ",
       "type": "slider",
-      "default": 0.26,
+      "default": 0.12,
       "min": 0.1,
       "max": 0.5,
       "step": 0.01
@@ -861,7 +881,7 @@
       "key": "navSwell",
       "label": "Độ nở khi chạm",
       "type": "slider",
-      "default": 0.04,
+      "default": 0.06,
       "min": 0,
       "max": 0.12,
       "step": 0.01
@@ -1164,17 +1184,17 @@
       "miniCorner": "$miniCorner"
     },
     "fallback": {
-      "tint": "#E01B171E",
-      "rim": "#45FFE1CC",
-      "sheen": 0.13
+      "tint": "#CB201F2B",
+      "rim": "#82F1F6FF",
+      "sheen": 0.19
     },
     "buttons": "$glassButtons",
     "popups": "$glassMenus",
     "tabs": "$glassTabs",
     "press": {
-      "swell": 0.065,
-      "light": 0.25,
-      "lamp": 0.14,
+      "swell": 0.085,
+      "light": 0.22,
+      "lamp": 0.13,
       "when": "pressLight"
     }
   },
@@ -1216,7 +1236,7 @@
     "material": "$material|glass",
     "labels": "$navLabels|never",
     "iconSize": "$navIcon|23",
-    "color": "#ECE1E2",
+    "color": "#F6F4FA",
     "active": "$accent|#FFD2B2",
     "indicator": {
       "type": "$marker|pill",
@@ -1224,7 +1244,7 @@
       "cases": [
         {
           "when": "marker=pill",
-          "color": "#31FFD7BA",
+          "color": "#39FFFFFF",
           "corner": 25
         }
       ]
@@ -1233,7 +1253,7 @@
     "outline": false,
     "shadow": true,
     "ends": 6,
-    "swell": "$navSwell|0.04",
+    "swell": "$navSwell|0.06",
     "collapse": {
       "onScroll": true,
       "threshold": "$navThreshold|60",
@@ -1271,6 +1291,10 @@
       {
         "when": "material=clear",
         "shadow": false
+      },
+      {
+        "when": "material=glass",
+        "shade": false
       }
     ]
   },
@@ -1374,7 +1398,15 @@
         "color": "#241519",
         "fill": "$accent|#FFD2B2",
         "tint": "#241519",
-        "imageOn": "images/pause.png"
+        "imageOn": "images/pause.png",
+        "cases": [
+          {
+            "when": "keyCap=glass",
+            "fill": "#32FFFFFF",
+            "color": "#FFFFFF",
+            "tint": "#FFFFFF"
+          }
+        ]
       },
       {
         "type": "button",
@@ -1483,7 +1515,15 @@
           "color": "#241519",
           "fill": "$accent|#FFD2B2",
           "tint": "#241519",
-          "imageOn": "images/pause.png"
+          "imageOn": "images/pause.png",
+          "cases": [
+            {
+              "when": "keyCap=glass",
+              "fill": "#32FFFFFF",
+              "color": "#FFFFFF",
+              "tint": "#FFFFFF"
+            }
+          ]
         },
         {
           "type": "button",
@@ -1602,7 +1642,15 @@
           "color": "#241519",
           "fill": "$accent|#FFD2B2",
           "tint": "#241519",
-          "imageOn": "images/pause.png"
+          "imageOn": "images/pause.png",
+          "cases": [
+            {
+              "when": "keyCap=glass",
+              "fill": "#32FFFFFF",
+              "color": "#FFFFFF",
+              "tint": "#FFFFFF"
+            }
+          ]
         },
         {
           "type": "button",
@@ -1642,13 +1690,37 @@
     "pageOpen": "fade",
     "header": [
       {
-        "type": "button",
+        "type": "box",
         "action": "close",
-        "image": "images/down.png",
-        "size": 46,
-        "color": "#FFF9F4",
-        "fill": "#00000000",
-        "tint": "#FFF9F4"
+        "width": 46,
+        "height": 46,
+        "corner": 23,
+        "padding": 12,
+        "gap": 0,
+        "glass": {
+          "use": "look",
+          "blur": 9,
+          "tint": "#46282B3A",
+          "outline": true
+        },
+        "cases": [
+          {
+            "when": "!glassButtons",
+            "glass": false,
+            "fill": "#1AFFFFFF"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "image": "images/down.png",
+            "fit": "fit",
+            "width": 22,
+            "height": 22,
+            "corner": 0,
+            "tint": "#FFFFFF"
+          }
+        ]
       },
       {
         "type": "space",
@@ -1680,13 +1752,37 @@
         "grow": true
       },
       {
-        "type": "button",
+        "type": "box",
         "action": "otherMenu",
-        "image": "images/more.png",
-        "size": 46,
-        "color": "#FFF9F4",
-        "fill": "#00000000",
-        "tint": "#FFF9F4"
+        "width": 46,
+        "height": 46,
+        "corner": 23,
+        "padding": 12,
+        "gap": 0,
+        "glass": {
+          "use": "look",
+          "blur": 9,
+          "tint": "#46282B3A",
+          "outline": true
+        },
+        "cases": [
+          {
+            "when": "!glassButtons",
+            "glass": false,
+            "fill": "#1AFFFFFF"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "image",
+            "image": "images/more.png",
+            "fit": "fit",
+            "width": 22,
+            "height": 22,
+            "corner": 0,
+            "tint": "#FFFFFF"
+          }
+        ]
       }
     ],
     "keyframes": {
@@ -1817,27 +1913,43 @@
             },
             {
               "type": "box",
-              "corner": 0,
-              "padding": 0,
+              "action": "like",
+              "width": 46,
+              "height": 46,
+              "corner": 23,
+              "padding": 12,
               "gap": 0,
+              "glass": {
+                "use": "look",
+                "blur": 9,
+                "tint": "#46282B3A",
+                "outline": true
+              },
+              "cases": [
+                {
+                  "when": "!glassButtons",
+                  "glass": false,
+                  "fill": "#1AFFFFFF"
+                }
+              ],
               "blocks": [
                 {
-                  "type": "button",
-                  "action": "like",
+                  "type": "image",
                   "image": "images/star.png",
-                  "size": 46,
-                  "color": "#FFF9F4",
-                  "fill": "#0EFFFFFF",
-                  "tint": "#FFF9F4",
+                  "fit": "fit",
+                  "width": 22,
+                  "height": 22,
+                  "corner": 0,
+                  "tint": "#FFFFFF",
                   "when": "!@liked"
                 },
                 {
-                  "type": "button",
-                  "action": "like",
+                  "type": "image",
                   "image": "images/star-on.png",
-                  "size": 46,
-                  "color": "$accent|#FFD2B2",
-                  "fill": "#18FFE0CA",
+                  "fit": "fit",
+                  "width": 22,
+                  "height": 22,
+                  "corner": 0,
                   "tint": "$accent|#FFD2B2",
                   "when": "@liked",
                   "on": {
@@ -1849,8 +1961,6 @@
                   }
                 }
               ],
-              "width": 46,
-              "height": 46,
               "when": "!@queuePage"
             }
           ],
@@ -2073,6 +2183,51 @@
               "type": "space",
               "size": 0,
               "grow": true
+            },
+            {
+              "type": "box",
+              "action": "playPause",
+              "width": 76,
+              "height": 76,
+              "corner": 38,
+              "padding": 20,
+              "gap": 0,
+              "glass": {
+                "use": "look",
+                "blur": 9,
+                "tint": "#46282B3A",
+                "outline": true
+              },
+              "cases": [
+                {
+                  "when": "!glassButtons",
+                  "glass": false,
+                  "fill": "#1AFFFFFF"
+                }
+              ],
+              "blocks": [
+                {
+                  "type": "image",
+                  "image": "images/play.png",
+                  "fit": "fit",
+                  "width": 36,
+                  "height": 36,
+                  "corner": 0,
+                  "tint": "#FFFFFF",
+                  "when": "!@playing"
+                },
+                {
+                  "type": "image",
+                  "image": "images/pause.png",
+                  "fit": "fit",
+                  "width": 36,
+                  "height": 36,
+                  "corner": 0,
+                  "tint": "#FFFFFF",
+                  "when": "@playing"
+                }
+              ],
+              "when": "keyCap=glass"
             },
             {
               "type": "button",
@@ -2318,10 +2473,20 @@
             }
           ],
           "direction": "row",
-          "fill": "#0FFFFFFF",
-          "stroke": 0.7,
-          "strokeColor": "#21FFF6F2",
-          "part": "shortcuts"
+          "part": "shortcuts",
+          "glass": {
+            "use": "look",
+            "blur": 9,
+            "tint": "#46282B3A",
+            "outline": true
+          },
+          "cases": [
+            {
+              "when": "!glassButtons",
+              "glass": false,
+              "fill": "#1AFFFFFF"
+            }
+          ]
         },
         {
           "type": "space",
@@ -3169,13 +3334,37 @@
           "grow": true
         },
         {
-          "type": "button",
+          "type": "box",
           "action": "close",
-          "image": "images/down.png",
-          "size": 44,
-          "color": "#FFF9F4",
-          "fill": "#00000000",
-          "tint": "#FFF9F4"
+          "width": 44,
+          "height": 44,
+          "corner": 22,
+          "padding": 11,
+          "gap": 0,
+          "glass": {
+            "use": "look",
+            "blur": 9,
+            "tint": "#46282B3A",
+            "outline": true
+          },
+          "cases": [
+            {
+              "when": "!glassButtons",
+              "glass": false,
+              "fill": "#1AFFFFFF"
+            }
+          ],
+          "blocks": [
+            {
+              "type": "image",
+              "image": "images/down.png",
+              "fit": "fit",
+              "width": 22,
+              "height": 22,
+              "corner": 0,
+              "tint": "#FFFFFF"
+            }
+          ]
         },
         {
           "type": "box",
@@ -3197,13 +3386,37 @@
           "height": 46
         },
         {
-          "type": "button",
+          "type": "box",
           "action": "otherMenu",
-          "image": "images/more.png",
-          "size": 44,
-          "color": "#FFF9F4",
-          "fill": "#00000000",
-          "tint": "#FFF9F4"
+          "width": 44,
+          "height": 44,
+          "corner": 22,
+          "padding": 11,
+          "gap": 0,
+          "glass": {
+            "use": "look",
+            "blur": 9,
+            "tint": "#46282B3A",
+            "outline": true
+          },
+          "cases": [
+            {
+              "when": "!glassButtons",
+              "glass": false,
+              "fill": "#1AFFFFFF"
+            }
+          ],
+          "blocks": [
+            {
+              "type": "image",
+              "image": "images/more.png",
+              "fit": "fit",
+              "width": 22,
+              "height": 22,
+              "corner": 0,
+              "tint": "#FFFFFF"
+            }
+          ]
         }
       ],
       "blocks": [
@@ -3294,31 +3507,55 @@
               ]
             },
             {
-              "type": "button",
+              "type": "box",
               "action": "like",
-              "image": "images/star.png",
-              "size": 46,
-              "color": "#FFF9F4",
-              "fill": "#0EFFFFFF",
-              "tint": "#FFF9F4",
-              "when": "!@liked"
-            },
-            {
-              "type": "button",
-              "action": "like",
-              "image": "images/star-on.png",
-              "size": 46,
-              "color": "$accent|#FFD2B2",
-              "fill": "#18FFE0CA",
-              "tint": "$accent|#FFD2B2",
-              "when": "@liked",
-              "on": {
-                "like": {
-                  "keyframes": "glisten",
-                  "duration": 290,
-                  "easing": "ease-out"
+              "width": 46,
+              "height": 46,
+              "corner": 23,
+              "padding": 12,
+              "gap": 0,
+              "glass": {
+                "use": "look",
+                "blur": 9,
+                "tint": "#46282B3A",
+                "outline": true
+              },
+              "cases": [
+                {
+                  "when": "!glassButtons",
+                  "glass": false,
+                  "fill": "#1AFFFFFF"
                 }
-              }
+              ],
+              "blocks": [
+                {
+                  "type": "image",
+                  "image": "images/star.png",
+                  "fit": "fit",
+                  "width": 22,
+                  "height": 22,
+                  "corner": 0,
+                  "tint": "#FFFFFF",
+                  "when": "!@liked"
+                },
+                {
+                  "type": "image",
+                  "image": "images/star-on.png",
+                  "fit": "fit",
+                  "width": 22,
+                  "height": 22,
+                  "corner": 0,
+                  "tint": "$accent|#FFD2B2",
+                  "when": "@liked",
+                  "on": {
+                    "like": {
+                      "keyframes": "glisten",
+                      "duration": 290,
+                      "easing": "ease-out"
+                    }
+                  }
+                }
+              ]
             }
           ],
           "part": "titles"
@@ -3539,6 +3776,51 @@
                 "type": "space",
                 "size": 0,
                 "grow": true
+              },
+              {
+                "type": "box",
+                "action": "playPause",
+                "width": 60,
+                "height": 60,
+                "corner": 30,
+                "padding": 15,
+                "gap": 0,
+                "glass": {
+                  "use": "look",
+                  "blur": 9,
+                  "tint": "#46282B3A",
+                  "outline": true
+                },
+                "cases": [
+                  {
+                    "when": "!glassButtons",
+                    "glass": false,
+                    "fill": "#1AFFFFFF"
+                  }
+                ],
+                "blocks": [
+                  {
+                    "type": "image",
+                    "image": "images/play.png",
+                    "fit": "fit",
+                    "width": 30,
+                    "height": 30,
+                    "corner": 0,
+                    "tint": "#FFFFFF",
+                    "when": "!@playing"
+                  },
+                  {
+                    "type": "image",
+                    "image": "images/pause.png",
+                    "fit": "fit",
+                    "width": 30,
+                    "height": 30,
+                    "corner": 0,
+                    "tint": "#FFFFFF",
+                    "when": "@playing"
+                  }
+                ],
+                "when": "keyCap=glass"
               },
               {
                 "type": "button",
@@ -3776,10 +4058,20 @@
               }
             ],
             "direction": "row",
-            "fill": "#0FFFFFFF",
-            "stroke": 0.7,
-            "strokeColor": "#21FFF6F2",
-            "part": "shortcuts"
+            "part": "shortcuts",
+            "glass": {
+              "use": "look",
+              "blur": 9,
+              "tint": "#46282B3A",
+              "outline": true
+            },
+            "cases": [
+              {
+                "when": "!glassButtons",
+                "glass": false,
+                "fill": "#1AFFFFFF"
+              }
+            ]
           }
         ]
       }
@@ -5017,7 +5309,8 @@
             "accent",
             "featured",
             "artMode",
-            "glassProfile"
+            "glassProfile",
+            "keyCap"
           ]
         },
         {
@@ -7324,6 +7617,17 @@
               "type": "space",
               "size": 0,
               "grow": true
+            },
+            {
+              "type": "button",
+              "action": "playPause",
+              "image": "images/play.png",
+              "size": 68,
+              "color": "#FFFFFF",
+              "fill": "#44FFFFFF",
+              "tint": "#FFFFFF",
+              "when": "keyCap=glass",
+              "imageOn": "images/pause.png"
             },
             {
               "type": "button",

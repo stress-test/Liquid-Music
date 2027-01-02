@@ -48,9 +48,9 @@ Tệp `manifest.json` được trình bày nhiều dòng để dễ sửa. Công
 Giữ nguyên mã của mô-đun đang sửa để người dùng có thể nâng cấp tại chỗ. Nếu sửa giao diện, hãy ghi lại phiên bản Mochy, thiết bị và những trường hợp đã thử. Có thể dùng các bước sau để kiểm tra trên Android.
 
 - Cài từ tệp trong `dist/`, bật mô-đun và mở một bản nhạc.
-- Kéo thanh mini lên rồi đổi hướng giữa chừng. Kiểm tra tên bài, tên nghệ sĩ và vùng chạm khi tăng cỡ chữ.
+- Kéo thanh mini lên rồi đổi hướng giữa chừng. Giữ rồi kéo thấu kính qua hàng thẻ. Thử cả trên bìa sáng và bìa tối. Kiểm tra tên bài, tên nghệ sĩ và vùng chạm khi tăng cỡ chữ.
 - Xoay ngang, mở hàng đợi, xem lời, chuyển bài và kiểm tra khoảng cách với thanh điều hướng hệ thống.
-- Thử các kiểu bìa, nút phát và bốn cấu hình **Nhẹ**, **Pha lê**, **Kính mờ**, **Tự chỉnh**. Ghi rõ nếu thiết bị dùng kính mờ dự phòng.
+- Thử các kiểu bìa, nút phát và năm cấu hình **Kính lỏng**, **Nhẹ**, **Pha lê**, **Kính mờ**, **Tự chỉnh**. Ghi rõ nếu thiết bị dùng kính mờ dự phòng.
 
 Khi phát hành, tăng `version`, đóng gói lại rồi chép **gói mới** từ `dist/` ra thư mục gốc. Thêm dòng SHA-256 của gói mới vào `SHA256SUMS` với tên tệp không có tiền tố `dist/`. Cập nhật liên kết trong README, hướng dẫn tương ứng và [lịch sử phát hành](CHANGELOG.md), sau đó chạy `verify`.
 

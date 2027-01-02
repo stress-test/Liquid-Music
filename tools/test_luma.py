@@ -1,6 +1,7 @@
 """Check Luma layouts against the block limits and switch states of Mochy 10.6.7."""
 import itertools
 import json
+import re
 import unittest
 
 import module
@@ -67,7 +68,7 @@ class LumaTests(unittest.TestCase):
 
     def test_player_modes(self):
         keys = ("artMode", "artSize", "typeSize", "keyCap", "trackSub")
-        base = dict.fromkeys(("@lyricsPage", "@queuePage", "@liked", "@shuffle", "@repeat"), "false")
+        base = dict.fromkeys(("@playing", "@lyricsPage", "@queuePage", "@liked", "@shuffle", "@repeat"), "false")
         for values in itertools.product(*(self.options[k] for k in keys)):
             state = self.defaults | base | dict(zip(keys, values))
             for view in (self.player, self.player["landscape"]):
@@ -79,21 +80,77 @@ class LumaTests(unittest.TestCase):
                     self.assertEqual(sum(b.get("action") == key for b in nodes), 1, (key, values))
 
     def test_controls_fit(self):
-        for flags in switches(["@shuffle", "@repeat", "@liked", "@lyricsPage",
+        for flags in switches(["@playing", "@shuffle", "@repeat", "@liked", "@lyricsPage",
                                "@queuePage", "meter", "volume"]):
-            for view in (self.player, self.player["landscape"]):
-                strip = view["controls"]
-                available = view["designWidth"] - 2 * strip["padding"]
-                nodes = list(visible(strip["blocks"], self.defaults | flags))
-                for part in ("transport", "shortcuts"):
-                    group = next(n for n in nodes if n.get("part") == part)
-                    controls = list(visible(group["blocks"], self.defaults | flags))
-                    widths = [c["size"] for c in controls if c["type"] == "button"]
-                    self.assertEqual(len(widths), 5, (part, flags))
-                    self.assertLessEqual(sum(widths) + 2 * group.get("padding", 0), available)
-                    self.assertGreaterEqual(min(widths), 44)
-                    if part == "transport":
-                        self.assertEqual(widths[:2], widths[:2:-1])
+            for key_cap in self.options["keyCap"]:
+                self.check_strips(self.defaults | flags | {"keyCap": key_cap})
+
+    def check_strips(self, state):
+        for view in (self.player, self.player["landscape"]):
+            strip = view["controls"]
+            available = view["designWidth"] - 2 * strip["padding"]
+            nodes = list(visible(strip["blocks"], state))
+            for part in ("transport", "shortcuts"):
+                group = next(n for n in nodes if n.get("part") == part)
+                controls = [n for n in visible(group["blocks"], state) if "action" in n]
+                self.assertEqual(len(controls), 5, (part, state))
+                widths = [n["width"] if n["type"] == "box" else n["size"] for n in controls]
+                total = sum(widths) + 2 * group.get("padding", 0)
+                self.assertLessEqual(total, available)
+                self.assertGreaterEqual(min(widths), 44)
+                if part == "transport":
+                    self.assertEqual(widths[:2], widths[:2:-1])
+                    self.assertEqual(controls[2]["action"], "playPause")
+
+    def test_glass_controls(self):
+        for view in (self.player, self.player["landscape"]):
+            nodes = view["header"] + view["blocks"] + view["controls"]["blocks"]
+            for flags in switches(["@playing", "@liked"]):
+                state = self.defaults | flags | dict.fromkeys(
+                    ["@lyricsPage", "@queuePage", "@shuffle", "@repeat"], "false")
+                active = list(visible(nodes, state))
+                dock, = (n for n in active if n.get("part") == "shortcuts")
+                self.assertEqual(dock["glass"]["use"], "look")
+                expected = {"playPause": "pause" if flags["@playing"] == "true" else "play",
+                            "like": "star-on" if flags["@liked"] == "true" else "star",
+                            "close": "down", "otherMenu": "more"}
+                for action, icon in expected.items():
+                    button, = (n for n in active if n.get("action") == action)
+                    self.assertEqual(button["glass"]["use"], "look")
+                    self.assertEqual(button["width"], button["height"])
+                    self.assertGreaterEqual(button["width"], 44)
+                    graphic, = visible(button["blocks"], state)
+                    self.assertEqual(graphic["image"], f"images/{icon}.png")
+                    self.assertEqual(graphic["width"] + 2 * button["padding"], button["width"])
+                    self.assertIn({"when": "!glassButtons", "glass": False, "fill": "#1AFFFFFF"},
+                                  button["cases"])
+
+    def test_glass_profiles(self):
+        glass = self.data["glass"]
+        shader = self.files[glass["shader"]].decode()
+        self.assertLessEqual(len(shader.encode()), 64 * 1024)
+        self.assertLessEqual(shader.count(".eval("), 32)
+        self.assertIn("uniform shader content;", shader)
+        spec = next(s for s in self.data["settings"] if s["key"] == "glassProfile")
+        self.assertEqual(spec["default"], "liquid")
+        self.assertEqual(self.defaults["material"], "glass")
+        self.assertIn({"when": "material=glass", "shade": False}, self.data["bar"]["cases"])
+        sliders = {s["key"]: s for s in self.data["settings"]}
+        for name in glass["uniforms"]:
+            self.assertRegex(shader, rf"uniform float {re.escape(name)};")
+        for option in spec["options"]:
+            if option["value"] == "manual":
+                continue
+            preset = option["glass"]
+            self.assertTrue(0 <= preset["blur"] <= 16)
+            self.assertEqual(set(preset["uniforms"]), set(glass["uniforms"]) -
+                             {"miniHeight", "miniCorner"})
+            for name, value in preset["uniforms"].items():
+                spec = sliders[name]
+                if spec["type"] == "slider":
+                    self.assertTrue(spec["min"] <= value <= spec["max"])
+                else:
+                    self.assertIn(str(value), self.options[name])
 
     def test_home_mini_and_lock(self):
         home = next(p for p in self.data["pages"] if p["id"] == "home")

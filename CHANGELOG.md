@@ -4,7 +4,16 @@
 
 ## Luma
 
-[**Tải Luma 1.0.0**](https://github.com/stress-test/Liquid-Music/raw/refs/heads/main/Luma-1.0.0-NhatNe.mochyymodule.zip) · [Cách cài](README.md#cài-đặt)
+[**Tải Luma 1.1.0**](https://github.com/stress-test/Liquid-Music/raw/refs/heads/main/Luma-1.1.0-NhatNe.mochyymodule.zip) · [Xem khi vuốt](docs/assets/luma-swipe.webp) · [Cách cài](README.md#cài-đặt)
+
+- Thêm kiểu **Kính lỏng** cho nút phát, nút yêu thích, nút thu nhỏ, menu và dải phím tắt. Nền trình phát có dải sáng theo màu bìa album.
+- Thanh điều hướng và thanh mini lấy màu từ nội dung phía sau. Ánh phản chiếu thay đổi theo độ kéo. Trên ảnh sáng, vùng đặt chữ được giảm sáng riêng.
+- Thêm **Chất kính** và **Nút phát** cạnh nhau trong **Chỉnh nhanh**. Khi nâng cấp từ 1.0.0, chọn **Kính lỏng** cho cả hai nếu Mochy vẫn giữ thiết lập cũ.
+- Android 13 trở lên hỗ trợ đầy đủ. Các phiên bản cũ dùng hiệu ứng dự phòng tùy bề mặt.
+
+### Luma 1.0.0
+
+[**Tải Luma 1.0.0**](https://github.com/stress-test/Liquid-Music/raw/refs/heads/main/Luma-1.0.0-NhatNe.mochyymodule.zip) · [Xem bản cũ](docs/assets/luma.webp)
 
 - Trình phát đặt bìa nhạc phía trên, nút phát ở giữa. Bố cục ngang chia bìa và điều khiển thành hai cột.
 - Trang chủ và Radio có hai ảnh tuyển tập mở tìm kiếm theo chủ đề. Có thể đổi hoặc ẩn ảnh ở trang chủ.

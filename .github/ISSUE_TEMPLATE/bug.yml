@@ -13,7 +13,7 @@ body:
     id: versions
     attributes:
       label: Phiên bản Mochy Music và tên, phiên bản mô-đun
-      placeholder: Mochy 10.6.7, Luma 1.0.0
+      placeholder: Mochy 10.6.7, Luma 1.1.0
     validations:
       required: true
   - type: textarea
