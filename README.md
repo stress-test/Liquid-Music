@@ -11,6 +11,11 @@ Trang chủ đặt ảnh tuyển tập và các bài vừa nghe lên trước. T
 - Tắt **Phổ âm thanh** để thay sóng âm bằng nút thông tin. Nút tìm bằng giọng nói dùng hình micrô riêng.
 - Khi xoay ngang ở cửa sổ rộng từ 600 dp, Cadenza giữ thanh điều hướng của module và thu gọn chiều cao của thanh.
 
+## Điểm mới của 2.1.2
+
+- Thanh mini cao hơn và dùng cỡ chữ cân lại để giữ tên bài, nghệ sĩ và nút điều khiển rõ ràng hơn khi Android phóng chữ.
+- Thêm tuỳ chọn **Chỉ hiện tên bài ở thanh mini** cho máy đang dùng cỡ chữ rất lớn.
+
 ## Cài đặt và nâng cấp
 
 1. Tải tệp ZIP ở đầu trang và giữ nguyên tệp, không giải nén.
