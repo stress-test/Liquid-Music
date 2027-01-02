@@ -1,6 +1,6 @@
-# Cadenza Drip 2.1.1 cho Mochy
+# Cadenza Drip 2.1.2 cho Mochy
 
-**[Tải Cadenza-Drip-2.1.1-NhatNe.mochyymodule.zip](https://github.com/stress-test/Liquid-Music/raw/refs/heads/main/Cadenza-Drip-2.1.1-NhatNe.mochyymodule.zip)** · 983 KiB · NhatNe
+**[Tải Cadenza-Drip-2.1.2-NhatNe.mochyymodule.zip](https://github.com/stress-test/Liquid-Music/raw/refs/heads/main/Cadenza-Drip-2.1.2-NhatNe.mochyymodule.zip)** · 717 KiB · NhatNe
 
 Trang chủ đặt ảnh tuyển tập và các bài vừa nghe lên trước. Trên màn hình phát, chữ C mạ chrome nằm phía trên đĩa bạc. Ảnh bìa của bài đang phát xoay ở giữa đĩa. Các nút phát, tạm dừng và chuyển bài dùng ánh bạc nhẹ. Thanh tua nằm dưới hàng nút để khi kéo lên, nút phát không đi ngang qua sóng âm.
 
