@@ -10,6 +10,10 @@ from zipfile import ZIP_DEFLATED, BadZipFile, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "module"
+MODULES = {
+    "cadenza": (SOURCE, "nhatne_cadenza_drip", "Cadenza-Drip"),
+    "luma": (ROOT / "luma", "nhatne_luma", "Luma"),
+}
 # Stable metadata, matching the first source release, Cadenza Drip 3.0.0.
 ZIP_TIME = (2027, 1, 2, 12, 0, 0)
 FORMATS = {"images": {".webp", ".png"}, "shaders": {".agsl"}, "fonts": {".ttf"}}
@@ -36,7 +40,7 @@ def source_files(source):
             raise ValueError(f"Symlink: {name}")
         if path.is_dir() or path.name in {".DS_Store", "Thumbs.db"}:
             continue
-        if name not in {"manifest.json", "fonts/OFL.txt"}:
+        if name not in {"manifest.json", "fonts/OFL.txt", "images/LICENSE.txt"}:
             kind = path.relative_to(source).parts[0]
             if path.suffix not in FORMATS.get(kind, set()):
                 raise ValueError(f"Unexpected file: {name}")
@@ -54,9 +58,12 @@ def source_files(source):
     return files
 
 
-def validate(files):
+def validate(files, module="cadenza"):
+    _, expected_id, prefix = MODULES[module]
+    if len(files) > 200 or len(files["manifest.json"]) > 256 * 1024:
+        raise ValueError("ZIP exceeds Mochy manifest or file limits")
     data = json.loads(files["manifest.json"])
-    if data["id"] != "nhatne_cadenza_drip":
+    if data["id"] != expected_id:
         raise ValueError("Unexpected module ID")
     if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", data["version"]):
         raise ValueError("Expected a numeric major.minor.patch version")
@@ -92,7 +99,7 @@ def validate(files):
     check(data)
     print(f"{data['name']} {data['version']} / {len(pages)} pages / "
           f"{len(settings)} settings / {len(files)} files")
-    return f"Cadenza-Drip-{data['version']}-NhatNe.mochyymodule.zip"
+    return f"{prefix}-{data['version']}-NhatNe.mochyymodule.zip"
 
 
 def pack(files, target):
@@ -135,9 +142,10 @@ def verify_releases(root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["check", "build", "verify"])
+    parser.add_argument("--module", choices=MODULES, default="cadenza")
     args = parser.parse_args()
-    files = source_files(SOURCE)
-    name = validate(files)
+    files = source_files(MODULES[args.module][0])
+    name = validate(files, args.module)
     if args.command == "build":
         output = ROOT / "dist" / name
         pack(files, output)

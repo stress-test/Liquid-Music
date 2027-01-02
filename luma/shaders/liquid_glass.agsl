@@ -1,0 +1,374 @@
+// Luma / NhatNe. Warm rim optics adapted from Cadenza Drip and Mochy.
+// Capture space, in physical pixels. All animation follows host state, never frame count.
+uniform shader content;
+uniform float2 size;
+uniform float margin;
+uniform float radius;
+uniform float density;
+uniform float quality;
+uniform float kind;
+layout(color) uniform half4 chrome;
+layout(color) uniform half4 accent;
+uniform float4 pill;
+uniform float pillShown;
+uniform float pillLift;
+uniform float2 tabRow;
+uniform float press;
+uniform float2 pull;
+uniform float morph;
+
+uniform float liquidness;
+uniform float tintOpacity;
+uniform float splitting;
+uniform float glints;
+uniform float curvature;
+uniform float sheetBend;
+uniform float miniHeight;
+uniform float miniCorner;
+uniform float opticalDetail;
+
+float unitRange(float x) { return clamp(x, 0.0, 1.0); }
+float luma(float3 c) { return dot(c,float3(0.2126,0.7152,0.0722)); }
+float band(float x) { return 1.0 / (1.0 + x*x); }
+float3 unmixAlpha(float4 c) { return c.rgb / max(c.a,0.0001); }
+half4 paintGlass(float3 c, float a) {
+    return half4(clamp(c,0.0,1.0) * a,a);
+}
+
+// Rounded box distance and analytic outward normal. The interior is flat;
+// when a bevel reaches beyond a small corner blend its two face normals.
+float3 boundary(float2 d, float2 h, float r) {
+    float2 b = abs(d) - h + r;
+    float2 outside = max(b,float2(0.0));
+    float len = length(outside);
+    float2 n = len > 0.0001 ? outside/max(len,0.0001) :
+        (b.x>b.y ? float2(1.0,0.0):float2(0.0,1.0));
+    return float3(n*sign(d),len+min(max(b.x,b.y),0.0)-r);
+}
+
+// Bounded approximation of tan(incident - refracted), n ~ 1.48.
+// Ease the slope to zero at both endpoints to suppress sparkling on thin type.
+float deflect(float z, float width, float curve) {
+    float u = unitRange(1.0+z/max(width,0.5));
+    float t = u*u*(3.0-2.0*u);
+    return t / (1.0+(1.0-t)*(1.85-0.88*curve));
+}
+
+float4 bubble(float2 h, float dp, float lift) {
+    float2 halfBox = 0.5*(pill.zw-pill.xy);
+    float2 center = 0.5*(pill.xy+pill.zw);
+    // Some hosts report the icon rectangle, others the whole slot.
+    float slot = tabRow.y>dp ? tabRow.y : 2.0*halfBox.x+4.0*dp;
+    float stretch = unitRange((2.0*halfBox.x+4.0*dp-slot)/max(1.0,slot));
+    float w = max(halfBox.x+1.4*dp,slot*0.5-1.25*dp)+lift*dp*(5.0+2.5*stretch);
+    float v = max(halfBox.y,h.y-4.5*dp)-dp*stretch*2.7+lift*6.7*dp;
+    float2 extent = max(float2(1.0),min(float2(w,v),h+dp*(-4.0+6.7*lift)));
+    float room = max(0.0,h.x-extent.x+dp*(-4.0+6.7*lift));
+    center.x = clamp(center.x,size.x*0.5-room,size.x*0.5+room);
+    return float4(center,extent);
+}
+
+// The glyph mask is separate. Magnify about each icon and leave the baseline quiet.
+half4 lettering(float2 p,float4 lens,float3 le,float lift,float vis,float dp) {
+    if (lift*vis<0.001) return content.eval(p);
+    float2 origin=lens.xy;
+    if (tabRow.y>dp) {
+        float i=floor((p.x-tabRow.x)/tabRow.y+0.5);
+        origin=float2(tabRow.x+i*tabRow.y,size.y*0.5);
+    }
+    // Cross-fade whole slots. Colouring only the pixels inside the moving
+    // lip cuts the next icon in two when reversing a drag.
+    float tintWeight=lift*vis*(1.0-smoothstep(-5.0*dp,5.0*dp,le.z));
+    if (tabRow.y>dp) {
+        float dx=abs(origin.x-lens.x)/tabRow.y;
+        tintWeight=lift*vis*(1.0-smoothstep(0.14,0.86,dx));
+    }
+    if (tintWeight<0.001 && le.z>=0.6*dp) return content.eval(p);
+    float textZone=smoothstep(0.55,0.73,p.y/max(1.0,size.y));
+    float weight=lift*vis*(1.0-smoothstep(-2.0*dp,0.6*dp,le.z));
+    float optics=weight*unitRange(liquidness)*(1.0-0.88*textZone);
+    float rim=deflect(le.z,8.0*dp,unitRange(curvature));
+    float2 q=p-((p-origin)*0.089+le.xy*dp*1.85*rim)*optics;
+    float4 source=float4(content.eval(clamp(q,float2(0.5),max(size-0.5,float2(0.5)))));
+    float3 dye=mix(source.rgb,float3(accent.rgb)*source.a,tintWeight);
+    return half4(dye,source.a);
+}
+
+// Single glass-air interface. Thin reflected strip, absorption just inside it,
+// then the moving caustic. Top and bottom have different light sources.
+float3 edgeLight(float3 c,float3 e,float2 uv,float2 tilt,float dp,
+                 float bend,float lift,float gain) {
+    float depth=max(-e.z,0.0)/dp;
+    if (depth>9.0 || gain<0.001) return c;
+    float2 key=float2(-0.61,-0.79)+tilt*0.50-0.29*uv;
+    key*=inversesqrt(max(0.001,dot(key,key)));
+    float facing=dot(e.xy,key);
+    float f2=facing*facing;
+    float lamp=f2*f2*(0.32+0.68*f2*f2);
+    float along=uv.x+uv.y*0.11-tilt.x*0.67;
+    float strip=band(3.5*(along+0.45+0.15*tilt.y));
+    float bounce=band(4.0*(along-0.41+0.28*tilt.y));
+    float direct=mix(bounce*0.78,strip,unitRange(0.5-0.5*e.y))*e.y*e.y;
+    float hot=unitRange(lamp*(0.84+0.12*facing)+direct*0.82);
+    float rim=band((depth-0.39)*min(3.8,1.6*dp));
+    float seam=band((depth-1.19)*2.5);
+    float focus=band((depth-2.25-1.45*hot-1.06*lift)*1.08);
+    float fade=1.0-smoothstep(5.0,9.0,depth);
+    float reflection=rim*(0.115+0.76*hot+0.085*f2)+focus*(0.018+0.119*hot)*(0.72+0.52*lift)
+                      +bend*bend*(0.023+0.057*hot);
+    float3 source=mix(float3(0.91,0.862,1.0),float3(1.0,0.938,0.833),unitRange(0.53+0.5*facing));
+    c*=1.0-seam*gain*0.25*fade;
+    return mix(c,source,unitRange(reflection*gain*fade));
+}
+
+// The mini player has a live RenderNode behind it. Its height and corner change
+// during the pull. "morph" is reserved for popups and is zero on this surface.
+// A pure function of geometry makes an interrupted drag retrace the same lens.
+half4 playerGlass(float2 p, float2 h, float2 d, float dp, float r, float aa) {
+    // Bleed pixels are outside the sheet. Avoid all refraction and light calculations there.
+    float2 gap=h-abs(d);
+    if (min(gap.x,gap.y)<-aa) return half4(0.0);
+    // Mochy sizes its sheet with ceil() in screen pixels, including fractional densities.
+    float restPx=ceil(max(44.0,miniHeight)*dp);
+    float delta=max(0.0,2.0*h.y-restPx)/dp;
+    // The palette occludes the glass by 18% of travel. Put the caustic in
+    // the first few centimetres where it is still seen on a short phone.
+    float phase=delta/(delta+32.0);
+    float bend=unitRange(sheetBend);
+    float lift=4.0*phase*(1.0-phase)*bend;
+    float down=unitRange(press);
+    float2 pullDir=clamp(pull/(24.0*dp),float2(-1.0),float2(1.0));
+    float2 uv=d/h;
+    float2 tilt=float2((phase-0.29)*1.32,0.42-1.14*phase)*lift+pullDir*0.44;
+    // At contact the host switches from a stadium to the sheet's corner.
+    // Blend that change across the first 12 dp instead of flashing square corners.
+    float cr=mix(min(min(h.x,h.y),clamp(miniCorner,16.0,34.0)*dp),r,smoothstep(0.0,12.0,delta));
+    float3 e=boundary(d,h,cr);
+    if (e.z>=aa) return half4(0.0);
+    float coverage=1.0-smoothstep(-aa,aa,e.z);
+    float depth=max(0.0,-e.z)/dp;
+    float liquid=unitRange(liquidness);
+    float curve=unitRange(curvature);
+    float shadow=unitRange(tintOpacity);
+    float2 low=float2(0.5);
+    float2 high=max(low,size-0.5);
+    float bow=unitRange(1.0-uv.x*uv.x);
+    float span=min(0.69*min(h.x,h.y)/dp,10.0+3.6*curve+(6.8+3.3*bow)*lift);
+    float2 center=p-(uv*(1.05+curve+lift*1.94)+tilt*1.2)*liquid*dp;
+    float grazing=0.0;
+    float2 ray=float2(0.0);
+    if (depth<span && liquid>0.001) {
+        // Snell refraction at a rounded air/glass interface, n = 1.48.
+        // sin(a-b) and cos(a-b) give the ray slope without trig functions.
+        float u=unitRange(1.0-depth/max(span,0.01));
+        float s=(u*u*(3.0-2.0*u))*(0.906+0.062*curve);
+        float c=sqrt(max(0.001,1.0-s*s));
+        float b=s*0.675676;
+        float k=sqrt(max(0.001,1.0-b*b));
+        grazing=(s*k-b*c)/max(0.24,c*k+s*b);
+        // Blend normals on the inside of tight corners before tracing.
+        float2 axis=h-abs(d);
+        float w=max(1.0,span*dp*0.24);
+        float along=smoothstep(-w,w,axis.y-axis.x);
+        float2 n=mix(float2(along,1.0-along)*sign(d),e.xy,smoothstep(-dp,4.0*dp,cr+e.z));
+        n*=inversesqrt(max(0.01,dot(n,n)));
+        float2 tangent=uv*n.yx*n.yx;
+        float reach=min(min(h.x,h.y)*1.17,dp*span*(1.42+curve*0.42+lift*0.34));
+        ray=(n+tangent*(0.15+0.16*lift))*grazing;
+        center-=(ray*reach+tilt*dp*(2.0*grazing))*liquid;
+    }
+    float2 q=clamp(center,low,high);
+    // A single lookup in the body or in Eco mode. Only the refracting
+    // part of the bevel pays for spectral separation.
+    float4 src=float4(content.eval(q));
+    float3 rgb=unmixAlpha(src);
+    float qualityNow=unitRange(quality)*unitRange(opticalDetail);
+    if (qualityNow>0.24 && grazing>0.04 && splitting>0.001) {
+        float2 offset=ray*unitRange(splitting)*liquid*dp*(1.56+0.78*lift);
+        float4 blue=float4(content.eval(clamp(q+offset,low,high)));
+        rgb.b=mix(rgb.b,unmixAlpha(blue).b,blue.a);
+        if (qualityNow>0.74) {
+            float4 red=float4(content.eval(clamp(q-offset,low,high)));
+            rgb.r=mix(rgb.r,unmixAlpha(red).r,red.a);
+        }
+    }
+    // A darker centre preserves the title and transport contrast. Leave
+    // more of the underlying artwork visible across the bending rim.
+    float edge=smoothstep(0.035,0.78,grazing);
+    float y=luma(rgb);
+    float energy=luma(rgb*rgb);
+    float read=1.0-edge;
+    float thru=(0.986-0.51*shadow)*(1.0-read*0.17)/(1.0+1.84*energy*read);
+    float wash=(0.095-0.033*uv.y+0.012*lift+0.016*down)*(1.0-0.36*edge-0.42*y);
+    float3 body=mix(float3(y),rgb,1.0+liquid*0.135)*thru+float3(1.0,0.921,0.90)*wash;
+    if (depth<9.0) {
+        float gain=unitRange(glints)*(0.76+0.21*liquid+0.24*lift);
+        body=edgeLight(body,e,uv,tilt,dp,grazing,lift,gain);
+        float sweep=band(4.1*(uv.x+0.77-phase*1.88));
+        float key=band(1.54*(depth-1.65-2.4*lift*bow));
+        float lens=sweep*key*lift*gain*liquid*(1.0-smoothstep(7.0,9.0,depth));
+        body+=float3(0.83,0.67,0.60)*lens*(0.30-0.19*e.y);
+    }
+    return paintGlass(body,src.a*coverage);
+}
+
+half4 main(float2 p) {
+    float dp=max(density,0.5);
+    float2 mid=size*0.5;
+    float2 h=max(mid-margin,float2(1.0));
+    float2 d=p-mid;
+    float aa=max(0.64,0.285*dp);
+    float small=min(h.x,h.y);
+    float r=clamp(radius,0.0,small);
+    if (kind==1.0) return playerGlass(p,h,d,dp,r,aa);
+    float vis=pill.z>pill.x+1.0 && pill.w>pill.y+1.0 ? unitRange(pillShown):0.0;
+    float lift=unitRange(pillLift);
+    float4 lens=float4(mid,float2(1.0));
+    float3 le=float3(0.0,1.0,5000.0);
+    if (vis>0.001) {
+        lens=bubble(h,dp,lift);
+        le=boundary(p-lens.xy,lens.zw,min(lens.z,lens.w));
+    }
+    if (kind>4.5) return lettering(p,lens,le,lift,vis,dp);
+    // Discard transparent capture padding before taking a texture sample.
+    float2 gap=h-abs(d);
+    if (min(gap.x,gap.y)<-aa && le.z>aa) return half4(0.0);
+    float3 e=boundary(d,h,r);
+    float base=1.0-smoothstep(-aa,aa,e.z);
+    float bubbleMask=vis*(1.0-smoothstep(-aa,aa,le.z));
+    float mask=max(base,bubbleMask);
+    if (mask<0.001) return half4(0.0);
+
+    float liq=unitRange(liquidness);
+    float curve=unitRange(curvature);
+    float shine=unitRange(glints);
+    float tint=unitRange(tintOpacity);
+    float down=unitRange(press);
+    float2 uv=d/h;
+    float2 hi=max(size-0.5,float2(0.5));
+    float2 lo=float2(0.5);
+    float bar=1.0-step(2.5,kind);
+    float dock=1.0-step(0.5,kind);
+    float menu=step(3.5,kind)*smoothstep(52.0,80.0,small/dp);
+    float button=1.0-max(bar,menu);
+    float fold=dock*(1.0-smoothstep(1.12,5.45,h.x/h.y));
+    float squeeze=4.0*fold*(1.0-fold);
+    float opening=menu*unitRange(morph);
+    float motion=max(max(down,opening),0.62*squeeze);
+    float2 tilt=clamp(pull/(32.0*dp),float2(-1.0),float2(1.0));
+    tilt*=inversesqrt(max(1.0,dot(tilt,tilt)));
+    float path=(lens.x-mid.x)/h.x;
+    tilt+=float2(0.39*squeeze+vis*path*(0.21+0.37*lift),-0.18*squeeze);
+    float2 q=p-((uv*(1.05+curve)+tilt*1.55)*dp
+             +uv*button*small*(0.064+0.058*down))*liq;
+    float2 lensUV=(p-lens.xy)/lens.zw;
+    float capTurn=0.0;
+    // Displacement and shadow share a subpixel transition: no crawling seam
+    // on bright artwork as the capsule crosses a physical-pixel boundary.
+    float join=1.0-smoothstep(-aa*1.42,aa,le.z);
+    if (bubbleMask>0.001) {
+        float w=min(0.81*min(lens.z,lens.w),dp*(8.1+4.7*curve+3.0*lift));
+        capTurn=deflect(le.z,w,curve);
+        float2 capRay=le.xy*w*capTurn*(0.36+0.30*curve+0.78*lift)
+                     +lensUV*dp*(0.85+2.0*lift)*(1.0-capTurn);
+        q-=capRay*liq*vis*join;
+    }
+
+    float3 under=e;
+    if (bubbleMask>0.001) under=boundary(d-(p-q)*join*vis,h,r);
+    float bow=1.0-unitRange(uv.x*uv.x);
+    float span=min(small*(0.43+0.23*curve),dp*(9.0+6.8*curve+4.0*button+6.5*menu));
+    span*=1.0+0.095*bar*bow+0.085*squeeze;
+    span=mix(span,min(small*0.73,dp*34.0),opening);
+    span=max(0.5,min(span,small*0.94));
+
+    float turn=deflect(under.z,span,curve);
+    float2 n=under.xy;
+    if (turn>0.0) {
+        if (span>r && r+under.z<4.0*dp) {
+            float2 axisGap=h-abs(q-mid);
+            float w=0.28*span;
+            float k=smoothstep(-w,w,axisGap.y-axisGap.x);
+            float2 blendN=float2(k,1.0-k)*sign(q-mid);
+            n=mix(n,blendN,1.0-smoothstep(-0.5*dp,4.0*dp,r+under.z));
+        }
+        float2 tangent=float2(uv.x*n.y*n.y,uv.y*n.x*n.x);
+        n+=tangent*bar*0.12;
+        n*=inversesqrt(max(0.001,dot(n,n)));
+        // Narrow lenses pick up the opposite side. On wide glass the
+        // oblique component bends straight lines towards the corners.
+        float reach=min(small*(1.10+0.77*curve+0.13*button),span*(1.83+1.08*curve));
+        reach*=1.0+motion*0.13+bar*n.y*n.y*(0.17*bow-0.11);
+        float2 bevelRay=n*reach+tangent*span*(1.0-turn)*bar*0.39;
+        q-=(bevelRay+tilt*2.3*dp)*turn*liq;
+    }
+    q=clamp(q,lo,hi);
+    float4 raw=float4(content.eval(q));
+    float3 rgb=unmixAlpha(raw);
+    float grazing=max(turn,capTurn*bubbleMask);
+    float detail=unitRange(quality)*unitRange(opticalDetail);
+    // Eco never needs a second sample. Smooth splits two real rays.
+    // Detail adds a third wavelength and a reflection of nearby content.
+    if (detail>0.24 && grazing>0.012 && liq>0.001) {
+        float2 ray=n*turn+le.xy*(capTurn*bubbleMask);
+        float2 spread=ray*dp*unitRange(splitting)*liq*(1.48+0.71*lift+0.61*motion);
+        float impact=smoothstep(0.015,0.40,dot(spread,spread));
+        if (impact>0.001) {
+            float4 cold=float4(content.eval(clamp(q+spread,lo,hi)));
+            float3 diff=unmixAlpha(cold)-rgb;
+            rgb.b+=diff.b*impact*cold.a;
+            if (detail>0.74) {
+                float4 warm=float4(content.eval(clamp(q-spread,lo,hi)));
+                rgb.r=mix(rgb.r,unmixAlpha(warm).r,impact*warm.a);
+            } else rgb.g+=diff.g*impact*0.36*cold.a;
+        }
+        if (detail>0.74 && grazing*shine>0.055) {
+            float3 hit=capTurn*bubbleMask>turn ? le:under;
+            float2 reflected=p+hit.xy*clamp(1.85*dp-1.56*hit.z,0.0,6.0*dp);
+            float4 env=float4(content.eval(clamp(reflected,lo,hi)));
+            float w=(0.034+0.16*grazing*grazing)*smoothstep(0.055,0.26,grazing*shine);
+            rgb=mix(rgb,unmixAlpha(env),env.a*w*shine*liq);
+        }
+    }
+
+    float y=luma(rgb);
+    float edge=smoothstep(0.035,0.56,grazing)*(1.0-0.23*unitRange(y));
+    float slope=unitRange(0.5-0.39*uv.y-0.13*uv.x+0.17*dot(tilt,uv));
+    float3 vivid=mix(float3(y),rgb,1.0+0.11*liq);
+    // Soft luminance shoulder behind white labels, clear edges over artwork.
+    float energy=luma(rgb*rgb);
+    float read=(1.0-edge);
+    float exposure=(0.95-0.56*tint)*(1.0-read*(0.14+0.15*menu-0.045*button));
+    float shade=exposure/(1.0+energy*read*(1.22+0.33*menu-0.30*button));
+    float dark=1.0-smoothstep(0.0,0.42,y);
+    float wash=(0.047+0.032*down+0.018*(1.0-liq)+0.014*button)
+              +(0.037+0.048*dark)*slope;
+    float3 body=vivid*shade+float3(1.0,0.89,0.82)*wash*(1.0-0.45*edge-0.50*y)
+                +float3(chrome.rgb)*0.019;
+    float gain=shine*(0.68+0.32*liq)*(1.0+0.22*motion);
+    if (under.z>-9.0*dp) {
+        float blend=1.0-smoothstep(-aa,aa,under.z);
+        body=edgeLight(body,under,uv,tilt,dp,turn,motion,gain*blend);
+    }
+    if (vis>0.001) {
+        float trail=band(lensUV.x*0.96);
+        body+=float3(accent.rgb)*trail*vis*(0.016+0.038*lift)*dark;
+        float contact=1.0-smoothstep(0.0,dp*(3.25+3.3*lift),le.z);
+        body*=1.0-contact*(1.0-bubbleMask)*vis*(0.11+0.14*lift);
+        if (bubbleMask>0.001) {
+            float3 cap=body*(0.65+0.30*lift)+float3(0.13-0.061*lift-0.024*lensUV.y);
+            cap+=float3(accent.rgb)*(0.044+capTurn*0.12*lift);
+            float limit=mix(0.025,0.055,smoothstep(0.23,0.75,luma(float3(accent.rgb))));
+            float keep=sqrt(limit/max(luma(cap*cap),limit));
+            cap*=mix(keep,1.0,smoothstep(0.01,0.34,capTurn));
+            // A short arc reflected from below follows the moving tab.
+            float caustic=band((lensUV.y-0.81+0.19*lensUV.x*lensUV.x)*8.5)
+                       *band((lensUV.x-0.37-path*0.48)*2.35);
+            cap+=float3(1.0,0.90,0.84)*caustic*gain*(0.076+0.16*lift);
+            float2 pivot=tilt+float2(0.48*path,0.18*lift);
+            cap=edgeLight(cap,le,lensUV,pivot,dp,capTurn,lift,gain*(0.21+0.88*lift));
+            body=mix(body,cap,bubbleMask);
+        }
+    }
+    return paintGlass(body,mask*raw.a);
+}

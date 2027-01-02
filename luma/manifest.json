@@ -1,0 +1,7410 @@
+{
+  "id": "nhatne_luma",
+  "name": "Luma",
+  "version": "1.0.0",
+  "author": "NhatNe",
+  "category": "Interface",
+  "description": "Luma · NhatNe. Bìa lớn trên nền lấy màu từ album, điều khiển ở giữa và thanh kính thu gọn. Chạm hoa trên trình phát để đổi giao diện.",
+  "flairs": [
+    "Full UI",
+    "Liquid Glass",
+    "Mini Player"
+  ],
+  "icon": "images/bloom.png",
+  "banner": "images/golden.webp",
+  "font": {
+    "regular": "fonts/Manrope_400Regular.ttf",
+    "bold": "fonts/Manrope_700Bold.ttf",
+    "scope": "app"
+  },
+  "look": {
+    "pureBlack": "true",
+    "blur": "true",
+    "elementBlur": "true",
+    "enableProgressiveBlur": "true",
+    "bottomBar": "MODULE",
+    "playerStyle": "MODULE",
+    "accentColor": "#FFD2B2",
+    "blurQuality": "MEDIUM"
+  },
+  "theme": {
+    "topBar": "hidden",
+    "coverTint": false,
+    "colors": {
+      "background": "#100E13",
+      "surface": "#211D24",
+      "ink": "#FFF9F4",
+      "muted": "#DACBCD",
+      "accent": "$accent|#FFD2B2",
+      "line": "#342C34",
+      "press": "#FFF1E5"
+    },
+    "icons": {
+      "arrow_back": "images/back.png",
+      "add": "images/plus.png",
+      "share": "images/share.png",
+      "more_vert": "images/more.png",
+      "play": "images/play.png",
+      "shuffle": "images/shuffle.png",
+      "search_outline": "images/search.png",
+      "sort_lines": "images/sort.png",
+      "torch": "images/torch.png",
+      "photo_camera": "images/camera.png"
+    },
+    "controls": {
+      "switch": {
+        "width": 50,
+        "height": 28,
+        "inset": 3,
+        "thumbWidth": 22,
+        "thumbHeight": 22,
+        "on": "$accent|#FFD2B2",
+        "off": "#3E4351",
+        "thumb": "#FFF9F4",
+        "thumbOn": "#06070B",
+        "corner": "$switchCorner|14",
+        "thumbCorner": "$switchCorner|14",
+        "swell": 1.09,
+        "shadow": 0.3,
+        "mark": "$switchMark|none"
+      },
+      "slider": {
+        "track": "$sliderTrack|4",
+        "trackHeld": 10,
+        "thumbWidth": 8,
+        "thumbHeight": 18,
+        "thumbCorner": 3,
+        "thumb": "#FFF9F4",
+        "on": "$accent|#FFD2B2",
+        "off": "#3B3D45"
+      }
+    },
+    "settings": {
+      "front": "list",
+      "card": "#211C22",
+      "corner": "$panelRadius|20",
+      "gap": "$panelGap|16",
+      "border": 0,
+      "borderColor": "#4A3B42",
+      "rowHeight": "$rowHeight|54",
+      "rowPadding": 14,
+      "divider": "#362F35",
+      "header": {
+        "upper": false,
+        "size": 15,
+        "weight": "bold",
+        "ink": "$accent|#FFD2B2",
+        "inset": 2
+      },
+      "title": {
+        "size": 15,
+        "ink": "#FFF9F4"
+      },
+      "icon": {
+        "style": "plain",
+        "size": 21,
+        "ink": "$accent|#FFD2B2"
+      },
+      "bar": {
+        "title": "start",
+        "large": 30
+      },
+      "cases": [
+        {
+          "when": "panelBorder",
+          "border": 1
+        }
+      ]
+    }
+  },
+  "settings": [
+    {
+      "key": "accent",
+      "label": "Màu nhấn",
+      "type": "select",
+      "default": "#FFD2B2",
+      "options": [
+        {
+          "value": "#FFD2B2",
+          "label": "Mơ chín"
+        },
+        {
+          "value": "#FFF7EA",
+          "label": "Ngà"
+        },
+        {
+          "value": "#FFABBC",
+          "label": "Hồng phấn"
+        },
+        {
+          "value": "#CDC1FF",
+          "label": "Tử đinh hương"
+        },
+        {
+          "value": "#B8EED8",
+          "label": "Bạc hà"
+        },
+        {
+          "value": "#C2DEFF",
+          "label": "Sương lam"
+        }
+      ]
+    },
+    {
+      "key": "opticalDetail",
+      "label": "Chi tiết kính",
+      "type": "select",
+      "default": "0.5",
+      "options": [
+        {
+          "value": "0",
+          "label": "Nhẹ"
+        },
+        {
+          "value": "0.5",
+          "label": "Mượt"
+        },
+        {
+          "value": "1",
+          "label": "Nét"
+        }
+      ]
+    },
+    {
+      "key": "liquidness",
+      "type": "slider",
+      "label": "Độ khúc xạ",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.8
+    },
+    {
+      "key": "sheetBend",
+      "type": "slider",
+      "label": "Độ uốn khi kéo",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.7
+    },
+    {
+      "key": "glassButtons",
+      "label": "Kính ở nút bấm",
+      "type": "toggle",
+      "default": "true"
+    },
+    {
+      "key": "glassMenus",
+      "label": "Kính ở menu",
+      "type": "toggle",
+      "default": "true"
+    },
+    {
+      "key": "meter",
+      "label": "Phổ âm thanh",
+      "type": "toggle",
+      "default": "true"
+    },
+    {
+      "key": "titleOnly",
+      "label": "Chỉ hiện tên bài",
+      "type": "toggle",
+      "default": "false"
+    },
+    {
+      "key": "volume",
+      "label": "Thanh âm lượng",
+      "type": "toggle",
+      "default": "false"
+    },
+    {
+      "key": "hideControls",
+      "label": "Ẩn điều khiển ở lời và hàng đợi",
+      "type": "toggle",
+      "default": "true"
+    },
+    {
+      "key": "liveWords",
+      "label": "Lời bài hát chuyển màu",
+      "type": "toggle",
+      "default": "true"
+    },
+    {
+      "key": "fullBleedDetail",
+      "label": "Bìa tràn viền ở trang chi tiết",
+      "type": "toggle",
+      "default": "true"
+    },
+    {
+      "key": "picks",
+      "label": "Danh sách nghe",
+      "type": "select",
+      "default": "recent",
+      "options": [
+        {
+          "value": "recent",
+          "label": "Nghe gần đây"
+        },
+        {
+          "value": "top",
+          "label": "Nghe nhiều"
+        },
+        {
+          "value": "liked",
+          "label": "Yêu thích"
+        },
+        {
+          "value": "queue",
+          "label": "Hàng đợi"
+        }
+      ]
+    },
+    {
+      "key": "libraryTab",
+      "label": "Mục trong thư viện",
+      "type": "select",
+      "default": "albums",
+      "options": [
+        {
+          "value": "albums",
+          "label": "Album"
+        },
+        {
+          "value": "playlists",
+          "label": "Playlist"
+        },
+        {
+          "value": "artists",
+          "label": "Nghệ sĩ"
+        },
+        {
+          "value": "songs",
+          "label": "Bài hát"
+        }
+      ]
+    },
+    {
+      "key": "discover",
+      "label": "Mục khám phá",
+      "type": "select",
+      "default": "feed",
+      "options": [
+        {
+          "value": "feed",
+          "label": "Dành cho bạn"
+        },
+        {
+          "value": "explore",
+          "label": "Mới & nổi bật"
+        }
+      ]
+    },
+    {
+      "key": "artMode",
+      "label": "Kiểu bìa",
+      "type": "select",
+      "default": "round",
+      "options": [
+        {
+          "value": "round",
+          "label": "Bo mềm"
+        },
+        {
+          "value": "square",
+          "label": "Vuông"
+        },
+        {
+          "value": "circle",
+          "label": "Tròn"
+        },
+        {
+          "value": "live",
+          "label": "Bìa động nếu có"
+        }
+      ]
+    },
+    {
+      "key": "artSize",
+      "label": "Kích thước bìa",
+      "type": "select",
+      "default": "full",
+      "options": [
+        {
+          "value": "full",
+          "label": "Lớn"
+        },
+        {
+          "value": "small",
+          "label": "Gọn"
+        }
+      ]
+    },
+    {
+      "key": "keyCap",
+      "label": "Nút phát",
+      "type": "select",
+      "default": "sun",
+      "options": [
+        {
+          "value": "sun",
+          "label": "Theo màu nhấn"
+        },
+        {
+          "value": "snow",
+          "label": "Trắng ngà"
+        },
+        {
+          "value": "plain",
+          "label": "Trong suốt"
+        }
+      ]
+    },
+    {
+      "key": "actionSlot",
+      "label": "Phím tắt",
+      "type": "select",
+      "default": "equalizer",
+      "options": [
+        {
+          "value": "equalizer",
+          "label": "Bộ chỉnh âm"
+        },
+        {
+          "value": "sleepTimer",
+          "label": "Hẹn giờ ngủ"
+        },
+        {
+          "value": "download",
+          "label": "Tải xuống"
+        },
+        {
+          "value": "radio",
+          "label": "Tạo radio"
+        },
+        {
+          "value": "editPlayer",
+          "label": "Sửa trình phát"
+        },
+        {
+          "value": "share",
+          "label": "Chia sẻ"
+        },
+        {
+          "value": "addToPlaylist",
+          "label": "Thêm vào playlist"
+        }
+      ]
+    },
+    {
+      "key": "seekShape",
+      "label": "Thanh tua",
+      "type": "select",
+      "default": "thin",
+      "options": [
+        {
+          "value": "thin",
+          "label": "Mảnh"
+        },
+        {
+          "value": "line",
+          "label": "Thẳng"
+        },
+        {
+          "value": "pill",
+          "label": "Viên nang"
+        },
+        {
+          "value": "thick",
+          "label": "Dày"
+        }
+      ]
+    },
+    {
+      "key": "clockMode",
+      "label": "Đồng hồ bên phải",
+      "type": "select",
+      "default": "remaining",
+      "options": [
+        {
+          "value": "remaining",
+          "label": "Còn lại"
+        },
+        {
+          "value": "length",
+          "label": "Tổng thời gian"
+        }
+      ]
+    },
+    {
+      "key": "waveMode",
+      "label": "Kiểu phổ",
+      "type": "select",
+      "default": "mirror",
+      "options": [
+        {
+          "value": "mirror",
+          "label": "Đối xứng"
+        },
+        {
+          "value": "wave",
+          "label": "Sóng"
+        },
+        {
+          "value": "bars",
+          "label": "Cột"
+        },
+        {
+          "value": "dots",
+          "label": "Chấm"
+        }
+      ]
+    },
+    {
+      "key": "typeSize",
+      "label": "Cỡ tên bài",
+      "type": "select",
+      "default": "normal",
+      "options": [
+        {
+          "value": "small",
+          "label": "Nhỏ"
+        },
+        {
+          "value": "normal",
+          "label": "Vừa"
+        },
+        {
+          "value": "large",
+          "label": "Lớn"
+        }
+      ]
+    },
+    {
+      "key": "trackSub",
+      "label": "Dòng dưới tên bài",
+      "type": "select",
+      "default": "artist",
+      "options": [
+        {
+          "value": "artist",
+          "label": "Nghệ sĩ"
+        },
+        {
+          "value": "album",
+          "label": "Album"
+        },
+        {
+          "value": "none",
+          "label": "Ẩn"
+        }
+      ]
+    },
+    {
+      "key": "lyricType",
+      "label": "Chữ lời bài hát",
+      "type": "select",
+      "default": "normal",
+      "options": [
+        {
+          "value": "compact",
+          "label": "Nhỏ, căn trái"
+        },
+        {
+          "value": "normal",
+          "label": "Vừa, căn trái"
+        },
+        {
+          "value": "large",
+          "label": "Lớn, căn trái"
+        },
+        {
+          "value": "center",
+          "label": "Vừa, căn giữa"
+        }
+      ]
+    },
+    {
+      "key": "queueNow",
+      "label": "Cả bài đang phát trong hàng đợi",
+      "type": "toggle",
+      "default": "false"
+    },
+    {
+      "key": "miniLayout",
+      "label": "Nút trên thanh mini",
+      "type": "select",
+      "default": "pair",
+      "options": [
+        {
+          "value": "pair",
+          "label": "Phát và bài sau"
+        },
+        {
+          "value": "trio",
+          "label": "Thêm bài trước"
+        },
+        {
+          "value": "like",
+          "label": "Thêm yêu thích"
+        },
+        {
+          "value": "queue",
+          "label": "Thêm hàng đợi"
+        }
+      ]
+    },
+    {
+      "key": "miniInfo",
+      "label": "Dòng phụ",
+      "type": "select",
+      "default": "artist",
+      "options": [
+        {
+          "value": "artist",
+          "label": "Nghệ sĩ"
+        },
+        {
+          "value": "album",
+          "label": "Album"
+        }
+      ]
+    },
+    {
+      "key": "miniCorner",
+      "label": "Bo góc kính mini",
+      "type": "slider",
+      "default": 31,
+      "min": 16,
+      "max": 34,
+      "step": 1
+    },
+    {
+      "key": "glassProfile",
+      "label": "Chất kính",
+      "type": "select",
+      "default": "manual",
+      "options": [
+        {
+          "value": "manual",
+          "label": "Tự chỉnh"
+        },
+        {
+          "value": "eco",
+          "label": "Nhẹ",
+          "glass": {
+            "blur": 2,
+            "uniforms": {
+              "opticalDetail": 0,
+              "liquidness": 0.65,
+              "sheetBend": 0.65,
+              "curvature": 0.7,
+              "splitting": 0,
+              "glints": 0.45,
+              "tintOpacity": 0.25
+            }
+          }
+        },
+        {
+          "value": "clarity",
+          "label": "Pha lê",
+          "glass": {
+            "blur": 1,
+            "uniforms": {
+              "opticalDetail": 1,
+              "liquidness": 0.95,
+              "sheetBend": 0.95,
+              "curvature": 0.94,
+              "splitting": 0.2,
+              "glints": 0.8,
+              "tintOpacity": 0.14
+            }
+          }
+        },
+        {
+          "value": "soft",
+          "label": "Kính mờ",
+          "glass": {
+            "blur": 11,
+            "uniforms": {
+              "opticalDetail": 0.5,
+              "liquidness": 0.55,
+              "sheetBend": 0.6,
+              "curvature": 0.5,
+              "splitting": 0.05,
+              "glints": 0.35,
+              "tintOpacity": 0.36
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "blurDp",
+      "label": "Độ mờ nền",
+      "type": "slider",
+      "default": 5,
+      "min": 0,
+      "max": 16,
+      "step": 1
+    },
+    {
+      "key": "curvature",
+      "label": "Độ cong mép",
+      "type": "slider",
+      "default": 0.75,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    },
+    {
+      "key": "splitting",
+      "label": "Tách màu ở viền",
+      "type": "slider",
+      "default": 0.05,
+      "min": 0,
+      "max": 0.5,
+      "step": 0.05
+    },
+    {
+      "key": "glints",
+      "label": "Độ sáng viền",
+      "type": "slider",
+      "default": 0.55,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    },
+    {
+      "key": "tintOpacity",
+      "label": "Độ đậm lớp phủ",
+      "type": "slider",
+      "default": 0.26,
+      "min": 0.1,
+      "max": 0.5,
+      "step": 0.01
+    },
+    {
+      "key": "glassTabs",
+      "label": "Kính ở thẻ lựa chọn",
+      "type": "toggle",
+      "default": "true"
+    },
+    {
+      "key": "pressLight",
+      "label": "Ánh sáng theo điểm chạm",
+      "type": "toggle",
+      "default": "true"
+    },
+    {
+      "key": "navLabels",
+      "label": "Nhãn điều hướng",
+      "type": "select",
+      "default": "never",
+      "options": [
+        {
+          "value": "only",
+          "label": "Chỉ chữ"
+        },
+        {
+          "value": "never",
+          "label": "Chỉ biểu tượng"
+        },
+        {
+          "value": "always",
+          "label": "Chữ và biểu tượng"
+        }
+      ]
+    },
+    {
+      "key": "material",
+      "label": "Nền thanh dưới",
+      "type": "select",
+      "default": "glass",
+      "options": [
+        {
+          "value": "glass",
+          "label": "Kính"
+        },
+        {
+          "value": "solid",
+          "label": "Đặc"
+        },
+        {
+          "value": "clear",
+          "label": "Trong suốt"
+        }
+      ]
+    },
+    {
+      "key": "marker",
+      "label": "Dấu mục đang mở",
+      "type": "select",
+      "default": "pill",
+      "options": [
+        {
+          "value": "line",
+          "label": "Gạch chân"
+        },
+        {
+          "value": "dot",
+          "label": "Chấm"
+        },
+        {
+          "value": "glow",
+          "label": "Hào quang"
+        },
+        {
+          "value": "pill",
+          "label": "Nền bo tròn"
+        },
+        {
+          "value": "none",
+          "label": "Chỉ đổi màu"
+        }
+      ]
+    },
+    {
+      "key": "navHeight",
+      "label": "Chiều cao",
+      "type": "slider",
+      "default": 60,
+      "min": 50,
+      "max": 64,
+      "step": 1
+    },
+    {
+      "key": "navSide",
+      "label": "Lề hai bên",
+      "type": "slider",
+      "default": 14,
+      "min": 8,
+      "max": 24,
+      "step": 1
+    },
+    {
+      "key": "navRadius",
+      "label": "Bo góc",
+      "type": "slider",
+      "default": 30,
+      "min": 0,
+      "max": 32,
+      "step": 1
+    },
+    {
+      "key": "navIcon",
+      "label": "Cỡ biểu tượng",
+      "type": "slider",
+      "default": 23,
+      "min": 18,
+      "max": 26,
+      "step": 1
+    },
+    {
+      "key": "navDrag",
+      "label": "Trượt để chuyển mục",
+      "type": "toggle",
+      "default": "true"
+    },
+    {
+      "key": "navCollapse",
+      "label": "Thu gọn khi cuộn",
+      "type": "toggle",
+      "default": "false"
+    },
+    {
+      "key": "navThreshold",
+      "label": "Quãng cuộn để thu",
+      "type": "slider",
+      "default": 60,
+      "min": 30,
+      "max": 140,
+      "step": 5
+    },
+    {
+      "key": "navStiff",
+      "label": "Độ cứng lò xo",
+      "type": "slider",
+      "default": 250,
+      "min": 100,
+      "max": 750,
+      "step": 25
+    },
+    {
+      "key": "navDamp",
+      "label": "Độ giảm chấn",
+      "type": "slider",
+      "default": 0.88,
+      "min": 0.5,
+      "max": 1,
+      "step": 0.02
+    },
+    {
+      "key": "navGel",
+      "label": "Độ co giãn khi thu",
+      "type": "slider",
+      "default": 0.38,
+      "min": 0,
+      "max": 1,
+      "step": 0.02
+    },
+    {
+      "key": "navFollow",
+      "label": "Độ bám khi kéo",
+      "type": "slider",
+      "default": 0.8,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    },
+    {
+      "key": "navSwell",
+      "label": "Độ nở khi chạm",
+      "type": "slider",
+      "default": 0.04,
+      "min": 0,
+      "max": 0.12,
+      "step": 0.01
+    },
+    {
+      "key": "homeShelf",
+      "label": "Kệ nhạc",
+      "type": "select",
+      "default": "albums",
+      "options": [
+        {
+          "value": "albums",
+          "label": "Album"
+        },
+        {
+          "value": "playlists",
+          "label": "Playlist"
+        },
+        {
+          "value": "artists",
+          "label": "Nghệ sĩ"
+        },
+        {
+          "value": "none",
+          "label": "Ẩn kệ"
+        }
+      ]
+    },
+    {
+      "key": "homeNow",
+      "label": "Thẻ bài đang phát",
+      "type": "toggle",
+      "default": "false"
+    },
+    {
+      "key": "homeLinks",
+      "label": "Lối tắt nhanh",
+      "type": "toggle",
+      "default": "true"
+    },
+    {
+      "key": "showStats",
+      "label": "Thống kê ở trang Nghe",
+      "type": "toggle",
+      "default": "false"
+    },
+    {
+      "key": "libraryProgress",
+      "label": "Tiến độ đồng bộ",
+      "type": "toggle",
+      "default": "true"
+    },
+    {
+      "key": "libraryLinks",
+      "label": "Lối tắt thư viện",
+      "type": "toggle",
+      "default": "true"
+    },
+    {
+      "key": "hideTopPicks",
+      "label": "Ẩn gợi ý hôm nay",
+      "type": "toggle",
+      "default": "false"
+    },
+    {
+      "key": "hideRecents",
+      "label": "Ẩn nghe lại",
+      "type": "toggle",
+      "default": "false"
+    },
+    {
+      "key": "hideMoods",
+      "label": "Ẩn tâm trạng và thể loại",
+      "type": "toggle",
+      "default": "false"
+    },
+    {
+      "key": "hideVideos",
+      "label": "Ẩn video",
+      "type": "toggle",
+      "default": "false"
+    },
+    {
+      "key": "panelRadius",
+      "label": "Bo góc nhóm",
+      "type": "slider",
+      "default": 20,
+      "min": 0,
+      "max": 28,
+      "step": 1
+    },
+    {
+      "key": "panelGap",
+      "label": "Khoảng cách nhóm",
+      "type": "slider",
+      "default": 16,
+      "min": 6,
+      "max": 28,
+      "step": 1
+    },
+    {
+      "key": "rowHeight",
+      "label": "Chiều cao mỗi dòng",
+      "type": "slider",
+      "default": 54,
+      "min": 46,
+      "max": 68,
+      "step": 2
+    },
+    {
+      "key": "panelBorder",
+      "label": "Viền mảnh quanh nhóm",
+      "type": "toggle",
+      "default": "false"
+    },
+    {
+      "key": "switchMark",
+      "label": "Dấu trên công tắc",
+      "type": "select",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "Trơn"
+        },
+        {
+          "value": "line",
+          "label": "Vạch"
+        },
+        {
+          "value": "dots",
+          "label": "Chấm"
+        }
+      ]
+    },
+    {
+      "key": "switchCorner",
+      "label": "Bo góc công tắc",
+      "type": "slider",
+      "default": 14,
+      "min": 2,
+      "max": 14,
+      "step": 1
+    },
+    {
+      "key": "sliderTrack",
+      "label": "Độ dày thanh trượt",
+      "type": "slider",
+      "default": 4,
+      "min": 2,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "key": "popupMode",
+      "label": "Kiểu menu",
+      "type": "select",
+      "default": "popup",
+      "options": [
+        {
+          "value": "popup",
+          "label": "Cửa sổ nổi"
+        },
+        {
+          "value": "sheet",
+          "label": "Từ cạnh dưới"
+        }
+      ]
+    },
+    {
+      "key": "popupSize",
+      "label": "Chiều rộng menu nổi",
+      "type": "slider",
+      "default": 280,
+      "min": 240,
+      "max": 340,
+      "step": 5
+    },
+    {
+      "key": "popupRadius",
+      "label": "Bo góc menu nổi",
+      "type": "slider",
+      "default": 22,
+      "min": 0,
+      "max": 30,
+      "step": 1
+    },
+    {
+      "key": "popupShade",
+      "label": "Độ tối sau menu nổi",
+      "type": "slider",
+      "default": 0.32,
+      "min": 0.1,
+      "max": 0.7,
+      "step": 0.02
+    },
+    {
+      "key": "playerScale",
+      "label": "Tỉ lệ trình phát",
+      "type": "slider",
+      "default": 1,
+      "min": 0.9,
+      "max": 1.04,
+      "step": 0.02
+    },
+    {
+      "key": "lockArt",
+      "label": "Bìa khi khóa",
+      "type": "select",
+      "default": "round",
+      "options": [
+        {
+          "value": "round",
+          "label": "Bo mềm"
+        },
+        {
+          "value": "circle",
+          "label": "Tròn"
+        },
+        {
+          "value": "flower",
+          "label": "Hoa Luma"
+        }
+      ]
+    },
+    {
+      "key": "lockWords",
+      "label": "Thông tin khi khóa",
+      "type": "select",
+      "default": "both",
+      "options": [
+        {
+          "value": "both",
+          "label": "Bài và nghệ sĩ"
+        },
+        {
+          "value": "title",
+          "label": "Chỉ tên bài"
+        },
+        {
+          "value": "none",
+          "label": "Ẩn cả hai"
+        }
+      ]
+    },
+    {
+      "key": "lockTools",
+      "label": "Đèn pin và máy ảnh",
+      "type": "toggle",
+      "default": "true"
+    },
+    {
+      "key": "lockExtras",
+      "label": "Yêu thích và đầu ra âm thanh",
+      "type": "toggle",
+      "default": "true"
+    },
+    {
+      "key": "lockSeek",
+      "label": "Thanh tua khi khóa",
+      "type": "toggle",
+      "default": "true"
+    },
+    {
+      "key": "featured",
+      "type": "select",
+      "label": "Ảnh đầu trang",
+      "default": "golden",
+      "options": [
+        {
+          "value": "golden",
+          "label": "Golden Hour"
+        },
+        {
+          "value": "night",
+          "label": "Night Drive"
+        },
+        {
+          "value": "none",
+          "label": "Ẩn ảnh"
+        }
+      ]
+    }
+  ],
+  "glass": {
+    "shader": "shaders/liquid_glass.agsl",
+    "blur": "$blurDp",
+    "margin": 9,
+    "outline": false,
+    "shadow": true,
+    "uniforms": {
+      "liquidness": "$liquidness",
+      "curvature": "$curvature",
+      "tintOpacity": "$tintOpacity",
+      "splitting": "$splitting",
+      "glints": "$glints",
+      "sheetBend": "$sheetBend",
+      "opticalDetail": "$opticalDetail",
+      "miniHeight": 68,
+      "miniCorner": "$miniCorner"
+    },
+    "fallback": {
+      "tint": "#E01B171E",
+      "rim": "#45FFE1CC",
+      "sheen": 0.13
+    },
+    "buttons": "$glassButtons",
+    "popups": "$glassMenus",
+    "tabs": "$glassTabs",
+    "press": {
+      "swell": 0.065,
+      "light": 0.25,
+      "lamp": 0.14,
+      "when": "pressLight"
+    }
+  },
+  "bar": {
+    "designWidth": 390,
+    "maxFit": 1.15,
+    "settingsInHeader": true,
+    "pillOverflow": true,
+    "tabs": [
+      {
+        "tab": "home",
+        "icon": "images/cut.png",
+        "iconOn": "images/home-on.png",
+        "label": "Nghe"
+      },
+      {
+        "page": "explore",
+        "icon": "images/dig.png",
+        "label": "Khám phá"
+      },
+      {
+        "page": "radio",
+        "icon": "images/radio.png",
+        "label": "Radio"
+      },
+      {
+        "tab": "library",
+        "icon": "images/crate.png",
+        "label": "Thư viện"
+      },
+      {
+        "tab": "search",
+        "icon": "images/search.png",
+        "label": "Tìm"
+      }
+    ],
+    "height": "$navHeight|60",
+    "side": "$navSide|14",
+    "material": "$material|glass",
+    "labels": "$navLabels|never",
+    "iconSize": "$navIcon|23",
+    "color": "#ECE1E2",
+    "active": "$accent|#FFD2B2",
+    "indicator": {
+      "type": "$marker|pill",
+      "color": "$accent|#FFD2B2",
+      "cases": [
+        {
+          "when": "marker=pill",
+          "color": "#31FFD7BA",
+          "corner": 25
+        }
+      ]
+    },
+    "drag": "$navDrag|true",
+    "outline": false,
+    "shadow": true,
+    "ends": 6,
+    "swell": "$navSwell|0.04",
+    "collapse": {
+      "onScroll": true,
+      "threshold": "$navThreshold|60",
+      "standalone": "search",
+      "mergeWhenExpanded": false,
+      "mergeMini": false,
+      "height": 51,
+      "gap": 10,
+      "stiffness": "$navStiff|250",
+      "damping": "$navDamp|0.88",
+      "follow": "$navFollow|0.8",
+      "gel": "$navGel|0.38",
+      "when": "navCollapse"
+    },
+    "motion": {
+      "transition": "spring",
+      "mini": 0.74
+    },
+    "wide": {
+      "widest": 580,
+      "room": 74,
+      "designWidth": 600,
+      "maxFit": 1.04,
+      "ends": 6,
+      "height": 51
+    },
+    "corner": "$navRadius|30",
+    "labelSize": 12,
+    "labelWeight": "bold",
+    "cases": [
+      {
+        "when": "navLabels=always",
+        "labelSize": 10
+      },
+      {
+        "when": "material=clear",
+        "shadow": false
+      }
+    ]
+  },
+  "mini": {
+    "align": "start",
+    "height": 68,
+    "side": 14,
+    "padding": 2,
+    "designWidth": 390,
+    "maxFit": 1,
+    "blocks": [
+      {
+        "type": "column",
+        "gap": 1,
+        "blocks": [
+          {
+            "type": "title",
+            "size": 14,
+            "weight": "bold",
+            "color": "#FFF9F4",
+            "align": "start",
+            "lines": 1,
+            "lineHeight": 1.24,
+            "when": "!titleOnly"
+          },
+          {
+            "type": "title",
+            "size": 15,
+            "weight": "bold",
+            "color": "#FFF9F4",
+            "align": "start",
+            "lines": 1,
+            "lineHeight": 1.24,
+            "when": "titleOnly"
+          },
+          {
+            "type": "column",
+            "gap": 0,
+            "blocks": [
+              {
+                "type": "artist",
+                "size": 12,
+                "weight": "normal",
+                "color": "#E1FFFFFF",
+                "align": "start",
+                "lines": 1,
+                "lineHeight": 1.24,
+                "when": "miniInfo=artist"
+              },
+              {
+                "type": "album",
+                "size": 12,
+                "weight": "normal",
+                "color": "#E1FFFFFF",
+                "align": "start",
+                "lines": 1,
+                "lineHeight": 1.24,
+                "when": "miniInfo=album"
+              }
+            ],
+            "when": "!titleOnly"
+          }
+        ]
+      },
+      {
+        "type": "button",
+        "action": "previous",
+        "image": "images/previous.png",
+        "size": 44,
+        "color": "#FFF9F4",
+        "fill": "#00000000",
+        "tint": "#FFF9F4",
+        "when": "miniLayout=trio"
+      },
+      {
+        "type": "button",
+        "action": "like",
+        "image": "images/star.png",
+        "size": 44,
+        "color": "$accent|#FFD2B2",
+        "fill": "#00000000",
+        "tint": "$accent|#FFD2B2",
+        "when": "miniLayout=like",
+        "imageOn": "images/star-on.png"
+      },
+      {
+        "type": "button",
+        "action": "queue",
+        "image": "images/queue.png",
+        "size": 44,
+        "color": "#FFF9F4",
+        "fill": "#00000000",
+        "tint": "#FFF9F4",
+        "when": "miniLayout=queue"
+      },
+      {
+        "type": "button",
+        "action": "playPause",
+        "image": "images/play.png",
+        "size": 46,
+        "color": "#241519",
+        "fill": "$accent|#FFD2B2",
+        "tint": "#241519",
+        "imageOn": "images/pause.png"
+      },
+      {
+        "type": "button",
+        "action": "next",
+        "image": "images/next.png",
+        "size": 44,
+        "color": "#FFF9F4",
+        "fill": "#00000000",
+        "tint": "#FFF9F4"
+      }
+    ],
+    "wide": {
+      "height": 68,
+      "side": 22,
+      "widest": 580,
+      "blocks": [
+        {
+          "type": "column",
+          "gap": 1,
+          "blocks": [
+            {
+              "type": "title",
+              "size": 14,
+              "weight": "bold",
+              "color": "#FFF9F4",
+              "align": "start",
+              "lines": 1,
+              "lineHeight": 1.24,
+              "when": "!titleOnly"
+            },
+            {
+              "type": "title",
+              "size": 15,
+              "weight": "bold",
+              "color": "#FFF9F4",
+              "align": "start",
+              "lines": 1,
+              "lineHeight": 1.24,
+              "when": "titleOnly"
+            },
+            {
+              "type": "column",
+              "gap": 0,
+              "blocks": [
+                {
+                  "type": "artist",
+                  "size": 12,
+                  "weight": "normal",
+                  "color": "#E1FFFFFF",
+                  "align": "start",
+                  "lines": 1,
+                  "lineHeight": 1.24,
+                  "when": "miniInfo=artist"
+                },
+                {
+                  "type": "album",
+                  "size": 12,
+                  "weight": "normal",
+                  "color": "#E1FFFFFF",
+                  "align": "start",
+                  "lines": 1,
+                  "lineHeight": 1.24,
+                  "when": "miniInfo=album"
+                }
+              ],
+              "when": "!titleOnly"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "action": "previous",
+          "image": "images/previous.png",
+          "size": 44,
+          "color": "#FFF9F4",
+          "fill": "#00000000",
+          "tint": "#FFF9F4",
+          "when": "miniLayout=trio"
+        },
+        {
+          "type": "button",
+          "action": "like",
+          "image": "images/star.png",
+          "size": 44,
+          "color": "$accent|#FFD2B2",
+          "fill": "#00000000",
+          "tint": "$accent|#FFD2B2",
+          "when": "miniLayout=like",
+          "imageOn": "images/star-on.png"
+        },
+        {
+          "type": "button",
+          "action": "queue",
+          "image": "images/queue.png",
+          "size": 44,
+          "color": "#FFF9F4",
+          "fill": "#00000000",
+          "tint": "#FFF9F4",
+          "when": "miniLayout=queue"
+        },
+        {
+          "type": "button",
+          "action": "playPause",
+          "image": "images/play.png",
+          "size": 46,
+          "color": "#241519",
+          "fill": "$accent|#FFD2B2",
+          "tint": "#241519",
+          "imageOn": "images/pause.png"
+        },
+        {
+          "type": "button",
+          "action": "next",
+          "image": "images/next.png",
+          "size": 44,
+          "color": "#FFF9F4",
+          "fill": "#00000000",
+          "tint": "#FFF9F4"
+        }
+      ],
+      "maxFit": 1
+    },
+    "beside": {
+      "height": 68,
+      "side": 23,
+      "widest": 766,
+      "leadWidth": 210,
+      "lead": [
+        {
+          "type": "button",
+          "action": "shuffle",
+          "image": "images/shuffle.png",
+          "size": 44,
+          "color": "#FFF9F4",
+          "fill": "#00000000",
+          "tint": "#FFF9F4"
+        },
+        {
+          "type": "button",
+          "action": "previous",
+          "image": "images/previous.png",
+          "size": 44,
+          "color": "#FFF9F4",
+          "fill": "#00000000",
+          "tint": "#FFF9F4"
+        },
+        {
+          "type": "button",
+          "action": "repeat",
+          "image": "images/repeat.png",
+          "size": 44,
+          "color": "#FFF9F4",
+          "fill": "#00000000",
+          "tint": "#FFF9F4"
+        },
+        {
+          "type": "button",
+          "action": "lyrics",
+          "image": "images/mic.png",
+          "size": 44,
+          "color": "#FFF9F4",
+          "fill": "#00000000",
+          "tint": "#FFF9F4"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "column",
+          "gap": 1,
+          "blocks": [
+            {
+              "type": "title",
+              "size": 14,
+              "weight": "bold",
+              "color": "#FFF9F4",
+              "align": "start",
+              "lines": 1,
+              "lineHeight": 1.24,
+              "when": "!titleOnly"
+            },
+            {
+              "type": "title",
+              "size": 15,
+              "weight": "bold",
+              "color": "#FFF9F4",
+              "align": "start",
+              "lines": 1,
+              "lineHeight": 1.24,
+              "when": "titleOnly"
+            },
+            {
+              "type": "column",
+              "gap": 0,
+              "blocks": [
+                {
+                  "type": "artist",
+                  "size": 12,
+                  "weight": "normal",
+                  "color": "#E1FFFFFF",
+                  "align": "start",
+                  "lines": 1,
+                  "lineHeight": 1.24,
+                  "when": "miniInfo=artist"
+                },
+                {
+                  "type": "album",
+                  "size": 12,
+                  "weight": "normal",
+                  "color": "#E1FFFFFF",
+                  "align": "start",
+                  "lines": 1,
+                  "lineHeight": 1.24,
+                  "when": "miniInfo=album"
+                }
+              ],
+              "when": "!titleOnly"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "action": "playPause",
+          "image": "images/play.png",
+          "size": 46,
+          "color": "#241519",
+          "fill": "$accent|#FFD2B2",
+          "tint": "#241519",
+          "imageOn": "images/pause.png"
+        },
+        {
+          "type": "button",
+          "action": "next",
+          "image": "images/next.png",
+          "size": 44,
+          "color": "#FFF9F4",
+          "fill": "#00000000",
+          "tint": "#FFF9F4"
+        }
+      ],
+      "maxFit": 1
+    }
+  },
+  "player": {
+    "id": "luma_player",
+    "name": "Luma",
+    "designWidth": 390,
+    "maxFit": 1.12,
+    "padding": 24,
+    "align": "center",
+    "handle": false,
+    "menuButton": {
+      "side": "hidden",
+      "size": 46
+    },
+    "background": {
+      "type": "shader",
+      "shader": "shaders/dusk.agsl",
+      "fallback": {
+        "type": "coverBlur",
+        "blur": 46,
+        "dim": 0.72
+      }
+    },
+    "open": "morph",
+    "pageOpen": "fade",
+    "header": [
+      {
+        "type": "button",
+        "action": "close",
+        "image": "images/down.png",
+        "size": 46,
+        "color": "#FFF9F4",
+        "fill": "#00000000",
+        "tint": "#FFF9F4"
+      },
+      {
+        "type": "space",
+        "size": 0,
+        "grow": true
+      },
+      {
+        "type": "box",
+        "corner": 0,
+        "padding": 8,
+        "gap": 0,
+        "blocks": [
+          {
+            "type": "image",
+            "image": "images/bloom.png",
+            "fit": "fit",
+            "width": 30,
+            "height": 30,
+            "corner": 0
+          }
+        ],
+        "page": "luma",
+        "width": 46,
+        "height": 46
+      },
+      {
+        "type": "space",
+        "size": 0,
+        "grow": true
+      },
+      {
+        "type": "button",
+        "action": "otherMenu",
+        "image": "images/more.png",
+        "size": 46,
+        "color": "#FFF9F4",
+        "fill": "#00000000",
+        "tint": "#FFF9F4"
+      }
+    ],
+    "keyframes": {
+      "hit": {
+        "0%": {
+          "scale": 1
+        },
+        "31%": {
+          "scale": 0.918
+        },
+        "73%": {
+          "scale": 1.016
+        },
+        "100%": {
+          "scale": 1
+        }
+      },
+      "glisten": {
+        "0%": {
+          "scale": 0.85,
+          "rotate": -7
+        },
+        "57%": {
+          "scale": 1.13,
+          "rotate": 4
+        },
+        "100%": {
+          "scale": 1,
+          "rotate": 0
+        }
+      },
+      "rise": {
+        "0%": {
+          "y": 5,
+          "opacity": 0.62
+        },
+        "100%": {
+          "y": 0,
+          "opacity": 1
+        }
+      }
+    },
+    "controls": {
+      "padding": 26,
+      "hide": "hideControls",
+      "blocks": [
+        {
+          "type": "row",
+          "gap": 0,
+          "blocks": [
+            {
+              "type": "column",
+              "gap": 3,
+              "blocks": [
+                {
+                  "type": "title",
+                  "size": 21,
+                  "weight": "bold",
+                  "color": "#FFF9F4",
+                  "align": "start",
+                  "lines": 1,
+                  "lineHeight": 1.24,
+                  "when": "typeSize=small",
+                  "spacing": -0.022
+                },
+                {
+                  "type": "title",
+                  "size": 27,
+                  "weight": "bold",
+                  "color": "#FFF9F4",
+                  "align": "start",
+                  "lines": 1,
+                  "lineHeight": 1.24,
+                  "when": "typeSize=normal",
+                  "spacing": -0.022
+                },
+                {
+                  "type": "title",
+                  "size": 32,
+                  "weight": "bold",
+                  "color": "#FFF9F4",
+                  "align": "start",
+                  "lines": 1,
+                  "lineHeight": 1.24,
+                  "when": "typeSize=large",
+                  "spacing": -0.022
+                },
+                {
+                  "type": "box",
+                  "corner": 0,
+                  "padding": 0,
+                  "gap": 0,
+                  "blocks": [
+                    {
+                      "type": "artist",
+                      "size": 16,
+                      "weight": "normal",
+                      "color": "#DACBCD",
+                      "align": "start",
+                      "lines": 1,
+                      "lineHeight": 1.24
+                    }
+                  ],
+                  "action": "artist",
+                  "when": "trackSub=artist"
+                },
+                {
+                  "type": "box",
+                  "corner": 0,
+                  "padding": 0,
+                  "gap": 0,
+                  "blocks": [
+                    {
+                      "type": "album",
+                      "size": 16,
+                      "weight": "normal",
+                      "color": "#DACBCD",
+                      "align": "start",
+                      "lines": 1,
+                      "lineHeight": 1.24
+                    }
+                  ],
+                  "action": "album",
+                  "when": "trackSub=album"
+                }
+              ],
+              "when": "!@queuePage"
+            },
+            {
+              "type": "box",
+              "corner": 0,
+              "padding": 0,
+              "gap": 0,
+              "blocks": [
+                {
+                  "type": "button",
+                  "action": "like",
+                  "image": "images/star.png",
+                  "size": 46,
+                  "color": "#FFF9F4",
+                  "fill": "#0EFFFFFF",
+                  "tint": "#FFF9F4",
+                  "when": "!@liked"
+                },
+                {
+                  "type": "button",
+                  "action": "like",
+                  "image": "images/star-on.png",
+                  "size": 46,
+                  "color": "$accent|#FFD2B2",
+                  "fill": "#18FFE0CA",
+                  "tint": "$accent|#FFD2B2",
+                  "when": "@liked",
+                  "on": {
+                    "like": {
+                      "keyframes": "glisten",
+                      "duration": 290,
+                      "easing": "ease-out"
+                    }
+                  }
+                }
+              ],
+              "width": 46,
+              "height": 46,
+              "when": "!@queuePage"
+            }
+          ],
+          "part": "titles",
+          "when": "!@lyricsPage"
+        },
+        {
+          "type": "space",
+          "size": 10,
+          "grow": false
+        },
+        {
+          "type": "progress",
+          "style": "thin",
+          "color": "$accent|#FFD2B2",
+          "track": "#38FFFFFF",
+          "times": false,
+          "seek": true,
+          "when": "seekShape=thin",
+          "part": "timeline"
+        },
+        {
+          "type": "progress",
+          "style": "line",
+          "color": "$accent|#FFD2B2",
+          "track": "#38FFFFFF",
+          "times": false,
+          "seek": true,
+          "when": "seekShape=line",
+          "part": "timeline"
+        },
+        {
+          "type": "progress",
+          "style": "pill",
+          "color": "$accent|#FFD2B2",
+          "track": "#38FFFFFF",
+          "times": false,
+          "seek": true,
+          "when": "seekShape=pill",
+          "part": "timeline"
+        },
+        {
+          "type": "progress",
+          "style": "thick",
+          "color": "$accent|#FFD2B2",
+          "track": "#38FFFFFF",
+          "times": false,
+          "seek": true,
+          "when": "seekShape=thick",
+          "part": "timeline"
+        },
+        {
+          "type": "row",
+          "gap": 0,
+          "blocks": [
+            {
+              "type": "time",
+              "size": 12,
+              "weight": "normal",
+              "color": "#DCD9CECF",
+              "align": "start",
+              "lines": 1,
+              "lineHeight": 1.24,
+              "wrap": true,
+              "show": "elapsed"
+            },
+            {
+              "type": "space",
+              "size": 0,
+              "grow": true
+            },
+            {
+              "type": "box",
+              "corner": 0,
+              "padding": 0,
+              "gap": 0,
+              "blocks": [
+                {
+                  "type": "space",
+                  "size": 0,
+                  "grow": true
+                },
+                {
+                  "type": "visualizer",
+                  "style": "mirror",
+                  "count": 12,
+                  "height": 17,
+                  "color": "$accent|#FFD2B2",
+                  "round": true,
+                  "fill": 0.58,
+                  "when": "waveMode=mirror"
+                },
+                {
+                  "type": "visualizer",
+                  "style": "bars",
+                  "count": 12,
+                  "height": 17,
+                  "color": "$accent|#FFD2B2",
+                  "round": true,
+                  "fill": 0.58,
+                  "when": "waveMode=bars"
+                },
+                {
+                  "type": "visualizer",
+                  "style": "wave",
+                  "count": 12,
+                  "height": 17,
+                  "color": "$accent|#FFD2B2",
+                  "round": true,
+                  "fill": 0.58,
+                  "when": "waveMode=wave"
+                },
+                {
+                  "type": "visualizer",
+                  "style": "dots",
+                  "count": 12,
+                  "height": 17,
+                  "color": "$accent|#FFD2B2",
+                  "round": true,
+                  "fill": 0.58,
+                  "when": "waveMode=dots"
+                },
+                {
+                  "type": "space",
+                  "size": 0,
+                  "grow": true
+                }
+              ],
+              "action": "streamInfo",
+              "width": 65,
+              "height": 40,
+              "when": "meter"
+            },
+            {
+              "type": "button",
+              "action": "streamInfo",
+              "image": "images/info.png",
+              "size": 40,
+              "color": "#DACBCD",
+              "fill": "#00000000",
+              "tint": "#DACBCD",
+              "when": "!meter"
+            },
+            {
+              "type": "space",
+              "size": 0,
+              "grow": true
+            },
+            {
+              "type": "time",
+              "size": 12,
+              "weight": "normal",
+              "color": "#DCD9CECF",
+              "align": "start",
+              "lines": 1,
+              "lineHeight": 1.24,
+              "wrap": true,
+              "show": "remaining",
+              "when": "clockMode=remaining"
+            },
+            {
+              "type": "time",
+              "size": 12,
+              "weight": "normal",
+              "color": "#DCD9CECF",
+              "align": "start",
+              "lines": 1,
+              "lineHeight": 1.24,
+              "wrap": true,
+              "show": "length",
+              "when": "clockMode=length"
+            }
+          ],
+          "part": "timeline"
+        },
+        {
+          "type": "space",
+          "size": 4,
+          "grow": false
+        },
+        {
+          "type": "row",
+          "gap": 0,
+          "blocks": [
+            {
+              "type": "button",
+              "action": "shuffle",
+              "image": "images/shuffle.png",
+              "size": 44,
+              "color": "#DACBCD",
+              "fill": "#00000000",
+              "tint": "#DACBCD",
+              "when": "!@shuffle"
+            },
+            {
+              "type": "button",
+              "action": "shuffle",
+              "image": "images/shuffle.png",
+              "size": 44,
+              "color": "$accent|#FFD2B2",
+              "fill": "#23FFE5CE",
+              "tint": "$accent|#FFD2B2",
+              "when": "@shuffle"
+            },
+            {
+              "type": "space",
+              "size": 0,
+              "grow": true
+            },
+            {
+              "type": "button",
+              "action": "previous",
+              "image": "images/previous.png",
+              "size": 54,
+              "color": "#FFF9F4",
+              "fill": "#00000000",
+              "tint": "#FFF9F4"
+            },
+            {
+              "type": "space",
+              "size": 0,
+              "grow": true
+            },
+            {
+              "type": "button",
+              "action": "playPause",
+              "image": "images/play.png",
+              "size": 76,
+              "color": "#241519",
+              "fill": "$accent|#FFD2B2",
+              "tint": "#241519",
+              "when": "keyCap=sun",
+              "imageOn": "images/pause.png"
+            },
+            {
+              "type": "button",
+              "action": "playPause",
+              "image": "images/play.png",
+              "size": 76,
+              "color": "#17151C",
+              "fill": "#FFF9F6",
+              "tint": "#17151C",
+              "when": "keyCap=snow",
+              "imageOn": "images/pause.png"
+            },
+            {
+              "type": "button",
+              "action": "playPause",
+              "image": "images/play.png",
+              "size": 76,
+              "color": "#FFF9F4",
+              "fill": "#19FFFFFF",
+              "tint": "#FFF9F4",
+              "when": "keyCap=plain",
+              "imageOn": "images/pause.png"
+            },
+            {
+              "type": "space",
+              "size": 0,
+              "grow": true
+            },
+            {
+              "type": "button",
+              "action": "next",
+              "image": "images/next.png",
+              "size": 54,
+              "color": "#FFF9F4",
+              "fill": "#00000000",
+              "tint": "#FFF9F4"
+            },
+            {
+              "type": "space",
+              "size": 0,
+              "grow": true
+            },
+            {
+              "type": "button",
+              "action": "repeat",
+              "image": "images/repeat.png",
+              "size": 44,
+              "color": "#DACBCD",
+              "fill": "#00000000",
+              "tint": "#DACBCD",
+              "when": "!@repeat"
+            },
+            {
+              "type": "button",
+              "action": "repeat",
+              "image": "images/repeat.png",
+              "size": 44,
+              "color": "$accent|#FFD2B2",
+              "fill": "#23FFE5CE",
+              "tint": "$accent|#FFD2B2",
+              "when": "@repeat"
+            }
+          ],
+          "part": "transport"
+        },
+        {
+          "type": "volume",
+          "icons": true,
+          "style": "thin",
+          "color": "$accent|#FFD2B2",
+          "track": "#43FFFFFF",
+          "when": "volume"
+        },
+        {
+          "type": "space",
+          "size": 14,
+          "grow": false
+        },
+        {
+          "type": "box",
+          "corner": 28,
+          "padding": 5,
+          "gap": 0,
+          "blocks": [
+            {
+              "type": "button",
+              "action": "lyrics",
+              "image": "images/mic.png",
+              "size": 44,
+              "color": "#FFF9F4",
+              "fill": "#00000000",
+              "tint": "#FFF9F4",
+              "when": "!@lyricsPage"
+            },
+            {
+              "type": "button",
+              "action": "close",
+              "image": "images/mic.png",
+              "size": 44,
+              "color": "$accent|#FFD2B2",
+              "fill": "#24FFFFFF",
+              "tint": "$accent|#FFD2B2",
+              "when": "@lyricsPage"
+            },
+            {
+              "type": "space",
+              "size": 0,
+              "grow": true
+            },
+            {
+              "type": "button",
+              "action": "equalizer",
+              "image": "images/eq.png",
+              "size": 44,
+              "color": "#DACBCD",
+              "fill": "#00000000",
+              "tint": "#DACBCD",
+              "when": "actionSlot=equalizer"
+            },
+            {
+              "type": "button",
+              "action": "sleepTimer",
+              "image": "images/timer.png",
+              "size": 44,
+              "color": "#DACBCD",
+              "fill": "#00000000",
+              "tint": "#DACBCD",
+              "when": "actionSlot=sleepTimer"
+            },
+            {
+              "type": "button",
+              "action": "download",
+              "image": "images/download.png",
+              "size": 44,
+              "color": "#DACBCD",
+              "fill": "#00000000",
+              "tint": "#DACBCD",
+              "when": "actionSlot=download"
+            },
+            {
+              "type": "button",
+              "action": "radio",
+              "image": "images/radio.png",
+              "size": 44,
+              "color": "#DACBCD",
+              "fill": "#00000000",
+              "tint": "#DACBCD",
+              "when": "actionSlot=radio"
+            },
+            {
+              "type": "button",
+              "action": "editPlayer",
+              "image": "images/album.png",
+              "size": 44,
+              "color": "#DACBCD",
+              "fill": "#00000000",
+              "tint": "#DACBCD",
+              "when": "actionSlot=editPlayer"
+            },
+            {
+              "type": "button",
+              "action": "share",
+              "image": "images/share.png",
+              "size": 44,
+              "color": "#DACBCD",
+              "fill": "#00000000",
+              "tint": "#DACBCD",
+              "when": "actionSlot=share"
+            },
+            {
+              "type": "button",
+              "action": "addToPlaylist",
+              "image": "images/plus.png",
+              "size": 44,
+              "color": "#DACBCD",
+              "fill": "#00000000",
+              "tint": "#DACBCD",
+              "when": "actionSlot=addToPlaylist"
+            },
+            {
+              "type": "space",
+              "size": 0,
+              "grow": true
+            },
+            {
+              "type": "button",
+              "action": "customise",
+              "image": "images/mixer.png",
+              "size": 44,
+              "color": "$accent|#FFD2B2",
+              "fill": "#00000000",
+              "tint": "$accent|#FFD2B2"
+            },
+            {
+              "type": "space",
+              "size": 0,
+              "grow": true
+            },
+            {
+              "type": "button",
+              "action": "output",
+              "image": "images/output.png",
+              "size": 44,
+              "color": "#DACBCD",
+              "fill": "#00000000",
+              "tint": "#DACBCD"
+            },
+            {
+              "type": "space",
+              "size": 0,
+              "grow": true
+            },
+            {
+              "type": "button",
+              "action": "queue",
+              "image": "images/queue.png",
+              "size": 44,
+              "color": "#FFF9F4",
+              "fill": "#00000000",
+              "tint": "#FFF9F4",
+              "when": "!@queuePage"
+            },
+            {
+              "type": "button",
+              "action": "close",
+              "image": "images/queue.png",
+              "size": 44,
+              "color": "$accent|#FFD2B2",
+              "fill": "#24FFFFFF",
+              "tint": "$accent|#FFD2B2",
+              "when": "@queuePage"
+            }
+          ],
+          "direction": "row",
+          "fill": "#0FFFFFFF",
+          "stroke": 0.7,
+          "strokeColor": "#21FFF6F2",
+          "part": "shortcuts"
+        },
+        {
+          "type": "space",
+          "size": 5,
+          "grow": false
+        }
+      ]
+    },
+    "lyricsPage": {
+      "padding": 23,
+      "align": "center",
+      "background": {
+        "type": "shader",
+        "shader": "shaders/dusk.agsl",
+        "fallback": {
+          "type": "coverBlur",
+          "blur": 46,
+          "dim": 0.72
+        }
+      },
+      "menuButton": "hidden",
+      "blocks": [
+        {
+          "type": "row",
+          "blocks": [
+            {
+              "type": "cover",
+              "width": 50,
+              "height": 50,
+              "shape": "rounded",
+              "corner": 13
+            },
+            {
+              "type": "space",
+              "size": 11,
+              "grow": false
+            },
+            {
+              "type": "column",
+              "blocks": [
+                {
+                  "type": "title",
+                  "size": 15,
+                  "weight": "bold",
+                  "color": "#FFF9F4",
+                  "align": "start",
+                  "lines": 1,
+                  "lineHeight": 1.23
+                },
+                {
+                  "type": "artist",
+                  "size": 12.5,
+                  "weight": "normal",
+                  "color": "#DACBCD",
+                  "align": "start",
+                  "lines": 1,
+                  "lineHeight": 1.23
+                }
+              ],
+              "gap": 2
+            },
+            {
+              "type": "button",
+              "action": "close",
+              "image": "images/down.png",
+              "size": 44,
+              "color": "#FFF9F4",
+              "tint": "#FFF9F4",
+              "fill": "#00000000"
+            }
+          ],
+          "gap": 0
+        },
+        {
+          "type": "space",
+          "size": 14,
+          "grow": false
+        },
+        {
+          "type": "row",
+          "blocks": [
+            {
+              "type": "text",
+              "size": 20,
+              "weight": "bold",
+              "color": "$accent|#FFD2B2",
+              "align": "center",
+              "lines": 1,
+              "lineHeight": 1.23,
+              "text": "Lời bài hát",
+              "wrap": true,
+              "spacing": -0.015
+            },
+            {
+              "type": "space",
+              "size": 0,
+              "grow": true
+            },
+            {
+              "type": "button",
+              "action": "lyricsProvider",
+              "image": "images/globe.png",
+              "size": 44,
+              "color": "#FFF9F4",
+              "tint": "#FFF9F4",
+              "fill": "#00000000"
+            },
+            {
+              "type": "button",
+              "action": "translate",
+              "image": "images/lang.png",
+              "size": 44,
+              "color": "#FFF9F4",
+              "tint": "#FFF9F4",
+              "fill": "#00000000"
+            }
+          ],
+          "gap": 0
+        },
+        {
+          "type": "space",
+          "size": 6,
+          "grow": false
+        },
+        {
+          "type": "column",
+          "blocks": [
+            {
+              "type": "lyrics",
+              "style": "custom",
+              "height": 360,
+              "size": 22,
+              "weight": "bold",
+              "align": "start",
+              "gap": 14,
+              "anchor": 0.33,
+              "lines": 5,
+              "sung": "#FFF9F4",
+              "color": "#DACBCD",
+              "sweep": true,
+              "translation": true,
+              "current": {
+                "opacity": 1,
+                "scale": 1
+              },
+              "past": {
+                "opacity": 0.38,
+                "scale": 0.972
+              },
+              "next": {
+                "opacity": 0.58,
+                "scale": 0.982
+              },
+              "transition": {
+                "duration": 365,
+                "easing": "ease-out"
+              },
+              "lineEnter": {
+                "keyframes": "rise",
+                "duration": 290,
+                "easing": "cubic-bezier(0.2,0.68,0.21,1)"
+              },
+              "fill": {
+                "shader": "shaders/verse.agsl"
+              },
+              "effect": {
+                "shader": "shaders/ink.agsl"
+              },
+              "when": "lyricType=compact"
+            },
+            {
+              "type": "lyrics",
+              "style": "custom",
+              "height": 360,
+              "size": 28,
+              "weight": "bold",
+              "align": "start",
+              "gap": 19,
+              "anchor": 0.33,
+              "lines": 5,
+              "sung": "#FFF9F4",
+              "color": "#DACBCD",
+              "sweep": true,
+              "translation": true,
+              "current": {
+                "opacity": 1,
+                "scale": 1
+              },
+              "past": {
+                "opacity": 0.38,
+                "scale": 0.972
+              },
+              "next": {
+                "opacity": 0.58,
+                "scale": 0.982
+              },
+              "transition": {
+                "duration": 365,
+                "easing": "ease-out"
+              },
+              "lineEnter": {
+                "keyframes": "rise",
+                "duration": 290,
+                "easing": "cubic-bezier(0.2,0.68,0.21,1)"
+              },
+              "fill": {
+                "shader": "shaders/verse.agsl"
+              },
+              "effect": {
+                "shader": "shaders/ink.agsl"
+              },
+              "when": "lyricType=normal"
+            },
+            {
+              "type": "lyrics",
+              "style": "custom",
+              "height": 360,
+              "size": 34,
+              "weight": "bold",
+              "align": "start",
+              "gap": 23,
+              "anchor": 0.33,
+              "lines": 5,
+              "sung": "#FFF9F4",
+              "color": "#DACBCD",
+              "sweep": true,
+              "translation": true,
+              "current": {
+                "opacity": 1,
+                "scale": 1
+              },
+              "past": {
+                "opacity": 0.38,
+                "scale": 0.972
+              },
+              "next": {
+                "opacity": 0.58,
+                "scale": 0.982
+              },
+              "transition": {
+                "duration": 365,
+                "easing": "ease-out"
+              },
+              "lineEnter": {
+                "keyframes": "rise",
+                "duration": 290,
+                "easing": "cubic-bezier(0.2,0.68,0.21,1)"
+              },
+              "fill": {
+                "shader": "shaders/verse.agsl"
+              },
+              "effect": {
+                "shader": "shaders/ink.agsl"
+              },
+              "when": "lyricType=large"
+            },
+            {
+              "type": "lyrics",
+              "style": "custom",
+              "height": 360,
+              "size": 27,
+              "weight": "bold",
+              "align": "center",
+              "gap": 19,
+              "anchor": 0.33,
+              "lines": 5,
+              "sung": "#FFF9F4",
+              "color": "#DACBCD",
+              "sweep": true,
+              "translation": true,
+              "current": {
+                "opacity": 1,
+                "scale": 1
+              },
+              "past": {
+                "opacity": 0.38,
+                "scale": 0.972
+              },
+              "next": {
+                "opacity": 0.58,
+                "scale": 0.982
+              },
+              "transition": {
+                "duration": 365,
+                "easing": "ease-out"
+              },
+              "lineEnter": {
+                "keyframes": "rise",
+                "duration": 290,
+                "easing": "cubic-bezier(0.2,0.68,0.21,1)"
+              },
+              "fill": {
+                "shader": "shaders/verse.agsl"
+              },
+              "effect": {
+                "shader": "shaders/ink.agsl"
+              },
+              "when": "lyricType=center"
+            }
+          ],
+          "gap": 0,
+          "when": "liveWords"
+        },
+        {
+          "type": "lyrics",
+          "style": "mochy",
+          "header": false,
+          "when": "!liveWords"
+        }
+      ]
+    },
+    "queuePage": {
+      "padding": 23,
+      "align": "center",
+      "background": {
+        "type": "shader",
+        "shader": "shaders/dusk.agsl",
+        "fallback": {
+          "type": "coverBlur",
+          "blur": 46,
+          "dim": 0.72
+        }
+      },
+      "menuButton": "hidden",
+      "blocks": [
+        {
+          "type": "row",
+          "blocks": [
+            {
+              "type": "cover",
+              "width": 50,
+              "height": 50,
+              "shape": "rounded",
+              "corner": 13
+            },
+            {
+              "type": "space",
+              "size": 11,
+              "grow": false
+            },
+            {
+              "type": "column",
+              "blocks": [
+                {
+                  "type": "title",
+                  "size": 15,
+                  "weight": "bold",
+                  "color": "#FFF9F4",
+                  "align": "start",
+                  "lines": 1,
+                  "lineHeight": 1.23
+                },
+                {
+                  "type": "artist",
+                  "size": 12.5,
+                  "weight": "normal",
+                  "color": "#DACBCD",
+                  "align": "start",
+                  "lines": 1,
+                  "lineHeight": 1.23
+                }
+              ],
+              "gap": 2
+            },
+            {
+              "type": "button",
+              "action": "close",
+              "image": "images/down.png",
+              "size": 44,
+              "color": "#FFF9F4",
+              "tint": "#FFF9F4",
+              "fill": "#00000000"
+            }
+          ],
+          "gap": 0
+        },
+        {
+          "type": "space",
+          "size": 14,
+          "grow": false
+        },
+        {
+          "type": "row",
+          "blocks": [
+            {
+              "type": "text",
+              "size": 20,
+              "weight": "bold",
+              "color": "$accent|#FFD2B2",
+              "align": "center",
+              "lines": 1,
+              "lineHeight": 1.23,
+              "text": "Tiếp theo",
+              "wrap": true,
+              "spacing": -0.015
+            },
+            {
+              "type": "space",
+              "size": 0,
+              "grow": true
+            },
+            {
+              "type": "button",
+              "action": "mix",
+              "image": "images/shuffle.png",
+              "size": 44,
+              "color": "#DACBCD",
+              "tint": "#DACBCD",
+              "fill": "#00000000",
+              "when": "!@mix"
+            },
+            {
+              "type": "button",
+              "action": "mix",
+              "image": "images/shuffle.png",
+              "size": 44,
+              "color": "#06070B",
+              "tint": "#06070B",
+              "fill": "$accent|#FFD2B2",
+              "when": "@mix"
+            },
+            {
+              "type": "space",
+              "size": 4,
+              "grow": false
+            },
+            {
+              "type": "button",
+              "action": "autoplay",
+              "image": "images/infinite.png",
+              "size": 44,
+              "color": "#DACBCD",
+              "tint": "#DACBCD",
+              "fill": "#00000000",
+              "when": "!@autoplay"
+            },
+            {
+              "type": "button",
+              "action": "autoplay",
+              "image": "images/infinite.png",
+              "size": 44,
+              "color": "#06070B",
+              "tint": "#06070B",
+              "fill": "$accent|#FFD2B2",
+              "when": "@autoplay"
+            }
+          ],
+          "gap": 0
+        },
+        {
+          "type": "space",
+          "size": 7,
+          "grow": false
+        },
+        {
+          "type": "queue",
+          "style": "mochy",
+          "header": false,
+          "bleed": true,
+          "nowPlaying": false,
+          "when": "!queueNow"
+        },
+        {
+          "type": "queue",
+          "style": "mochy",
+          "header": false,
+          "bleed": true,
+          "nowPlaying": true,
+          "when": "queueNow"
+        }
+      ]
+    },
+    "blocks": [
+      {
+        "type": "space",
+        "size": 0,
+        "grow": true
+      },
+      {
+        "type": "column",
+        "gap": 0,
+        "blocks": [
+          {
+            "type": "cover",
+            "shape": "rounded",
+            "size": 0.975,
+            "shadow": true,
+            "corner": 24,
+            "when": "artMode=round",
+            "part": "sleeve",
+            "states": {
+              "@paused": {
+                "scale": 0.94
+              }
+            },
+            "transition": {
+              "duration": 410,
+              "easing": "cubic-bezier(0.22,0.76,0.20,1)"
+            }
+          },
+          {
+            "type": "cover",
+            "shape": "rounded",
+            "size": 0.975,
+            "shadow": true,
+            "corner": 6,
+            "when": "artMode=square",
+            "part": "sleeve",
+            "states": {
+              "@paused": {
+                "scale": 0.94
+              }
+            },
+            "transition": {
+              "duration": 410,
+              "easing": "cubic-bezier(0.22,0.76,0.20,1)"
+            }
+          },
+          {
+            "type": "cover",
+            "shape": "circle",
+            "size": 0.975,
+            "shadow": true,
+            "corner": 0,
+            "when": "artMode=circle",
+            "part": "sleeve",
+            "states": {
+              "@paused": {
+                "scale": 0.94
+              }
+            },
+            "transition": {
+              "duration": 410,
+              "easing": "cubic-bezier(0.22,0.76,0.20,1)"
+            }
+          },
+          {
+            "type": "cover",
+            "shape": "rounded",
+            "size": 0.975,
+            "shadow": true,
+            "corner": 24,
+            "media": [
+              "auto"
+            ],
+            "when": "artMode=live",
+            "part": "sleeve",
+            "states": {
+              "@paused": {
+                "scale": 0.94
+              }
+            },
+            "transition": {
+              "duration": 410,
+              "easing": "cubic-bezier(0.22,0.76,0.20,1)"
+            }
+          }
+        ],
+        "when": "artSize=full"
+      },
+      {
+        "type": "column",
+        "gap": 0,
+        "blocks": [
+          {
+            "type": "cover",
+            "shape": "rounded",
+            "size": 0.79,
+            "shadow": true,
+            "corner": 24,
+            "when": "artMode=round",
+            "part": "sleeve",
+            "states": {
+              "@paused": {
+                "scale": 0.94
+              }
+            },
+            "transition": {
+              "duration": 410,
+              "easing": "cubic-bezier(0.22,0.76,0.20,1)"
+            }
+          },
+          {
+            "type": "cover",
+            "shape": "rounded",
+            "size": 0.79,
+            "shadow": true,
+            "corner": 6,
+            "when": "artMode=square",
+            "part": "sleeve",
+            "states": {
+              "@paused": {
+                "scale": 0.94
+              }
+            },
+            "transition": {
+              "duration": 410,
+              "easing": "cubic-bezier(0.22,0.76,0.20,1)"
+            }
+          },
+          {
+            "type": "cover",
+            "shape": "circle",
+            "size": 0.79,
+            "shadow": true,
+            "corner": 0,
+            "when": "artMode=circle",
+            "part": "sleeve",
+            "states": {
+              "@paused": {
+                "scale": 0.94
+              }
+            },
+            "transition": {
+              "duration": 410,
+              "easing": "cubic-bezier(0.22,0.76,0.20,1)"
+            }
+          },
+          {
+            "type": "cover",
+            "shape": "rounded",
+            "size": 0.79,
+            "shadow": true,
+            "corner": 24,
+            "media": [
+              "auto"
+            ],
+            "when": "artMode=live",
+            "part": "sleeve",
+            "states": {
+              "@paused": {
+                "scale": 0.94
+              }
+            },
+            "transition": {
+              "duration": 410,
+              "easing": "cubic-bezier(0.22,0.76,0.20,1)"
+            }
+          }
+        ],
+        "when": "artSize=small"
+      },
+      {
+        "type": "space",
+        "size": 0,
+        "grow": true
+      }
+    ],
+    "landscape": {
+      "designWidth": 416,
+      "maxFit": 1.06,
+      "padding": 13,
+      "side": {
+        "share": 0.41,
+        "height": 520,
+        "blocks": [
+          {
+            "type": "space",
+            "size": 0,
+            "grow": true
+          },
+          {
+            "type": "column",
+            "gap": 0,
+            "blocks": [
+              {
+                "type": "cover",
+                "shape": "rounded",
+                "size": 0.975,
+                "shadow": true,
+                "corner": 24,
+                "when": "artMode=round",
+                "part": "sleeve",
+                "states": {
+                  "@paused": {
+                    "scale": 0.94
+                  }
+                },
+                "transition": {
+                  "duration": 410,
+                  "easing": "cubic-bezier(0.22,0.76,0.20,1)"
+                }
+              },
+              {
+                "type": "cover",
+                "shape": "rounded",
+                "size": 0.975,
+                "shadow": true,
+                "corner": 6,
+                "when": "artMode=square",
+                "part": "sleeve",
+                "states": {
+                  "@paused": {
+                    "scale": 0.94
+                  }
+                },
+                "transition": {
+                  "duration": 410,
+                  "easing": "cubic-bezier(0.22,0.76,0.20,1)"
+                }
+              },
+              {
+                "type": "cover",
+                "shape": "circle",
+                "size": 0.975,
+                "shadow": true,
+                "corner": 0,
+                "when": "artMode=circle",
+                "part": "sleeve",
+                "states": {
+                  "@paused": {
+                    "scale": 0.94
+                  }
+                },
+                "transition": {
+                  "duration": 410,
+                  "easing": "cubic-bezier(0.22,0.76,0.20,1)"
+                }
+              },
+              {
+                "type": "cover",
+                "shape": "rounded",
+                "size": 0.975,
+                "shadow": true,
+                "corner": 24,
+                "media": [
+                  "auto"
+                ],
+                "when": "artMode=live",
+                "part": "sleeve",
+                "states": {
+                  "@paused": {
+                    "scale": 0.94
+                  }
+                },
+                "transition": {
+                  "duration": 410,
+                  "easing": "cubic-bezier(0.22,0.76,0.20,1)"
+                }
+              }
+            ],
+            "when": "artSize=full"
+          },
+          {
+            "type": "column",
+            "gap": 0,
+            "blocks": [
+              {
+                "type": "cover",
+                "shape": "rounded",
+                "size": 0.79,
+                "shadow": true,
+                "corner": 24,
+                "when": "artMode=round",
+                "part": "sleeve",
+                "states": {
+                  "@paused": {
+                    "scale": 0.94
+                  }
+                },
+                "transition": {
+                  "duration": 410,
+                  "easing": "cubic-bezier(0.22,0.76,0.20,1)"
+                }
+              },
+              {
+                "type": "cover",
+                "shape": "rounded",
+                "size": 0.79,
+                "shadow": true,
+                "corner": 6,
+                "when": "artMode=square",
+                "part": "sleeve",
+                "states": {
+                  "@paused": {
+                    "scale": 0.94
+                  }
+                },
+                "transition": {
+                  "duration": 410,
+                  "easing": "cubic-bezier(0.22,0.76,0.20,1)"
+                }
+              },
+              {
+                "type": "cover",
+                "shape": "circle",
+                "size": 0.79,
+                "shadow": true,
+                "corner": 0,
+                "when": "artMode=circle",
+                "part": "sleeve",
+                "states": {
+                  "@paused": {
+                    "scale": 0.94
+                  }
+                },
+                "transition": {
+                  "duration": 410,
+                  "easing": "cubic-bezier(0.22,0.76,0.20,1)"
+                }
+              },
+              {
+                "type": "cover",
+                "shape": "rounded",
+                "size": 0.79,
+                "shadow": true,
+                "corner": 24,
+                "media": [
+                  "auto"
+                ],
+                "when": "artMode=live",
+                "part": "sleeve",
+                "states": {
+                  "@paused": {
+                    "scale": 0.94
+                  }
+                },
+                "transition": {
+                  "duration": 410,
+                  "easing": "cubic-bezier(0.22,0.76,0.20,1)"
+                }
+              }
+            ],
+            "when": "artSize=small"
+          },
+          {
+            "type": "volume",
+            "icons": true,
+            "style": "thin",
+            "color": "$accent|#FFD2B2",
+            "track": "#43FFFFFF",
+            "when": "volume"
+          },
+          {
+            "type": "space",
+            "size": 0,
+            "grow": true
+          }
+        ]
+      },
+      "header": [
+        {
+          "type": "space",
+          "size": 0,
+          "grow": true
+        },
+        {
+          "type": "button",
+          "action": "close",
+          "image": "images/down.png",
+          "size": 44,
+          "color": "#FFF9F4",
+          "fill": "#00000000",
+          "tint": "#FFF9F4"
+        },
+        {
+          "type": "box",
+          "corner": 0,
+          "padding": 8,
+          "gap": 0,
+          "blocks": [
+            {
+              "type": "image",
+              "image": "images/bloom.png",
+              "fit": "fit",
+              "width": 30,
+              "height": 30,
+              "corner": 0
+            }
+          ],
+          "page": "luma",
+          "width": 46,
+          "height": 46
+        },
+        {
+          "type": "button",
+          "action": "otherMenu",
+          "image": "images/more.png",
+          "size": 44,
+          "color": "#FFF9F4",
+          "fill": "#00000000",
+          "tint": "#FFF9F4"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "space",
+          "size": 0,
+          "grow": true
+        },
+        {
+          "type": "row",
+          "gap": 0,
+          "blocks": [
+            {
+              "type": "column",
+              "gap": 3,
+              "blocks": [
+                {
+                  "type": "title",
+                  "size": 21,
+                  "weight": "bold",
+                  "color": "#FFF9F4",
+                  "align": "start",
+                  "lines": 1,
+                  "lineHeight": 1.24,
+                  "when": "typeSize=small",
+                  "spacing": -0.022
+                },
+                {
+                  "type": "title",
+                  "size": 23,
+                  "weight": "bold",
+                  "color": "#FFF9F4",
+                  "align": "start",
+                  "lines": 1,
+                  "lineHeight": 1.24,
+                  "when": "typeSize=normal",
+                  "spacing": -0.022
+                },
+                {
+                  "type": "title",
+                  "size": 23,
+                  "weight": "bold",
+                  "color": "#FFF9F4",
+                  "align": "start",
+                  "lines": 1,
+                  "lineHeight": 1.24,
+                  "when": "typeSize=large",
+                  "spacing": -0.022
+                },
+                {
+                  "type": "box",
+                  "corner": 0,
+                  "padding": 0,
+                  "gap": 0,
+                  "blocks": [
+                    {
+                      "type": "artist",
+                      "size": 16,
+                      "weight": "normal",
+                      "color": "#DACBCD",
+                      "align": "start",
+                      "lines": 1,
+                      "lineHeight": 1.24
+                    }
+                  ],
+                  "action": "artist",
+                  "when": "trackSub=artist"
+                },
+                {
+                  "type": "box",
+                  "corner": 0,
+                  "padding": 0,
+                  "gap": 0,
+                  "blocks": [
+                    {
+                      "type": "album",
+                      "size": 16,
+                      "weight": "normal",
+                      "color": "#DACBCD",
+                      "align": "start",
+                      "lines": 1,
+                      "lineHeight": 1.24
+                    }
+                  ],
+                  "action": "album",
+                  "when": "trackSub=album"
+                }
+              ]
+            },
+            {
+              "type": "button",
+              "action": "like",
+              "image": "images/star.png",
+              "size": 46,
+              "color": "#FFF9F4",
+              "fill": "#0EFFFFFF",
+              "tint": "#FFF9F4",
+              "when": "!@liked"
+            },
+            {
+              "type": "button",
+              "action": "like",
+              "image": "images/star-on.png",
+              "size": 46,
+              "color": "$accent|#FFD2B2",
+              "fill": "#18FFE0CA",
+              "tint": "$accent|#FFD2B2",
+              "when": "@liked",
+              "on": {
+                "like": {
+                  "keyframes": "glisten",
+                  "duration": 290,
+                  "easing": "ease-out"
+                }
+              }
+            }
+          ],
+          "part": "titles"
+        },
+        {
+          "type": "space",
+          "size": 0,
+          "grow": true
+        }
+      ],
+      "controls": {
+        "padding": 14,
+        "hide": "hideControls",
+        "blocks": [
+          {
+            "type": "progress",
+            "style": "thin",
+            "color": "$accent|#FFD2B2",
+            "track": "#38FFFFFF",
+            "times": false,
+            "seek": true,
+            "when": "seekShape=thin",
+            "part": "timeline"
+          },
+          {
+            "type": "progress",
+            "style": "line",
+            "color": "$accent|#FFD2B2",
+            "track": "#38FFFFFF",
+            "times": false,
+            "seek": true,
+            "when": "seekShape=line",
+            "part": "timeline"
+          },
+          {
+            "type": "progress",
+            "style": "pill",
+            "color": "$accent|#FFD2B2",
+            "track": "#38FFFFFF",
+            "times": false,
+            "seek": true,
+            "when": "seekShape=pill",
+            "part": "timeline"
+          },
+          {
+            "type": "progress",
+            "style": "thick",
+            "color": "$accent|#FFD2B2",
+            "track": "#38FFFFFF",
+            "times": false,
+            "seek": true,
+            "when": "seekShape=thick",
+            "part": "timeline"
+          },
+          {
+            "type": "row",
+            "gap": 0,
+            "blocks": [
+              {
+                "type": "time",
+                "size": 12,
+                "weight": "normal",
+                "color": "#DCD9CECF",
+                "align": "start",
+                "lines": 1,
+                "lineHeight": 1.24,
+                "wrap": true,
+                "show": "elapsed"
+              },
+              {
+                "type": "space",
+                "size": 0,
+                "grow": true
+              },
+              {
+                "type": "box",
+                "corner": 0,
+                "padding": 0,
+                "gap": 0,
+                "blocks": [
+                  {
+                    "type": "space",
+                    "size": 0,
+                    "grow": true
+                  },
+                  {
+                    "type": "visualizer",
+                    "style": "mirror",
+                    "count": 12,
+                    "height": 17,
+                    "color": "$accent|#FFD2B2",
+                    "round": true,
+                    "fill": 0.58,
+                    "when": "waveMode=mirror"
+                  },
+                  {
+                    "type": "visualizer",
+                    "style": "bars",
+                    "count": 12,
+                    "height": 17,
+                    "color": "$accent|#FFD2B2",
+                    "round": true,
+                    "fill": 0.58,
+                    "when": "waveMode=bars"
+                  },
+                  {
+                    "type": "visualizer",
+                    "style": "wave",
+                    "count": 12,
+                    "height": 17,
+                    "color": "$accent|#FFD2B2",
+                    "round": true,
+                    "fill": 0.58,
+                    "when": "waveMode=wave"
+                  },
+                  {
+                    "type": "visualizer",
+                    "style": "dots",
+                    "count": 12,
+                    "height": 17,
+                    "color": "$accent|#FFD2B2",
+                    "round": true,
+                    "fill": 0.58,
+                    "when": "waveMode=dots"
+                  },
+                  {
+                    "type": "space",
+                    "size": 0,
+                    "grow": true
+                  }
+                ],
+                "action": "streamInfo",
+                "width": 65,
+                "height": 32,
+                "when": "meter"
+              },
+              {
+                "type": "button",
+                "action": "streamInfo",
+                "image": "images/info.png",
+                "size": 32,
+                "color": "#DACBCD",
+                "fill": "#00000000",
+                "tint": "#DACBCD",
+                "when": "!meter"
+              },
+              {
+                "type": "space",
+                "size": 0,
+                "grow": true
+              },
+              {
+                "type": "time",
+                "size": 12,
+                "weight": "normal",
+                "color": "#DCD9CECF",
+                "align": "start",
+                "lines": 1,
+                "lineHeight": 1.24,
+                "wrap": true,
+                "show": "remaining",
+                "when": "clockMode=remaining"
+              },
+              {
+                "type": "time",
+                "size": 12,
+                "weight": "normal",
+                "color": "#DCD9CECF",
+                "align": "start",
+                "lines": 1,
+                "lineHeight": 1.24,
+                "wrap": true,
+                "show": "length",
+                "when": "clockMode=length"
+              }
+            ],
+            "part": "timeline"
+          },
+          {
+            "type": "row",
+            "gap": 0,
+            "blocks": [
+              {
+                "type": "button",
+                "action": "shuffle",
+                "image": "images/shuffle.png",
+                "size": 44,
+                "color": "#DACBCD",
+                "fill": "#00000000",
+                "tint": "#DACBCD",
+                "when": "!@shuffle"
+              },
+              {
+                "type": "button",
+                "action": "shuffle",
+                "image": "images/shuffle.png",
+                "size": 44,
+                "color": "$accent|#FFD2B2",
+                "fill": "#23FFE5CE",
+                "tint": "$accent|#FFD2B2",
+                "when": "@shuffle"
+              },
+              {
+                "type": "space",
+                "size": 0,
+                "grow": true
+              },
+              {
+                "type": "button",
+                "action": "previous",
+                "image": "images/previous.png",
+                "size": 48,
+                "color": "#FFF9F4",
+                "fill": "#00000000",
+                "tint": "#FFF9F4"
+              },
+              {
+                "type": "space",
+                "size": 0,
+                "grow": true
+              },
+              {
+                "type": "button",
+                "action": "playPause",
+                "image": "images/play.png",
+                "size": 60,
+                "color": "#241519",
+                "fill": "$accent|#FFD2B2",
+                "tint": "#241519",
+                "when": "keyCap=sun",
+                "imageOn": "images/pause.png"
+              },
+              {
+                "type": "button",
+                "action": "playPause",
+                "image": "images/play.png",
+                "size": 60,
+                "color": "#17151C",
+                "fill": "#FFF9F6",
+                "tint": "#17151C",
+                "when": "keyCap=snow",
+                "imageOn": "images/pause.png"
+              },
+              {
+                "type": "button",
+                "action": "playPause",
+                "image": "images/play.png",
+                "size": 60,
+                "color": "#FFF9F4",
+                "fill": "#19FFFFFF",
+                "tint": "#FFF9F4",
+                "when": "keyCap=plain",
+                "imageOn": "images/pause.png"
+              },
+              {
+                "type": "space",
+                "size": 0,
+                "grow": true
+              },
+              {
+                "type": "button",
+                "action": "next",
+                "image": "images/next.png",
+                "size": 48,
+                "color": "#FFF9F4",
+                "fill": "#00000000",
+                "tint": "#FFF9F4"
+              },
+              {
+                "type": "space",
+                "size": 0,
+                "grow": true
+              },
+              {
+                "type": "button",
+                "action": "repeat",
+                "image": "images/repeat.png",
+                "size": 44,
+                "color": "#DACBCD",
+                "fill": "#00000000",
+                "tint": "#DACBCD",
+                "when": "!@repeat"
+              },
+              {
+                "type": "button",
+                "action": "repeat",
+                "image": "images/repeat.png",
+                "size": 44,
+                "color": "$accent|#FFD2B2",
+                "fill": "#23FFE5CE",
+                "tint": "$accent|#FFD2B2",
+                "when": "@repeat"
+              }
+            ],
+            "part": "transport"
+          },
+          {
+            "type": "space",
+            "size": 5,
+            "grow": false
+          },
+          {
+            "type": "box",
+            "corner": 28,
+            "padding": 1,
+            "gap": 0,
+            "blocks": [
+              {
+                "type": "button",
+                "action": "lyrics",
+                "image": "images/mic.png",
+                "size": 44,
+                "color": "#FFF9F4",
+                "fill": "#00000000",
+                "tint": "#FFF9F4",
+                "when": "!@lyricsPage"
+              },
+              {
+                "type": "button",
+                "action": "close",
+                "image": "images/mic.png",
+                "size": 44,
+                "color": "$accent|#FFD2B2",
+                "fill": "#24FFFFFF",
+                "tint": "$accent|#FFD2B2",
+                "when": "@lyricsPage"
+              },
+              {
+                "type": "space",
+                "size": 0,
+                "grow": true
+              },
+              {
+                "type": "button",
+                "action": "equalizer",
+                "image": "images/eq.png",
+                "size": 44,
+                "color": "#DACBCD",
+                "fill": "#00000000",
+                "tint": "#DACBCD",
+                "when": "actionSlot=equalizer"
+              },
+              {
+                "type": "button",
+                "action": "sleepTimer",
+                "image": "images/timer.png",
+                "size": 44,
+                "color": "#DACBCD",
+                "fill": "#00000000",
+                "tint": "#DACBCD",
+                "when": "actionSlot=sleepTimer"
+              },
+              {
+                "type": "button",
+                "action": "download",
+                "image": "images/download.png",
+                "size": 44,
+                "color": "#DACBCD",
+                "fill": "#00000000",
+                "tint": "#DACBCD",
+                "when": "actionSlot=download"
+              },
+              {
+                "type": "button",
+                "action": "radio",
+                "image": "images/radio.png",
+                "size": 44,
+                "color": "#DACBCD",
+                "fill": "#00000000",
+                "tint": "#DACBCD",
+                "when": "actionSlot=radio"
+              },
+              {
+                "type": "button",
+                "action": "editPlayer",
+                "image": "images/album.png",
+                "size": 44,
+                "color": "#DACBCD",
+                "fill": "#00000000",
+                "tint": "#DACBCD",
+                "when": "actionSlot=editPlayer"
+              },
+              {
+                "type": "button",
+                "action": "share",
+                "image": "images/share.png",
+                "size": 44,
+                "color": "#DACBCD",
+                "fill": "#00000000",
+                "tint": "#DACBCD",
+                "when": "actionSlot=share"
+              },
+              {
+                "type": "button",
+                "action": "addToPlaylist",
+                "image": "images/plus.png",
+                "size": 44,
+                "color": "#DACBCD",
+                "fill": "#00000000",
+                "tint": "#DACBCD",
+                "when": "actionSlot=addToPlaylist"
+              },
+              {
+                "type": "space",
+                "size": 0,
+                "grow": true
+              },
+              {
+                "type": "button",
+                "action": "customise",
+                "image": "images/mixer.png",
+                "size": 44,
+                "color": "$accent|#FFD2B2",
+                "fill": "#00000000",
+                "tint": "$accent|#FFD2B2"
+              },
+              {
+                "type": "space",
+                "size": 0,
+                "grow": true
+              },
+              {
+                "type": "button",
+                "action": "output",
+                "image": "images/output.png",
+                "size": 44,
+                "color": "#DACBCD",
+                "fill": "#00000000",
+                "tint": "#DACBCD"
+              },
+              {
+                "type": "space",
+                "size": 0,
+                "grow": true
+              },
+              {
+                "type": "button",
+                "action": "queue",
+                "image": "images/queue.png",
+                "size": 44,
+                "color": "#FFF9F4",
+                "fill": "#00000000",
+                "tint": "#FFF9F4",
+                "when": "!@queuePage"
+              },
+              {
+                "type": "button",
+                "action": "close",
+                "image": "images/queue.png",
+                "size": 44,
+                "color": "$accent|#FFD2B2",
+                "fill": "#24FFFFFF",
+                "tint": "$accent|#FFD2B2",
+                "when": "@queuePage"
+              }
+            ],
+            "direction": "row",
+            "fill": "#0FFFFFFF",
+            "stroke": 0.7,
+            "strokeColor": "#21FFF6F2",
+            "part": "shortcuts"
+          }
+        ]
+      }
+    },
+    "tablet": {
+      "padding": 56,
+      "maxFit": 1.16,
+      "blocks": [
+        {
+          "type": "space",
+          "size": 0,
+          "grow": true
+        },
+        {
+          "type": "column",
+          "gap": 0,
+          "blocks": [
+            {
+              "type": "cover",
+              "shape": "rounded",
+              "size": 0.975,
+              "shadow": true,
+              "corner": 24,
+              "when": "artMode=round",
+              "part": "sleeve",
+              "states": {
+                "@paused": {
+                  "scale": 0.94
+                }
+              },
+              "transition": {
+                "duration": 410,
+                "easing": "cubic-bezier(0.22,0.76,0.20,1)"
+              }
+            },
+            {
+              "type": "cover",
+              "shape": "rounded",
+              "size": 0.975,
+              "shadow": true,
+              "corner": 6,
+              "when": "artMode=square",
+              "part": "sleeve",
+              "states": {
+                "@paused": {
+                  "scale": 0.94
+                }
+              },
+              "transition": {
+                "duration": 410,
+                "easing": "cubic-bezier(0.22,0.76,0.20,1)"
+              }
+            },
+            {
+              "type": "cover",
+              "shape": "circle",
+              "size": 0.975,
+              "shadow": true,
+              "corner": 0,
+              "when": "artMode=circle",
+              "part": "sleeve",
+              "states": {
+                "@paused": {
+                  "scale": 0.94
+                }
+              },
+              "transition": {
+                "duration": 410,
+                "easing": "cubic-bezier(0.22,0.76,0.20,1)"
+              }
+            },
+            {
+              "type": "cover",
+              "shape": "rounded",
+              "size": 0.975,
+              "shadow": true,
+              "corner": 24,
+              "media": [
+                "auto"
+              ],
+              "when": "artMode=live",
+              "part": "sleeve",
+              "states": {
+                "@paused": {
+                  "scale": 0.94
+                }
+              },
+              "transition": {
+                "duration": 410,
+                "easing": "cubic-bezier(0.22,0.76,0.20,1)"
+              }
+            }
+          ],
+          "when": "artSize=full"
+        },
+        {
+          "type": "column",
+          "gap": 0,
+          "blocks": [
+            {
+              "type": "cover",
+              "shape": "rounded",
+              "size": 0.79,
+              "shadow": true,
+              "corner": 24,
+              "when": "artMode=round",
+              "part": "sleeve",
+              "states": {
+                "@paused": {
+                  "scale": 0.94
+                }
+              },
+              "transition": {
+                "duration": 410,
+                "easing": "cubic-bezier(0.22,0.76,0.20,1)"
+              }
+            },
+            {
+              "type": "cover",
+              "shape": "rounded",
+              "size": 0.79,
+              "shadow": true,
+              "corner": 6,
+              "when": "artMode=square",
+              "part": "sleeve",
+              "states": {
+                "@paused": {
+                  "scale": 0.94
+                }
+              },
+              "transition": {
+                "duration": 410,
+                "easing": "cubic-bezier(0.22,0.76,0.20,1)"
+              }
+            },
+            {
+              "type": "cover",
+              "shape": "circle",
+              "size": 0.79,
+              "shadow": true,
+              "corner": 0,
+              "when": "artMode=circle",
+              "part": "sleeve",
+              "states": {
+                "@paused": {
+                  "scale": 0.94
+                }
+              },
+              "transition": {
+                "duration": 410,
+                "easing": "cubic-bezier(0.22,0.76,0.20,1)"
+              }
+            },
+            {
+              "type": "cover",
+              "shape": "rounded",
+              "size": 0.79,
+              "shadow": true,
+              "corner": 24,
+              "media": [
+                "auto"
+              ],
+              "when": "artMode=live",
+              "part": "sleeve",
+              "states": {
+                "@paused": {
+                  "scale": 0.94
+                }
+              },
+              "transition": {
+                "duration": 410,
+                "easing": "cubic-bezier(0.22,0.76,0.20,1)"
+              }
+            }
+          ],
+          "when": "artSize=small"
+        },
+        {
+          "type": "space",
+          "size": 0,
+          "grow": true
+        }
+      ]
+    },
+    "customise": {
+      "title": "Chỉnh nhanh",
+      "settings": [
+        "accent",
+        "artMode",
+        "artSize",
+        "keyCap",
+        "actionSlot",
+        "volume",
+        "meter",
+        "typeSize",
+        "glassProfile",
+        "miniLayout",
+        "liveWords"
+      ]
+    },
+    "scale": "$playerScale",
+    "edit": [
+      {
+        "part": "titles",
+        "title": "Tên bài",
+        "choose": "typeSize",
+        "settings": [
+          "trackSub",
+          "accent"
+        ]
+      },
+      {
+        "part": "sleeve",
+        "title": "Mặt đĩa",
+        "choose": "artMode",
+        "settings": [
+          "artSize"
+        ]
+      },
+      {
+        "part": "timeline",
+        "title": "Thanh tua",
+        "choose": "seekShape",
+        "settings": [
+          "clockMode",
+          "meter",
+          "waveMode"
+        ]
+      },
+      {
+        "part": "transport",
+        "title": "Điều khiển",
+        "choose": "keyCap",
+        "settings": [
+          "playerScale",
+          "volume"
+        ],
+        "hold": "playerScale"
+      },
+      {
+        "part": "shortcuts",
+        "title": "Phím tắt",
+        "choose": "actionSlot",
+        "settings": [
+          "liveWords",
+          "lyricType",
+          "hideControls",
+          "queueNow"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "mist",
+        "name": "Sương",
+        "background": {
+          "type": "coverBlur",
+          "blur": 54,
+          "dim": 0.71
+        }
+      },
+      {
+        "id": "ink",
+        "name": "Đêm",
+        "background": {
+          "type": "color",
+          "color": "#08080A"
+        }
+      }
+    ]
+  },
+  "pages": [
+    {
+      "id": "home",
+      "title": "Luma",
+      "header": false,
+      "background": {
+        "colors": [
+          "#2B1D23",
+          "#150F14",
+          "#100E13"
+        ]
+      },
+      "overscroll": "zoom",
+      "topBlur": 16,
+      "designWidth": 390,
+      "maxFit": 1.16,
+      "side": 19,
+      "shelves": {
+        "headingSize": 21,
+        "headingWeight": "bold",
+        "headingSpacing": -0.52,
+        "size": 15,
+        "weight": "normal",
+        "subSize": 13,
+        "songSize": 16,
+        "songSubSize": 13,
+        "tight": false,
+        "corner": 15,
+        "gap": 14,
+        "space": 22
+      },
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "Luma",
+          "showBack": false,
+          "actions": [
+            "history",
+            "settings"
+          ],
+          "buttons": 44,
+          "titleSize": 33,
+          "titleSpacing": -1.04,
+          "foot": 5,
+          "line": false
+        },
+        {
+          "type": "card",
+          "padding": 0,
+          "corner": 22,
+          "color": "#00000000",
+          "blocks": [
+            {
+              "type": "image",
+              "image": "images/golden.webp",
+              "height": 176,
+              "corner": 22
+            }
+          ],
+          "search": "Golden hour acoustic sunset chill mix",
+          "when": "featured=golden"
+        },
+        {
+          "type": "card",
+          "padding": 0,
+          "corner": 22,
+          "color": "#00000000",
+          "blocks": [
+            {
+              "type": "image",
+              "image": "images/night.webp",
+              "height": 176,
+              "corner": 22
+            }
+          ],
+          "search": "Night drive synthwave chill mix",
+          "when": "featured=night"
+        },
+        {
+          "type": "nowPlaying",
+          "showControls": true,
+          "corner": 12,
+          "when": "homeNow"
+        },
+        {
+          "type": "tabs",
+          "key": "picks",
+          "tabs": [
+            {
+              "value": "recent",
+              "label": "Gần đây"
+            },
+            {
+              "value": "top",
+              "label": "Nhiều"
+            },
+            {
+              "value": "liked",
+              "label": "Thích"
+            },
+            {
+              "value": "queue",
+              "label": "Chờ"
+            }
+          ],
+          "corner": 22
+        },
+        {
+          "type": "songs",
+          "source": "recent",
+          "limit": 5,
+          "covers": true,
+          "layout": "list",
+          "numbers": false,
+          "corner": 12,
+          "showMenu": true,
+          "cleanDividers": true,
+          "empty": "Chọn một bài trong Khám phá để bắt đầu.",
+          "when": "picks=recent"
+        },
+        {
+          "type": "songs",
+          "source": "top",
+          "limit": 5,
+          "covers": true,
+          "layout": "list",
+          "numbers": false,
+          "corner": 12,
+          "showMenu": true,
+          "cleanDividers": true,
+          "empty": "Các bài bạn thường nghe sẽ xuất hiện ở đây.",
+          "when": "picks=top"
+        },
+        {
+          "type": "songs",
+          "source": "liked",
+          "limit": 5,
+          "covers": true,
+          "layout": "list",
+          "numbers": false,
+          "corner": 12,
+          "showMenu": true,
+          "cleanDividers": true,
+          "empty": "Chạm trái tim trong trình phát để lưu bài hát.",
+          "when": "picks=liked"
+        },
+        {
+          "type": "songs",
+          "source": "queue",
+          "limit": 5,
+          "covers": true,
+          "layout": "list",
+          "numbers": false,
+          "corner": 12,
+          "showMenu": true,
+          "cleanDividers": true,
+          "empty": "Hàng đợi đang trống.",
+          "when": "picks=queue"
+        },
+        {
+          "type": "row",
+          "gap": 10,
+          "blocks": [
+            {
+              "type": "button",
+              "text": "Cá nhân",
+              "icon": "images/artist.png",
+              "page": "mochy",
+              "filled": false,
+              "corner": 20,
+              "color": "#211D24"
+            },
+            {
+              "type": "button",
+              "text": "Giao diện",
+              "icon": "images/mixer.png",
+              "page": "luma",
+              "filled": false,
+              "corner": 20,
+              "color": "#211D24"
+            }
+          ],
+          "when": "homeLinks"
+        },
+        {
+          "type": "heading",
+          "text": "Album đã lưu",
+          "size": 20,
+          "weight": "bold",
+          "when": "homeShelf=albums"
+        },
+        {
+          "type": "albums",
+          "source": "library",
+          "layout": "row",
+          "limit": 12,
+          "corner": 16,
+          "empty": "Lưu album để thêm vào kệ nhạc.",
+          "when": "homeShelf=albums"
+        },
+        {
+          "type": "heading",
+          "text": "Playlist",
+          "size": 20,
+          "weight": "bold",
+          "when": "homeShelf=playlists"
+        },
+        {
+          "type": "playlists",
+          "source": "library",
+          "layout": "row",
+          "limit": 12,
+          "corner": 16,
+          "empty": "Playlist mới sẽ hiện ở đây.",
+          "when": "homeShelf=playlists"
+        },
+        {
+          "type": "heading",
+          "text": "Nghệ sĩ",
+          "size": 20,
+          "weight": "bold",
+          "when": "homeShelf=artists"
+        },
+        {
+          "type": "artists",
+          "source": "library",
+          "layout": "row",
+          "limit": 12,
+          "corner": 9,
+          "empty": "Theo dõi nghệ sĩ để thêm vào kệ.",
+          "when": "homeShelf=artists"
+        },
+        {
+          "type": "stats",
+          "corner": 16,
+          "when": "showStats"
+        },
+        {
+          "type": "button",
+          "text": "Khám phá thêm",
+          "icon": "images/dig.png",
+          "page": "explore",
+          "filled": false,
+          "corner": 20,
+          "color": "#211D24"
+        }
+      ],
+      "replaces": [
+        "home"
+      ]
+    },
+    {
+      "id": "explore",
+      "title": "Khám phá",
+      "header": false,
+      "background": {
+        "colors": [
+          "#1A161C",
+          "#100E13"
+        ]
+      },
+      "overscroll": "zoom",
+      "topBlur": 16,
+      "designWidth": 390,
+      "maxFit": 1.16,
+      "side": 19,
+      "shelves": {
+        "headingSize": 21,
+        "headingWeight": "bold",
+        "headingSpacing": -0.52,
+        "size": 15,
+        "weight": "normal",
+        "subSize": 13,
+        "songSize": 16,
+        "songSubSize": 13,
+        "tight": false,
+        "corner": 15,
+        "gap": 14,
+        "space": 22
+      },
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "Khám phá",
+          "actions": [
+            "settings"
+          ],
+          "showBack": false,
+          "line": false,
+          "titleSize": 29,
+          "titleSpacing": -1,
+          "buttons": 44,
+          "foot": 0
+        },
+        {
+          "type": "tabs",
+          "key": "discover",
+          "tabs": [
+            {
+              "value": "feed",
+              "label": "Dành cho bạn"
+            },
+            {
+              "value": "explore",
+              "label": "Mới & nổi bật"
+            }
+          ],
+          "corner": 22,
+          "glass": 12
+        },
+        {
+          "type": "homeFeed",
+          "heroFirst": true,
+          "quickPicksRows": 3,
+          "showChips": true,
+          "showMoods": true,
+          "cardWidth": 148,
+          "cardCorner": 16,
+          "hero": {
+            "width": 242,
+            "aspect": 1.23,
+            "corner": 21,
+            "caption": "below",
+            "mesh": true
+          },
+          "labels": {
+            "topPicks": "Gợi ý hôm nay",
+            "madeForYou": "Dành cho bạn",
+            "recentlyPlayed": "Nghe lại",
+            "quickPicks": "Chọn nhanh",
+            "moods": "Tâm trạng & thể loại"
+          },
+          "when": "discover=feed",
+          "hideTopPicks": "$hideTopPicks",
+          "hideRecents": "$hideRecents",
+          "hideMoods": "$hideMoods",
+          "hideVideos": "$hideVideos"
+        },
+        {
+          "type": "exploreGrid",
+          "showNewReleases": true,
+          "cardWidth": 150,
+          "labels": {
+            "newReleases": "Mới ra mắt",
+            "moods": "Theo thể loại",
+            "charts": "Bảng xếp hạng"
+          },
+          "columns": 2,
+          "corner": 16,
+          "aspect": 1.55,
+          "tile": "sleeve",
+          "gap": 11,
+          "showCharts": true,
+          "showFeatures": true,
+          "showTitles": true,
+          "when": "discover=explore"
+        },
+        {
+          "type": "button",
+          "text": "Nghe radio",
+          "corner": 20,
+          "color": "#211D24",
+          "page": "radio",
+          "filled": false,
+          "icon": "images/radio.png"
+        }
+      ],
+      "replaces": [
+        "explore"
+      ]
+    },
+    {
+      "id": "radio",
+      "title": "Luma Radio",
+      "header": false,
+      "background": {
+        "colors": [
+          "#24192F",
+          "#120F1A",
+          "#100E13"
+        ]
+      },
+      "overscroll": "zoom",
+      "topBlur": 16,
+      "designWidth": 390,
+      "maxFit": 1.16,
+      "side": 19,
+      "shelves": {
+        "headingSize": 21,
+        "headingWeight": "bold",
+        "headingSpacing": -0.52,
+        "size": 15,
+        "weight": "normal",
+        "subSize": 13,
+        "songSize": 16,
+        "songSubSize": 13,
+        "tight": false,
+        "corner": 15,
+        "gap": 14,
+        "space": 22
+      },
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "Radio",
+          "showBack": false,
+          "actions": [
+            "history",
+            "settings"
+          ],
+          "buttons": 44,
+          "titleSize": 33,
+          "titleSpacing": -1.04,
+          "foot": 5,
+          "line": false
+        },
+        {
+          "type": "card",
+          "padding": 0,
+          "corner": 22,
+          "color": "#00000000",
+          "blocks": [
+            {
+              "type": "image",
+              "image": "images/night.webp",
+              "height": 176,
+              "corner": 22
+            }
+          ],
+          "search": "Night drive synthwave chill mix"
+        },
+        {
+          "type": "button",
+          "text": "Tạo radio từ bài đang phát",
+          "filled": false,
+          "icon": "images/radio.png",
+          "action": "radio",
+          "corner": 20,
+          "color": "#211D24"
+        },
+        {
+          "type": "heading",
+          "text": "Chọn tâm trạng",
+          "weight": "bold",
+          "size": 21
+        },
+        {
+          "type": "row",
+          "gap": 9,
+          "blocks": [
+            {
+              "type": "button",
+              "text": "Thư giãn",
+              "search": "Acoustic chill thư giãn",
+              "corner": 20,
+              "filled": false,
+              "color": "#40282C"
+            },
+            {
+              "type": "button",
+              "text": "Tập trung",
+              "search": "Ambient instrumental focus",
+              "corner": 20,
+              "filled": false,
+              "color": "#28263B"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "gap": 9,
+          "blocks": [
+            {
+              "type": "button",
+              "text": "Thảnh thơi",
+              "search": "Jazz café soft morning",
+              "corner": 20,
+              "filled": false,
+              "color": "#30302A"
+            },
+            {
+              "type": "button",
+              "text": "Năng lượng",
+              "search": "Feel good dance pop",
+              "corner": 20,
+              "filled": false,
+              "color": "#342437"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Thể loại",
+          "weight": "bold",
+          "size": 21
+        },
+        {
+          "type": "row",
+          "gap": 8,
+          "blocks": [
+            {
+              "type": "button",
+              "text": "V-Pop",
+              "color": "#211D24",
+              "corner": 20,
+              "filled": false,
+              "search": "V-Pop Việt Nam"
+            },
+            {
+              "type": "button",
+              "text": "R&B",
+              "color": "#211D24",
+              "corner": 20,
+              "filled": false,
+              "search": "R&B Essentials"
+            },
+            {
+              "type": "button",
+              "text": "Disco",
+              "color": "#211D24",
+              "corner": 20,
+              "filled": false,
+              "search": "Disco Classics"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "gap": 8,
+          "blocks": [
+            {
+              "type": "button",
+              "text": "House",
+              "color": "#211D24",
+              "corner": 20,
+              "filled": false,
+              "search": "Deep House"
+            },
+            {
+              "type": "button",
+              "text": "Soul",
+              "color": "#211D24",
+              "corner": 20,
+              "filled": false,
+              "search": "Neo Soul"
+            },
+            {
+              "type": "button",
+              "text": "Y2K",
+              "color": "#211D24",
+              "corner": 20,
+              "filled": false,
+              "search": "Y2K Pop 2000s"
+            }
+          ]
+        },
+        {
+          "type": "space",
+          "size": 4
+        },
+        {
+          "type": "heading",
+          "text": "Nghệ sĩ của bạn",
+          "weight": "bold",
+          "size": 21
+        },
+        {
+          "type": "artists",
+          "source": "library",
+          "layout": "row",
+          "corner": 40,
+          "limit": 12,
+          "empty": "Theo dõi nghệ sĩ để xem ở đây."
+        },
+        {
+          "type": "card",
+          "padding": 0,
+          "corner": 22,
+          "color": "#00000000",
+          "blocks": [
+            {
+              "type": "image",
+              "image": "images/golden.webp",
+              "height": 176,
+              "corner": 22
+            }
+          ],
+          "search": "Golden hour acoustic sunset chill mix"
+        },
+        {
+          "type": "exploreGrid",
+          "showNewReleases": true,
+          "cardWidth": 150,
+          "labels": {
+            "newReleases": "Mới ra mắt",
+            "moods": "Theo thể loại",
+            "charts": "Bảng xếp hạng"
+          },
+          "columns": 2,
+          "corner": 16,
+          "aspect": 1.55,
+          "tile": "sleeve",
+          "gap": 11,
+          "showCharts": true,
+          "showFeatures": true,
+          "showTitles": true
+        }
+      ],
+      "replaces": [
+        "mood_and_genres"
+      ]
+    },
+    {
+      "id": "library",
+      "title": "Thư viện",
+      "header": false,
+      "background": {
+        "colors": [
+          "#1A161C",
+          "#100E13"
+        ]
+      },
+      "overscroll": "zoom",
+      "topBlur": 16,
+      "designWidth": 390,
+      "maxFit": 1.16,
+      "side": 19,
+      "shelves": {
+        "headingSize": 21,
+        "headingWeight": "bold",
+        "headingSpacing": -0.52,
+        "size": 15,
+        "weight": "normal",
+        "subSize": 13,
+        "songSize": 16,
+        "songSubSize": 13,
+        "tight": false,
+        "corner": 15,
+        "gap": 14,
+        "space": 22
+      },
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "Thư viện",
+          "actions": [
+            "createPlaylist",
+            "settings"
+          ],
+          "buttons": 44,
+          "titleSize": 30,
+          "titleSpacing": -1.2,
+          "showBack": false,
+          "foot": 4,
+          "line": false
+        },
+        {
+          "type": "libraryProgress",
+          "when": "libraryProgress"
+        },
+        {
+          "type": "libraryLinks",
+          "items": [
+            {
+              "item": "liked",
+              "label": "Yêu thích",
+              "icon": "images/star.png"
+            },
+            {
+              "item": "history",
+              "label": "Lịch sử",
+              "icon": "images/clock.png"
+            },
+            {
+              "item": "added",
+              "label": "Mới thêm",
+              "icon": "images/plus.png"
+            }
+          ],
+          "iconColor": "$accent|#FFD2B2",
+          "row": {
+            "height": 51,
+            "thumb": 23,
+            "wordGap": 13,
+            "size": 16,
+            "corner": 0,
+            "reach": 0
+          },
+          "when": "libraryLinks"
+        },
+        {
+          "type": "button",
+          "text": "Thư mục và nhạc ngoại tuyến",
+          "color": "#211D24",
+          "corner": 20,
+          "filled": false,
+          "page": "shelves"
+        },
+        {
+          "type": "tabs",
+          "key": "libraryTab",
+          "tabs": [
+            {
+              "value": "albums",
+              "label": "Album"
+            },
+            {
+              "value": "playlists",
+              "label": "Playlist"
+            },
+            {
+              "value": "artists",
+              "label": "Nghệ sĩ"
+            },
+            {
+              "value": "songs",
+              "label": "Bài hát"
+            }
+          ],
+          "corner": 22,
+          "glass": 12
+        },
+        {
+          "type": "collection",
+          "of": "albums",
+          "layout": "grid",
+          "columns": 2,
+          "gap": 11,
+          "showMenu": true,
+          "showCount": true,
+          "actions": false,
+          "empty": "Album bạn lưu sẽ xuất hiện ở đây.",
+          "row": {
+            "height": 64,
+            "thumb": 52,
+            "corner": 8,
+            "size": 15,
+            "subSize": 13,
+            "wordGap": 11,
+            "chevron": false
+          },
+          "when": "libraryTab=albums",
+          "corner": 16
+        },
+        {
+          "type": "collection",
+          "of": "playlists",
+          "layout": "grid",
+          "columns": 2,
+          "gap": 11,
+          "showMenu": true,
+          "showCount": true,
+          "actions": false,
+          "empty": "Bạn chưa có playlist nào.",
+          "row": {
+            "height": 64,
+            "thumb": 52,
+            "corner": 8,
+            "size": 15,
+            "subSize": 13,
+            "wordGap": 11,
+            "chevron": false
+          },
+          "auto": [
+            "liked",
+            "top"
+          ],
+          "when": "libraryTab=playlists",
+          "corner": 16
+        },
+        {
+          "type": "collection",
+          "of": "artists",
+          "layout": "grid",
+          "columns": 2,
+          "gap": 11,
+          "showMenu": true,
+          "showCount": true,
+          "actions": false,
+          "empty": "Nghệ sĩ bạn theo dõi sẽ xuất hiện ở đây.",
+          "row": {
+            "height": 64,
+            "thumb": 52,
+            "corner": 8,
+            "size": 15,
+            "subSize": 13,
+            "wordGap": 11,
+            "chevron": false
+          },
+          "when": "libraryTab=artists",
+          "corner": 16
+        },
+        {
+          "type": "collection",
+          "of": "songs",
+          "layout": "list",
+          "columns": 2,
+          "gap": 11,
+          "showMenu": true,
+          "showCount": true,
+          "actions": true,
+          "empty": "Bạn chưa lưu bài hát nào.",
+          "row": {
+            "height": 64,
+            "thumb": 52,
+            "corner": 8,
+            "size": 15,
+            "subSize": 13,
+            "wordGap": 11,
+            "chevron": false
+          },
+          "when": "libraryTab=songs",
+          "corner": 16
+        }
+      ],
+      "replaces": [
+        "library"
+      ]
+    },
+    {
+      "id": "search",
+      "title": "Tìm kiếm",
+      "header": false,
+      "background": {
+        "colors": [
+          "#1A161C",
+          "#100E13"
+        ]
+      },
+      "overscroll": "zoom",
+      "topBlur": 16,
+      "designWidth": 390,
+      "maxFit": 1.16,
+      "side": 19,
+      "shelves": {
+        "headingSize": 21,
+        "headingWeight": "bold",
+        "headingSpacing": -0.52,
+        "size": 15,
+        "weight": "normal",
+        "subSize": 13,
+        "songSize": 16,
+        "songSubSize": 13,
+        "tight": false,
+        "corner": 15,
+        "gap": 14,
+        "space": 22
+      },
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "Tìm kiếm",
+          "actions": [
+            "settings"
+          ],
+          "showBack": false,
+          "line": false,
+          "titleSize": 29,
+          "titleSpacing": -1,
+          "buttons": 44,
+          "foot": 0
+        },
+        {
+          "type": "searchLive",
+          "placeholder": "Bài hát, nghệ sĩ, lời nhạc",
+          "corner": 23,
+          "glass": true,
+          "showSourceSwitcher": true,
+          "showFilters": true,
+          "showHistory": true,
+          "browse": {
+            "type": "exploreGrid",
+            "showNewReleases": false,
+            "cardWidth": 150,
+            "labels": {
+              "newReleases": "Mới ra mắt",
+              "moods": "Theo thể loại",
+              "charts": "Bảng xếp hạng"
+            },
+            "columns": 2,
+            "corner": 16,
+            "aspect": 1.55,
+            "tile": "sleeve",
+            "gap": 11,
+            "showCharts": true,
+            "showFeatures": false,
+            "showTitles": true
+          },
+          "labels": {
+            "recent": "Tìm gần đây",
+            "online": "Trực tuyến",
+            "library": "Thư viện"
+          },
+          "rises": true,
+          "height": 49,
+          "mic": true
+        }
+      ],
+      "replaces": [
+        "search",
+        "search_input"
+      ]
+    },
+    {
+      "id": "luma",
+      "title": "Giao diện Luma",
+      "header": false,
+      "background": {
+        "colors": [
+          "#2B1D23",
+          "#150F14",
+          "#100E13"
+        ]
+      },
+      "overscroll": "zoom",
+      "topBlur": 16,
+      "designWidth": 390,
+      "maxFit": 1.16,
+      "side": 19,
+      "shelves": {
+        "headingSize": 21,
+        "headingWeight": "bold",
+        "headingSpacing": -0.52,
+        "size": 15,
+        "weight": "normal",
+        "subSize": 13,
+        "songSize": 16,
+        "songSubSize": 13,
+        "tight": false,
+        "corner": 15,
+        "gap": 14,
+        "space": 22
+      },
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "Giao diện Luma",
+          "showBack": true,
+          "actions": [],
+          "buttons": 44,
+          "titleSize": 23,
+          "titleSpacing": -0.65,
+          "foot": 5,
+          "line": false
+        },
+        {
+          "type": "player",
+          "height": 246,
+          "corner": 23
+        },
+        {
+          "type": "heading",
+          "text": "Nền trình phát",
+          "weight": "bold",
+          "size": 21
+        },
+        {
+          "type": "styles"
+        },
+        {
+          "type": "settings",
+          "title": "Chỉnh nhanh",
+          "keys": [
+            "accent",
+            "featured",
+            "artMode",
+            "glassProfile"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Tùy chỉnh",
+          "weight": "bold",
+          "size": 21
+        },
+        {
+          "type": "button",
+          "text": "Bìa và nút phát",
+          "corner": 20,
+          "color": "#211D24",
+          "page": "luma_deck",
+          "filled": false,
+          "icon": "images/album.png"
+        },
+        {
+          "type": "button",
+          "text": "Chữ và lời bài hát",
+          "corner": 20,
+          "color": "#211D24",
+          "page": "luma_words",
+          "filled": false,
+          "icon": "images/mic.png"
+        },
+        {
+          "type": "button",
+          "text": "Mini và cử chỉ",
+          "corner": 20,
+          "color": "#211D24",
+          "page": "luma_mini",
+          "filled": false,
+          "icon": "images/eq.png"
+        },
+        {
+          "type": "button",
+          "text": "Liquid Glass",
+          "corner": 20,
+          "color": "#211D24",
+          "page": "luma_glass",
+          "filled": false,
+          "icon": "images/bloom.png"
+        },
+        {
+          "type": "button",
+          "text": "Thanh điều hướng",
+          "corner": 20,
+          "color": "#211D24",
+          "page": "luma_nav",
+          "filled": false,
+          "icon": "images/dig.png"
+        },
+        {
+          "type": "button",
+          "text": "Nghe và thư viện",
+          "corner": 20,
+          "color": "#211D24",
+          "page": "luma_home",
+          "filled": false,
+          "icon": "images/note.png"
+        },
+        {
+          "type": "button",
+          "text": "Màu và cài đặt",
+          "corner": 20,
+          "color": "#211D24",
+          "page": "luma_look",
+          "filled": false,
+          "icon": "images/mixer.png"
+        },
+        {
+          "type": "button",
+          "text": "Màn hình khóa",
+          "corner": 20,
+          "color": "#211D24",
+          "page": "luma_lock",
+          "filled": false,
+          "icon": "images/timer.png"
+        },
+        {
+          "type": "button",
+          "text": "Góc của bạn",
+          "icon": "images/artist.png",
+          "page": "mochy",
+          "filled": false,
+          "corner": 20,
+          "color": "#211D24"
+        }
+      ],
+      "inSettings": true,
+      "icon": "images/bloom.png"
+    },
+    {
+      "id": "album",
+      "title": "{title}",
+      "header": false,
+      "background": {
+        "colors": [
+          "#1A161C",
+          "#100E13"
+        ]
+      },
+      "overscroll": "zoom",
+      "topBlur": 16,
+      "designWidth": 390,
+      "maxFit": 1.16,
+      "side": 19,
+      "shelves": {
+        "headingSize": 21,
+        "headingWeight": "bold",
+        "headingSpacing": -0.52,
+        "size": 15,
+        "weight": "normal",
+        "subSize": 13,
+        "songSize": 16,
+        "songSubSize": 13,
+        "tight": false,
+        "corner": 15,
+        "gap": 14,
+        "space": 22
+      },
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "",
+          "actions": [
+            "share",
+            "more"
+          ],
+          "showBack": true,
+          "line": false,
+          "titleSize": 29,
+          "titleSpacing": -1,
+          "buttons": 41,
+          "foot": 0
+        },
+        {
+          "type": "detailHeader",
+          "fullBleed": "$fullBleedDetail",
+          "showAbout": true,
+          "showBookmark": true,
+          "showDownload": true,
+          "showSearchFilter": false
+        },
+        {
+          "type": "songs",
+          "source": "subject",
+          "layout": "list",
+          "limit": 500,
+          "corner": 12,
+          "showMenu": true,
+          "cleanDividers": true,
+          "covers": false,
+          "numbers": true,
+          "empty": "Chưa có bài hát."
+        }
+      ],
+      "replaces": [
+        "album"
+      ],
+      "edgeToEdge": true
+    },
+    {
+      "id": "artist",
+      "title": "{title}",
+      "header": false,
+      "background": {
+        "colors": [
+          "#1A161C",
+          "#100E13"
+        ]
+      },
+      "overscroll": "zoom",
+      "topBlur": 16,
+      "designWidth": 390,
+      "maxFit": 1.16,
+      "side": 19,
+      "shelves": {
+        "headingSize": 21,
+        "headingWeight": "bold",
+        "headingSpacing": -0.52,
+        "size": 15,
+        "weight": "normal",
+        "subSize": 13,
+        "songSize": 16,
+        "songSubSize": 13,
+        "tight": false,
+        "corner": 15,
+        "gap": 14,
+        "space": 22
+      },
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "",
+          "actions": [
+            "share",
+            "more"
+          ],
+          "showBack": true,
+          "line": false,
+          "titleSize": 29,
+          "titleSpacing": -1,
+          "buttons": 41,
+          "foot": 0
+        },
+        {
+          "type": "artistShowcase",
+          "motion": true,
+          "showLatestRelease": true,
+          "showBio": true,
+          "showStats": true,
+          "labels": {
+            "latestRelease": "Phát hành gần nhất"
+          }
+        }
+      ],
+      "replaces": [
+        "artist"
+      ],
+      "edgeToEdge": true
+    },
+    {
+      "id": "playlist",
+      "title": "{title}",
+      "header": false,
+      "background": {
+        "colors": [
+          "#1A161C",
+          "#100E13"
+        ]
+      },
+      "overscroll": "zoom",
+      "topBlur": 16,
+      "designWidth": 390,
+      "maxFit": 1.16,
+      "side": 19,
+      "shelves": {
+        "headingSize": 21,
+        "headingWeight": "bold",
+        "headingSpacing": -0.52,
+        "size": 15,
+        "weight": "normal",
+        "subSize": 13,
+        "songSize": 16,
+        "songSubSize": 13,
+        "tight": false,
+        "corner": 15,
+        "gap": 14,
+        "space": 22
+      },
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "",
+          "actions": [
+            "search",
+            "share",
+            "more"
+          ],
+          "showBack": true,
+          "line": false,
+          "titleSize": 29,
+          "titleSpacing": -1,
+          "buttons": 41,
+          "foot": 0
+        },
+        {
+          "type": "detailHeader",
+          "fullBleed": "$fullBleedDetail",
+          "showAbout": true,
+          "showBookmark": true,
+          "showDownload": true,
+          "showSearchFilter": true
+        },
+        {
+          "type": "songs",
+          "source": "subject",
+          "layout": "list",
+          "limit": 500,
+          "corner": 12,
+          "showMenu": true,
+          "cleanDividers": true,
+          "covers": true,
+          "numbers": true,
+          "empty": "Chưa có bài hát."
+        }
+      ],
+      "replaces": [
+        "playlist"
+      ],
+      "edgeToEdge": true
+    },
+    {
+      "id": "mochy",
+      "title": "Góc của bạn",
+      "header": false,
+      "background": {
+        "colors": [
+          "#1A161C",
+          "#100E13"
+        ]
+      },
+      "overscroll": "zoom",
+      "topBlur": 16,
+      "designWidth": 390,
+      "maxFit": 1.16,
+      "side": 19,
+      "shelves": {
+        "headingSize": 21,
+        "headingWeight": "bold",
+        "headingSpacing": -0.52,
+        "size": 15,
+        "weight": "normal",
+        "subSize": 13,
+        "songSize": 16,
+        "songSubSize": 13,
+        "tight": false,
+        "corner": 15,
+        "gap": 14,
+        "space": 22
+      },
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "Góc của bạn",
+          "actions": [
+            "settings"
+          ],
+          "showBack": true,
+          "line": false,
+          "titleSize": 23,
+          "titleSpacing": -0.7,
+          "buttons": 41,
+          "foot": 0
+        },
+        {
+          "type": "stats",
+          "glass": 16,
+          "corner": 16,
+          "showLibrary": true
+        },
+        {
+          "type": "heading",
+          "text": "Âm thanh",
+          "size": 20,
+          "weight": "bold"
+        },
+        {
+          "type": "settingsLink",
+          "target": "audio_lab",
+          "title": "Audio Lab",
+          "corner": 16
+        },
+        {
+          "type": "settingsLink",
+          "target": "equalizer",
+          "title": "Bộ cân bằng",
+          "corner": 16
+        },
+        {
+          "type": "settingsLink",
+          "target": "playback_settings",
+          "title": "Phát nhạc",
+          "corner": 16
+        },
+        {
+          "type": "button",
+          "text": "Giao diện Luma",
+          "icon": "images/bloom.png",
+          "page": "luma",
+          "filled": false,
+          "corner": 20,
+          "color": "#211D24"
+        },
+        {
+          "type": "heading",
+          "text": "Playlist của bạn",
+          "size": 20,
+          "weight": "bold"
+        },
+        {
+          "type": "playlists",
+          "source": "library",
+          "layout": "row",
+          "showCount": true,
+          "corner": 16,
+          "limit": 20,
+          "empty": "Bạn chưa có playlist nào."
+        },
+        {
+          "type": "libraryLinks",
+          "items": [
+            {
+              "item": "history",
+              "label": "Lịch sử",
+              "icon": "images/clock.png"
+            },
+            {
+              "item": "liked",
+              "label": "Yêu thích",
+              "icon": "images/star.png"
+            }
+          ],
+          "iconColor": "$accent|#FFD2B2",
+          "row": {
+            "height": 51,
+            "thumb": 23,
+            "wordGap": 13,
+            "size": 16,
+            "corner": 0,
+            "reach": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "library_playlists",
+      "title": "Playlist",
+      "header": false,
+      "background": {
+        "colors": [
+          "#1A161C",
+          "#100E13"
+        ]
+      },
+      "overscroll": "zoom",
+      "topBlur": 16,
+      "designWidth": 390,
+      "maxFit": 1.16,
+      "side": 19,
+      "shelves": {
+        "headingSize": 21,
+        "headingWeight": "bold",
+        "headingSpacing": -0.52,
+        "size": 15,
+        "weight": "normal",
+        "subSize": 13,
+        "songSize": 16,
+        "songSubSize": 13,
+        "tight": false,
+        "corner": 15,
+        "gap": 14,
+        "space": 22
+      },
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "Playlist",
+          "actions": [
+            "sort",
+            "createPlaylist"
+          ],
+          "showBack": true,
+          "line": false,
+          "titleSize": 23,
+          "titleSpacing": -0.7,
+          "buttons": 41,
+          "foot": 0
+        },
+        {
+          "type": "collection",
+          "of": "playlists",
+          "layout": "grid",
+          "columns": 2,
+          "gap": 11,
+          "showMenu": true,
+          "showCount": true,
+          "actions": false,
+          "empty": "Bạn chưa có playlist nào.",
+          "row": {
+            "height": 64,
+            "thumb": 52,
+            "corner": 8,
+            "size": 15,
+            "subSize": 13,
+            "wordGap": 11,
+            "chevron": false
+          },
+          "from": "page",
+          "auto": [
+            "liked",
+            "top"
+          ],
+          "corner": 16
+        }
+      ],
+      "replaces": [
+        "library/playlists",
+        "library/local/playlists",
+        "library/cached/playlists",
+        "library/downloaded/playlists"
+      ]
+    },
+    {
+      "id": "library_artists",
+      "title": "Nghệ sĩ",
+      "header": false,
+      "background": {
+        "colors": [
+          "#1A161C",
+          "#100E13"
+        ]
+      },
+      "overscroll": "zoom",
+      "topBlur": 16,
+      "designWidth": 390,
+      "maxFit": 1.16,
+      "side": 19,
+      "shelves": {
+        "headingSize": 21,
+        "headingWeight": "bold",
+        "headingSpacing": -0.52,
+        "size": 15,
+        "weight": "normal",
+        "subSize": 13,
+        "songSize": 16,
+        "songSubSize": 13,
+        "tight": false,
+        "corner": 15,
+        "gap": 14,
+        "space": 22
+      },
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "Nghệ sĩ",
+          "actions": [
+            "sort"
+          ],
+          "showBack": true,
+          "line": false,
+          "titleSize": 23,
+          "titleSpacing": -0.7,
+          "buttons": 41,
+          "foot": 0
+        },
+        {
+          "type": "collection",
+          "of": "artists",
+          "layout": "grid",
+          "columns": 2,
+          "gap": 11,
+          "showMenu": true,
+          "showCount": true,
+          "actions": false,
+          "empty": "Nghệ sĩ bạn theo dõi sẽ xuất hiện ở đây.",
+          "row": {
+            "height": 64,
+            "thumb": 52,
+            "corner": 8,
+            "size": 15,
+            "subSize": 13,
+            "wordGap": 11,
+            "chevron": false
+          },
+          "from": "page",
+          "corner": 16
+        }
+      ],
+      "replaces": [
+        "library/artists",
+        "library/local/artists",
+        "library/cached/artists",
+        "library/downloaded/artists"
+      ]
+    },
+    {
+      "id": "library_albums",
+      "title": "Album",
+      "header": false,
+      "background": {
+        "colors": [
+          "#1A161C",
+          "#100E13"
+        ]
+      },
+      "overscroll": "zoom",
+      "topBlur": 16,
+      "designWidth": 390,
+      "maxFit": 1.16,
+      "side": 19,
+      "shelves": {
+        "headingSize": 21,
+        "headingWeight": "bold",
+        "headingSpacing": -0.52,
+        "size": 15,
+        "weight": "normal",
+        "subSize": 13,
+        "songSize": 16,
+        "songSubSize": 13,
+        "tight": false,
+        "corner": 15,
+        "gap": 14,
+        "space": 22
+      },
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "Album",
+          "actions": [
+            "sort"
+          ],
+          "showBack": true,
+          "line": false,
+          "titleSize": 23,
+          "titleSpacing": -0.7,
+          "buttons": 41,
+          "foot": 0
+        },
+        {
+          "type": "collection",
+          "of": "albums",
+          "layout": "grid",
+          "columns": 2,
+          "gap": 11,
+          "showMenu": true,
+          "showCount": true,
+          "actions": false,
+          "empty": "Album bạn lưu sẽ xuất hiện ở đây.",
+          "row": {
+            "height": 64,
+            "thumb": 52,
+            "corner": 8,
+            "size": 15,
+            "subSize": 13,
+            "wordGap": 11,
+            "chevron": false
+          },
+          "from": "page",
+          "corner": 16
+        }
+      ],
+      "replaces": [
+        "library/albums",
+        "library/local/albums",
+        "library/cached/albums",
+        "library/downloaded/albums"
+      ]
+    },
+    {
+      "id": "library_songs",
+      "title": "Bài hát",
+      "header": false,
+      "background": {
+        "colors": [
+          "#1A161C",
+          "#100E13"
+        ]
+      },
+      "overscroll": "zoom",
+      "topBlur": 16,
+      "designWidth": 390,
+      "maxFit": 1.16,
+      "side": 19,
+      "shelves": {
+        "headingSize": 21,
+        "headingWeight": "bold",
+        "headingSpacing": -0.52,
+        "size": 15,
+        "weight": "normal",
+        "subSize": 13,
+        "songSize": 16,
+        "songSubSize": 13,
+        "tight": false,
+        "corner": 15,
+        "gap": 14,
+        "space": 22
+      },
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "Bài hát",
+          "actions": [
+            "sort"
+          ],
+          "showBack": true,
+          "line": false,
+          "titleSize": 23,
+          "titleSpacing": -0.7,
+          "buttons": 41,
+          "foot": 0
+        },
+        {
+          "type": "collection",
+          "of": "songs",
+          "layout": "list",
+          "columns": 2,
+          "gap": 11,
+          "showMenu": true,
+          "showCount": true,
+          "actions": true,
+          "empty": "Bạn chưa lưu bài hát nào.",
+          "row": {
+            "height": 64,
+            "thumb": 52,
+            "corner": 8,
+            "size": 15,
+            "subSize": 13,
+            "wordGap": 11,
+            "chevron": false
+          },
+          "from": "page",
+          "corner": 16
+        }
+      ],
+      "replaces": [
+        "library/songs"
+      ]
+    },
+    {
+      "id": "library_added",
+      "title": "Mới thêm",
+      "header": false,
+      "background": {
+        "colors": [
+          "#1A161C",
+          "#100E13"
+        ]
+      },
+      "overscroll": "zoom",
+      "topBlur": 16,
+      "designWidth": 390,
+      "maxFit": 1.16,
+      "side": 19,
+      "shelves": {
+        "headingSize": 21,
+        "headingWeight": "bold",
+        "headingSpacing": -0.52,
+        "size": 15,
+        "weight": "normal",
+        "subSize": 13,
+        "songSize": 16,
+        "songSubSize": 13,
+        "tight": false,
+        "corner": 15,
+        "gap": 14,
+        "space": 22
+      },
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "Mới thêm",
+          "actions": [
+            "sort"
+          ],
+          "showBack": true,
+          "line": false,
+          "titleSize": 23,
+          "titleSpacing": -0.7,
+          "buttons": 41,
+          "foot": 0
+        },
+        {
+          "type": "collection",
+          "of": "added",
+          "layout": "grid",
+          "columns": 2,
+          "gap": 11,
+          "showMenu": true,
+          "showCount": true,
+          "actions": false,
+          "empty": "Thư viện chưa có bài hát nào.",
+          "row": {
+            "height": 64,
+            "thumb": 52,
+            "corner": 8,
+            "size": 15,
+            "subSize": 13,
+            "wordGap": 11,
+            "chevron": false
+          },
+          "from": "page",
+          "corner": 16
+        }
+      ],
+      "replaces": [
+        "library/added",
+        "library/local/added",
+        "library/cached/added",
+        "library/downloaded/added"
+      ]
+    },
+    {
+      "id": "library_downloaded",
+      "title": "Đã tải",
+      "header": false,
+      "background": {
+        "colors": [
+          "#1A161C",
+          "#100E13"
+        ]
+      },
+      "overscroll": "zoom",
+      "topBlur": 16,
+      "designWidth": 390,
+      "maxFit": 1.16,
+      "side": 19,
+      "shelves": {
+        "headingSize": 21,
+        "headingWeight": "bold",
+        "headingSpacing": -0.52,
+        "size": 15,
+        "weight": "normal",
+        "subSize": 13,
+        "songSize": 16,
+        "songSubSize": 13,
+        "tight": false,
+        "corner": 15,
+        "gap": 14,
+        "space": 22
+      },
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "Đã tải",
+          "actions": [],
+          "showBack": true,
+          "line": false,
+          "titleSize": 21,
+          "titleSpacing": -0.7,
+          "buttons": 41,
+          "foot": 0
+        },
+        {
+          "type": "libraryProgress"
+        },
+        {
+          "type": "libraryLinks",
+          "items": [
+            {
+              "item": "downloaded/playlists",
+              "label": "Playlist",
+              "icon": "images/queue.png"
+            },
+            {
+              "item": "downloaded/albums",
+              "label": "Album",
+              "icon": "images/album.png"
+            },
+            {
+              "item": "downloaded/artists",
+              "label": "Nghệ sĩ",
+              "icon": "images/artist.png"
+            },
+            {
+              "item": "downloaded/songs",
+              "label": "Bài hát",
+              "icon": "images/note.png"
+            }
+          ],
+          "iconColor": "$accent|#FFD2B2",
+          "row": {
+            "height": 51,
+            "thumb": 23,
+            "wordGap": 13,
+            "size": 16,
+            "corner": 0,
+            "reach": 0
+          }
+        },
+        {
+          "type": "heading",
+          "text": "Mới thêm",
+          "size": 19,
+          "weight": "bold"
+        },
+        {
+          "type": "collection",
+          "of": "added",
+          "layout": "grid",
+          "columns": 2,
+          "gap": 11,
+          "showMenu": true,
+          "showCount": true,
+          "actions": false,
+          "empty": "Bạn chưa tải bài hát nào.",
+          "row": {
+            "height": 64,
+            "thumb": 52,
+            "corner": 8,
+            "size": 15,
+            "subSize": 13,
+            "wordGap": 11,
+            "chevron": false
+          },
+          "from": "downloaded",
+          "corner": 16
+        }
+      ]
+    },
+    {
+      "id": "library_group",
+      "title": "{title}",
+      "header": false,
+      "background": {
+        "colors": [
+          "#1A161C",
+          "#100E13"
+        ]
+      },
+      "overscroll": "zoom",
+      "topBlur": 16,
+      "designWidth": 390,
+      "maxFit": 1.16,
+      "side": 19,
+      "shelves": {
+        "headingSize": 21,
+        "headingWeight": "bold",
+        "headingSpacing": -0.52,
+        "size": 15,
+        "weight": "normal",
+        "subSize": 13,
+        "songSize": 16,
+        "songSubSize": 13,
+        "tight": false,
+        "corner": 15,
+        "gap": 14,
+        "space": 22
+      },
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "{title}",
+          "actions": [
+            "search",
+            "sort",
+            "more"
+          ],
+          "showBack": true,
+          "line": false,
+          "titleSize": 24,
+          "titleSpacing": -0.7,
+          "buttons": 41,
+          "foot": 0,
+          "titleAt": "under",
+          "pinned": true
+        },
+        {
+          "type": "songs",
+          "source": "subject",
+          "layout": "list",
+          "limit": 500,
+          "corner": 12,
+          "showMenu": true,
+          "cleanDividers": true,
+          "covers": true,
+          "numbers": true,
+          "empty": "Chưa có bài hát."
+        }
+      ],
+      "replaces": [
+        "local_folder",
+        "local_genre",
+        "library/imported"
+      ]
+    },
+    {
+      "id": "library_local",
+      "title": "Trên máy",
+      "header": false,
+      "background": {
+        "colors": [
+          "#1A161C",
+          "#100E13"
+        ]
+      },
+      "overscroll": "zoom",
+      "topBlur": 16,
+      "designWidth": 390,
+      "maxFit": 1.16,
+      "side": 19,
+      "shelves": {
+        "headingSize": 21,
+        "headingWeight": "bold",
+        "headingSpacing": -0.52,
+        "size": 15,
+        "weight": "normal",
+        "subSize": 13,
+        "songSize": 16,
+        "songSubSize": 13,
+        "tight": false,
+        "corner": 15,
+        "gap": 14,
+        "space": 22
+      },
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "Trên máy",
+          "actions": [
+            "addMusic"
+          ],
+          "showBack": true,
+          "line": false,
+          "titleSize": 21,
+          "titleSpacing": -0.7,
+          "buttons": 41,
+          "foot": 0
+        },
+        {
+          "type": "libraryProgress"
+        },
+        {
+          "type": "row",
+          "blocks": [
+            {
+              "type": "button",
+              "text": "Thư mục",
+              "icon": "images/files.png",
+              "corner": 20,
+              "filled": false,
+              "color": "#211D24",
+              "page": "library_folders"
+            },
+            {
+              "type": "button",
+              "text": "Thể loại",
+              "icon": "images/dig.png",
+              "corner": 20,
+              "filled": false,
+              "color": "#211D24",
+              "page": "library_genres"
+            }
+          ],
+          "gap": 10
+        },
+        {
+          "type": "libraryLinks",
+          "items": [
+            {
+              "item": "local/playlists",
+              "label": "Playlist",
+              "icon": "images/queue.png"
+            },
+            {
+              "item": "local/albums",
+              "label": "Album",
+              "icon": "images/album.png"
+            },
+            {
+              "item": "local/artists",
+              "label": "Nghệ sĩ",
+              "icon": "images/artist.png"
+            },
+            {
+              "item": "local/songs",
+              "label": "Bài hát",
+              "icon": "images/note.png"
+            }
+          ],
+          "iconColor": "$accent|#FFD2B2",
+          "row": {
+            "height": 51,
+            "thumb": 23,
+            "wordGap": 13,
+            "size": 16,
+            "corner": 0,
+            "reach": 0
+          }
+        },
+        {
+          "type": "heading",
+          "text": "Mới thêm",
+          "size": 19,
+          "weight": "bold"
+        },
+        {
+          "type": "collection",
+          "of": "added",
+          "layout": "grid",
+          "columns": 2,
+          "gap": 11,
+          "showMenu": true,
+          "showCount": true,
+          "actions": false,
+          "empty": "Chưa tìm thấy nhạc trên máy.",
+          "row": {
+            "height": 64,
+            "thumb": 52,
+            "corner": 8,
+            "size": 15,
+            "subSize": 13,
+            "wordGap": 11,
+            "chevron": false
+          },
+          "from": "local",
+          "corner": 16
+        }
+      ]
+    },
+    {
+      "id": "library_folders",
+      "title": "Thư mục",
+      "header": false,
+      "background": {
+        "colors": [
+          "#1A161C",
+          "#100E13"
+        ]
+      },
+      "overscroll": "zoom",
+      "topBlur": 16,
+      "designWidth": 390,
+      "maxFit": 1.16,
+      "side": 19,
+      "shelves": {
+        "headingSize": 21,
+        "headingWeight": "bold",
+        "headingSpacing": -0.52,
+        "size": 15,
+        "weight": "normal",
+        "subSize": 13,
+        "songSize": 16,
+        "songSubSize": 13,
+        "tight": false,
+        "corner": 15,
+        "gap": 14,
+        "space": 22
+      },
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "Thư mục",
+          "actions": [
+            "sort"
+          ],
+          "showBack": true,
+          "line": false,
+          "titleSize": 24,
+          "titleSpacing": -0.7,
+          "buttons": 41,
+          "foot": 0
+        },
+        {
+          "type": "collection",
+          "of": "folders",
+          "layout": "list",
+          "columns": 2,
+          "gap": 11,
+          "showMenu": true,
+          "showCount": true,
+          "actions": false,
+          "empty": "Chưa tìm thấy thư mục nhạc.",
+          "row": {
+            "height": 64,
+            "thumb": 52,
+            "corner": 8,
+            "size": 15,
+            "subSize": 13,
+            "wordGap": 11,
+            "chevron": false
+          },
+          "from": "local",
+          "corner": 16
+        }
+      ]
+    },
+    {
+      "id": "library_genres",
+      "title": "Thể loại",
+      "header": false,
+      "background": {
+        "colors": [
+          "#1A161C",
+          "#100E13"
+        ]
+      },
+      "overscroll": "zoom",
+      "topBlur": 16,
+      "designWidth": 390,
+      "maxFit": 1.16,
+      "side": 19,
+      "shelves": {
+        "headingSize": 21,
+        "headingWeight": "bold",
+        "headingSpacing": -0.52,
+        "size": 15,
+        "weight": "normal",
+        "subSize": 13,
+        "songSize": 16,
+        "songSubSize": 13,
+        "tight": false,
+        "corner": 15,
+        "gap": 14,
+        "space": 22
+      },
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "Thể loại",
+          "actions": [
+            "sort"
+          ],
+          "showBack": true,
+          "line": false,
+          "titleSize": 24,
+          "titleSpacing": -0.7,
+          "buttons": 41,
+          "foot": 0
+        },
+        {
+          "type": "collection",
+          "of": "genres",
+          "layout": "list",
+          "columns": 2,
+          "gap": 11,
+          "showMenu": true,
+          "showCount": true,
+          "actions": false,
+          "empty": "Chưa có thể loại nhạc trên máy.",
+          "row": {
+            "height": 64,
+            "thumb": 52,
+            "corner": 8,
+            "size": 15,
+            "subSize": 13,
+            "wordGap": 11,
+            "chevron": false
+          },
+          "from": "local",
+          "corner": 16
+        }
+      ]
+    },
+    {
+      "id": "library_cached",
+      "title": "Bộ nhớ đệm",
+      "header": false,
+      "background": {
+        "colors": [
+          "#1A161C",
+          "#100E13"
+        ]
+      },
+      "overscroll": "zoom",
+      "topBlur": 16,
+      "designWidth": 390,
+      "maxFit": 1.16,
+      "side": 19,
+      "shelves": {
+        "headingSize": 21,
+        "headingWeight": "bold",
+        "headingSpacing": -0.52,
+        "size": 15,
+        "weight": "normal",
+        "subSize": 13,
+        "songSize": 16,
+        "songSubSize": 13,
+        "tight": false,
+        "corner": 15,
+        "gap": 14,
+        "space": 22
+      },
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "Bộ nhớ đệm",
+          "actions": [],
+          "showBack": true,
+          "line": false,
+          "titleSize": 21,
+          "titleSpacing": -0.7,
+          "buttons": 41,
+          "foot": 0
+        },
+        {
+          "type": "libraryLinks",
+          "items": [
+            {
+              "item": "cached/playlists",
+              "label": "Playlist",
+              "icon": "images/queue.png"
+            },
+            {
+              "item": "cached/albums",
+              "label": "Album",
+              "icon": "images/album.png"
+            },
+            {
+              "item": "cached/artists",
+              "label": "Nghệ sĩ",
+              "icon": "images/artist.png"
+            },
+            {
+              "item": "cached/songs",
+              "label": "Bài hát",
+              "icon": "images/note.png"
+            }
+          ],
+          "iconColor": "$accent|#FFD2B2",
+          "row": {
+            "height": 51,
+            "thumb": 23,
+            "wordGap": 13,
+            "size": 16,
+            "corner": 0,
+            "reach": 0
+          }
+        },
+        {
+          "type": "heading",
+          "text": "Mới thêm",
+          "size": 19,
+          "weight": "bold"
+        },
+        {
+          "type": "collection",
+          "of": "added",
+          "layout": "grid",
+          "columns": 2,
+          "gap": 11,
+          "showMenu": true,
+          "showCount": true,
+          "actions": false,
+          "empty": "Chưa có nhạc trong bộ nhớ đệm.",
+          "row": {
+            "height": 64,
+            "thumb": 52,
+            "corner": 8,
+            "size": 15,
+            "subSize": 13,
+            "wordGap": 11,
+            "chevron": false
+          },
+          "from": "cached",
+          "corner": 16
+        }
+      ]
+    },
+    {
+      "id": "library_imported",
+      "title": "Đã nhập",
+      "header": false,
+      "background": {
+        "colors": [
+          "#1A161C",
+          "#100E13"
+        ]
+      },
+      "overscroll": "zoom",
+      "topBlur": 16,
+      "designWidth": 390,
+      "maxFit": 1.16,
+      "side": 19,
+      "shelves": {
+        "headingSize": 21,
+        "headingWeight": "bold",
+        "headingSpacing": -0.52,
+        "size": 15,
+        "weight": "normal",
+        "subSize": 13,
+        "songSize": 16,
+        "songSubSize": 13,
+        "tight": false,
+        "corner": 15,
+        "gap": 14,
+        "space": 22
+      },
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "Đã nhập",
+          "actions": [
+            "addMusic"
+          ],
+          "showBack": true,
+          "line": false,
+          "titleSize": 23,
+          "titleSpacing": -0.7,
+          "buttons": 41,
+          "foot": 0
+        },
+        {
+          "type": "libraryProgress"
+        },
+        {
+          "type": "collection",
+          "of": "imported",
+          "layout": "list",
+          "columns": 2,
+          "gap": 11,
+          "showMenu": true,
+          "showCount": true,
+          "actions": false,
+          "empty": "Bạn chưa nhập nhạc vào thư viện.",
+          "row": {
+            "height": 64,
+            "thumb": 52,
+            "corner": 8,
+            "size": 15,
+            "subSize": 13,
+            "wordGap": 11,
+            "chevron": false
+          },
+          "corner": 16
+        },
+        {
+          "type": "libraryLinks",
+          "items": [
+            {
+              "item": "folders",
+              "label": "Thư mục",
+              "icon": "images/files.png",
+              "page": "library_folders"
+            },
+            {
+              "item": "genres",
+              "label": "Thể loại",
+              "icon": "images/dig.png",
+              "page": "library_genres"
+            }
+          ],
+          "iconColor": "$accent|#FFD2B2",
+          "row": {
+            "height": 51,
+            "thumb": 23,
+            "wordGap": 13,
+            "size": 16,
+            "corner": 0,
+            "reach": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "shelves",
+      "title": "Quản lý thư viện",
+      "header": false,
+      "background": {
+        "colors": [
+          "#1A161C",
+          "#100E13"
+        ]
+      },
+      "overscroll": "zoom",
+      "topBlur": 16,
+      "designWidth": 390,
+      "maxFit": 1.16,
+      "side": 19,
+      "shelves": {
+        "headingSize": 21,
+        "headingWeight": "bold",
+        "headingSpacing": -0.52,
+        "size": 15,
+        "weight": "normal",
+        "subSize": 13,
+        "songSize": 16,
+        "songSubSize": 13,
+        "tight": false,
+        "corner": 15,
+        "gap": 14,
+        "space": 22
+      },
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "Thư viện",
+          "actions": [
+            "addMusic"
+          ],
+          "showBack": true,
+          "line": false,
+          "titleSize": 29,
+          "titleSpacing": -1,
+          "buttons": 41,
+          "foot": 0
+        },
+        {
+          "type": "libraryLinks",
+          "items": [
+            {
+              "item": "playlists",
+              "label": "Playlist",
+              "icon": "images/queue.png"
+            },
+            {
+              "item": "artists",
+              "label": "Nghệ sĩ",
+              "icon": "images/artist.png"
+            },
+            {
+              "item": "albums",
+              "label": "Album",
+              "icon": "images/album.png"
+            },
+            {
+              "item": "songs",
+              "label": "Bài hát",
+              "icon": "images/note.png"
+            },
+            {
+              "item": "added",
+              "label": "Mới thêm",
+              "icon": "images/plus.png"
+            }
+          ],
+          "iconColor": "$accent|#FFD2B2",
+          "row": {
+            "height": 51,
+            "thumb": 23,
+            "wordGap": 13,
+            "size": 16,
+            "corner": 0,
+            "reach": 0
+          }
+        },
+        {
+          "type": "heading",
+          "text": "Ngoại tuyến",
+          "size": 20,
+          "weight": "bold"
+        },
+        {
+          "type": "libraryLinks",
+          "items": [
+            {
+              "item": "local",
+              "label": "Trên máy",
+              "icon": "images/local.png",
+              "page": "library_local"
+            },
+            {
+              "item": "downloaded",
+              "label": "Đã tải",
+              "icon": "images/download.png",
+              "page": "library_downloaded"
+            },
+            {
+              "item": "imported",
+              "label": "Đã nhập",
+              "icon": "images/files.png",
+              "page": "library_imported"
+            },
+            {
+              "item": "cached",
+              "label": "Bộ nhớ đệm",
+              "icon": "images/album.png",
+              "page": "library_cached"
+            },
+            {
+              "item": "folders",
+              "label": "Thư mục",
+              "icon": "images/files.png",
+              "page": "library_folders"
+            },
+            {
+              "item": "genres",
+              "label": "Thể loại",
+              "icon": "images/dig.png",
+              "page": "library_genres"
+            }
+          ],
+          "iconColor": "$accent|#FFD2B2",
+          "row": {
+            "height": 51,
+            "thumb": 23,
+            "wordGap": 13,
+            "size": 16,
+            "corner": 0,
+            "reach": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "luma_deck",
+      "title": "Bìa và nút phát",
+      "header": false,
+      "background": {
+        "colors": [
+          "#1A161C",
+          "#100E13"
+        ]
+      },
+      "designWidth": 390,
+      "side": 19,
+      "maxFit": 1.1,
+      "topBlur": 12,
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "Bìa và nút phát",
+          "actions": [],
+          "showBack": true,
+          "line": false,
+          "titleSize": 23,
+          "titleSpacing": -0.7,
+          "buttons": 42,
+          "foot": 3
+        },
+        {
+          "type": "player",
+          "height": 286,
+          "corner": 14
+        },
+        {
+          "type": "settings",
+          "title": "Bìa album",
+          "keys": [
+            "artMode",
+            {
+              "key": "artSize",
+              "style": "segments"
+            }
+          ]
+        },
+        {
+          "type": "settings",
+          "title": "Điều khiển",
+          "keys": [
+            "keyCap",
+            "actionSlot",
+            "playerScale",
+            "volume"
+          ]
+        },
+        {
+          "type": "settings",
+          "title": "Thời gian và phổ âm",
+          "keys": [
+            "seekShape",
+            "clockMode",
+            "meter",
+            {
+              "key": "waveMode",
+              "when": "meter"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "luma_words",
+      "title": "Chữ và lời bài hát",
+      "header": false,
+      "background": {
+        "colors": [
+          "#1A161C",
+          "#100E13"
+        ]
+      },
+      "designWidth": 390,
+      "side": 19,
+      "maxFit": 1.1,
+      "topBlur": 12,
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "Chữ và lời bài hát",
+          "actions": [],
+          "showBack": true,
+          "line": false,
+          "titleSize": 23,
+          "titleSpacing": -0.7,
+          "buttons": 42,
+          "foot": 3
+        },
+        {
+          "type": "player",
+          "height": 236,
+          "corner": 14
+        },
+        {
+          "type": "settings",
+          "title": "Thông tin bài hát",
+          "keys": [
+            {
+              "key": "typeSize",
+              "style": "segments"
+            },
+            "trackSub"
+          ]
+        },
+        {
+          "type": "settings",
+          "title": "Lời và hàng đợi",
+          "keys": [
+            "liveWords",
+            {
+              "key": "lyricType",
+              "when": "liveWords"
+            },
+            "hideControls",
+            "queueNow"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "luma_mini",
+      "title": "Mini và cử chỉ",
+      "header": false,
+      "background": {
+        "colors": [
+          "#1A161C",
+          "#100E13"
+        ]
+      },
+      "designWidth": 390,
+      "side": 19,
+      "maxFit": 1.1,
+      "topBlur": 12,
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "Mini và cử chỉ",
+          "actions": [],
+          "showBack": true,
+          "line": false,
+          "titleSize": 23,
+          "titleSpacing": -0.7,
+          "buttons": 42,
+          "foot": 3
+        },
+        {
+          "type": "settings",
+          "title": "Thanh phát thu gọn",
+          "keys": [
+            "miniLayout",
+            "titleOnly",
+            {
+              "key": "miniInfo",
+              "when": "!titleOnly"
+            },
+            "miniCorner"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Cử chỉ của Mochy",
+          "size": 20,
+          "weight": "bold"
+        },
+        {
+          "type": "appSetting",
+          "key": "swipeUpFollows",
+          "corner": 12
+        },
+        {
+          "type": "appSetting",
+          "key": "swipeDownAnywhere",
+          "corner": 12
+        },
+        {
+          "type": "appSetting",
+          "key": "highRefreshRate",
+          "corner": 12
+        }
+      ]
+    },
+    {
+      "id": "luma_glass",
+      "title": "Liquid Glass",
+      "header": false,
+      "background": {
+        "colors": [
+          "#1A161C",
+          "#100E13"
+        ]
+      },
+      "designWidth": 390,
+      "side": 19,
+      "maxFit": 1.1,
+      "topBlur": 12,
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "Liquid Glass",
+          "actions": [],
+          "showBack": true,
+          "line": false,
+          "titleSize": 23,
+          "titleSpacing": -0.7,
+          "buttons": 42,
+          "foot": 3
+        },
+        {
+          "type": "settings",
+          "title": "Cấu hình",
+          "keys": [
+            "glassProfile",
+            {
+              "key": "opticalDetail",
+              "when": "glassProfile=manual",
+              "style": "segments"
+            }
+          ]
+        },
+        {
+          "type": "settings",
+          "title": "Thấu kính",
+          "keys": [
+            {
+              "key": "liquidness",
+              "when": "glassProfile=manual"
+            },
+            {
+              "key": "sheetBend",
+              "when": "glassProfile=manual"
+            },
+            {
+              "key": "curvature",
+              "when": "glassProfile=manual"
+            },
+            {
+              "key": "blurDp",
+              "when": "glassProfile=manual"
+            },
+            {
+              "key": "splitting",
+              "when": "glassProfile=manual"
+            },
+            {
+              "key": "glints",
+              "when": "glassProfile=manual"
+            },
+            {
+              "key": "tintOpacity",
+              "when": "glassProfile=manual"
+            }
+          ],
+          "when": "glassProfile=manual"
+        },
+        {
+          "type": "settings",
+          "title": "Áp dụng kính",
+          "keys": [
+            "pressLight",
+            "glassButtons",
+            "glassMenus",
+            "glassTabs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "luma_nav",
+      "title": "Thanh điều hướng",
+      "header": false,
+      "background": {
+        "colors": [
+          "#1A161C",
+          "#100E13"
+        ]
+      },
+      "designWidth": 390,
+      "side": 19,
+      "maxFit": 1.1,
+      "topBlur": 12,
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "Thanh điều hướng",
+          "actions": [],
+          "showBack": true,
+          "line": false,
+          "titleSize": 23,
+          "titleSpacing": -0.7,
+          "buttons": 42,
+          "foot": 3
+        },
+        {
+          "type": "settings",
+          "title": "Nội dung",
+          "keys": [
+            "navLabels",
+            "marker",
+            "material",
+            "navDrag"
+          ]
+        },
+        {
+          "type": "settings",
+          "title": "Kích thước",
+          "keys": [
+            "navHeight",
+            "navSide",
+            "navRadius",
+            {
+              "key": "navIcon",
+              "when": "navLabels!=only"
+            },
+            "navSwell"
+          ]
+        },
+        {
+          "type": "settings",
+          "title": "Thu gọn",
+          "keys": [
+            "navCollapse",
+            {
+              "key": "navThreshold",
+              "when": "navCollapse"
+            },
+            {
+              "key": "navStiff",
+              "when": "navCollapse"
+            },
+            {
+              "key": "navDamp",
+              "when": "navCollapse"
+            },
+            {
+              "key": "navGel",
+              "when": "navCollapse"
+            },
+            {
+              "key": "navFollow",
+              "when": "navCollapse"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "luma_home",
+      "title": "Nghe và thư viện",
+      "header": false,
+      "background": {
+        "colors": [
+          "#1A161C",
+          "#100E13"
+        ]
+      },
+      "designWidth": 390,
+      "side": 19,
+      "maxFit": 1.1,
+      "topBlur": 12,
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "Nghe và thư viện",
+          "actions": [],
+          "showBack": true,
+          "line": false,
+          "titleSize": 23,
+          "titleSpacing": -0.7,
+          "buttons": 42,
+          "foot": 3
+        },
+        {
+          "type": "settings",
+          "title": "Nghe",
+          "keys": [
+            "featured",
+            "picks",
+            "homeShelf",
+            "homeLinks",
+            "homeNow",
+            "showStats"
+          ]
+        },
+        {
+          "type": "settings",
+          "title": "Khám phá",
+          "keys": [
+            "discover",
+            "hideTopPicks",
+            "hideRecents",
+            "hideMoods",
+            "hideVideos"
+          ]
+        },
+        {
+          "type": "settings",
+          "title": "Thư viện",
+          "keys": [
+            "libraryTab",
+            "libraryProgress",
+            "libraryLinks",
+            "fullBleedDetail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "luma_look",
+      "title": "Màu và cài đặt",
+      "header": false,
+      "background": {
+        "colors": [
+          "#1A161C",
+          "#100E13"
+        ]
+      },
+      "designWidth": 390,
+      "side": 19,
+      "maxFit": 1.1,
+      "topBlur": 12,
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "Màu và cài đặt",
+          "actions": [],
+          "showBack": true,
+          "line": false,
+          "titleSize": 23,
+          "titleSpacing": -0.7,
+          "buttons": 42,
+          "foot": 3
+        },
+        {
+          "type": "settings",
+          "title": "Màu sắc",
+          "keys": [
+            "accent"
+          ]
+        },
+        {
+          "type": "settings",
+          "title": "Nhóm cài đặt",
+          "keys": [
+            "panelRadius",
+            "panelGap",
+            "rowHeight",
+            "panelBorder"
+          ]
+        },
+        {
+          "type": "settings",
+          "title": "Công tắc và thanh trượt",
+          "keys": [
+            {
+              "key": "switchMark",
+              "style": "segments"
+            },
+            "switchCorner",
+            "sliderTrack"
+          ]
+        },
+        {
+          "type": "settings",
+          "title": "Menu Mochy",
+          "keys": [
+            "popupMode",
+            {
+              "key": "popupSize",
+              "when": "popupMode=popup"
+            },
+            {
+              "key": "popupRadius",
+              "when": "popupMode=popup"
+            },
+            {
+              "key": "popupShade",
+              "when": "popupMode=popup"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "luma_lock",
+      "title": "Màn hình khóa",
+      "header": false,
+      "background": {
+        "colors": [
+          "#1A161C",
+          "#100E13"
+        ]
+      },
+      "designWidth": 390,
+      "side": 19,
+      "maxFit": 1.1,
+      "topBlur": 12,
+      "blocks": [
+        {
+          "type": "floatingBar",
+          "title": "Màn hình khóa",
+          "actions": [],
+          "showBack": true,
+          "line": false,
+          "titleSize": 23,
+          "titleSpacing": -0.7,
+          "buttons": 42,
+          "foot": 3
+        },
+        {
+          "type": "settings",
+          "title": "Giao diện khóa của Mochy",
+          "keys": [
+            "lockArt",
+            "lockWords"
+          ]
+        },
+        {
+          "type": "settings",
+          "title": "Nút khi khóa",
+          "keys": [
+            "lockTools",
+            "lockExtras",
+            "lockSeek"
+          ]
+        }
+      ]
+    }
+  ],
+  "sheet": {
+    "surface": "#FA1A161B",
+    "rowSurface": "#211D24",
+    "ink": "#FFF9F4",
+    "accent": "$accent|#FFD2B2",
+    "corner": 30,
+    "rowCorner": 16,
+    "dim": 0.56,
+    "popup": {
+      "menus": "$popupMode|popup",
+      "pages": "sheet",
+      "width": "$popupSize|280",
+      "pageWidth": 337,
+      "maxHeight": 0.72,
+      "corner": "$popupRadius|22",
+      "margin": 13,
+      "gap": 8,
+      "dim": "$popupShade|0.32",
+      "glass": 15,
+      "fill": "#E21A161D",
+      "rim": "#30FFDEC4",
+      "shadow": 18,
+      "grow": "source",
+      "stiffness": 423,
+      "damping": 0.86,
+      "rows": {
+        "height": 47,
+        "padding": 16,
+        "corner": 11,
+        "iconSize": 20
+      }
+    }
+  },
+  "lockScreen": {
+    "id": "luma_lock",
+    "name": "Luma",
+    "designWidth": 390,
+    "maxFit": 1.1,
+    "padding": 30,
+    "align": "center",
+    "landscape": false,
+    "background": {
+      "type": "shader",
+      "shader": "shaders/dusk.agsl",
+      "fallback": {
+        "type": "coverBlur",
+        "blur": 46,
+        "dim": 0.72
+      }
+    },
+    "header": [
+      {
+        "type": "button",
+        "action": "torch",
+        "image": "images/torch.png",
+        "size": 44,
+        "color": "#FFF9F4",
+        "fill": "#00000000",
+        "tint": "#FFF9F4",
+        "when": "lockTools"
+      },
+      {
+        "type": "space",
+        "size": 0,
+        "grow": true
+      },
+      {
+        "type": "image",
+        "image": "images/bloom.png",
+        "fit": "fit",
+        "width": 31,
+        "height": 31,
+        "corner": 0
+      },
+      {
+        "type": "space",
+        "size": 0,
+        "grow": true
+      },
+      {
+        "type": "button",
+        "action": "camera",
+        "image": "images/camera.png",
+        "size": 44,
+        "color": "#FFF9F4",
+        "fill": "#00000000",
+        "tint": "#FFF9F4",
+        "when": "lockTools"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "space",
+        "size": 0,
+        "grow": true
+      },
+      {
+        "type": "cover",
+        "size": 0.85,
+        "corner": 24,
+        "shadow": true,
+        "shape": "rounded",
+        "when": "lockArt=round"
+      },
+      {
+        "type": "cover",
+        "size": 0.85,
+        "corner": 24,
+        "shadow": true,
+        "shape": "circle",
+        "when": "lockArt=circle"
+      },
+      {
+        "type": "image",
+        "image": "images/bloom.png",
+        "fit": "fit",
+        "width": 104,
+        "height": 104,
+        "corner": 0,
+        "when": "lockArt=flower"
+      },
+      {
+        "type": "space",
+        "size": 22,
+        "grow": false
+      },
+      {
+        "type": "title",
+        "size": 24,
+        "weight": "bold",
+        "color": "#FFF9F4",
+        "align": "center",
+        "lines": 1,
+        "lineHeight": 1.24,
+        "when": "lockWords!=none"
+      },
+      {
+        "type": "space",
+        "size": 4,
+        "grow": false
+      },
+      {
+        "type": "artist",
+        "size": 15,
+        "weight": "normal",
+        "color": "#DACBCD",
+        "align": "center",
+        "lines": 1,
+        "lineHeight": 1.24,
+        "when": "lockWords=both"
+      },
+      {
+        "type": "space",
+        "size": 0,
+        "grow": true
+      }
+    ],
+    "controls": {
+      "padding": 25,
+      "blocks": [
+        {
+          "type": "progress",
+          "style": "thin",
+          "color": "$accent|#FFD2B2",
+          "track": "#38FFFFFF",
+          "times": false,
+          "seek": true,
+          "when": "lockSeek"
+        },
+        {
+          "type": "space",
+          "size": 14,
+          "grow": false
+        },
+        {
+          "type": "row",
+          "gap": 0,
+          "blocks": [
+            {
+              "type": "button",
+              "action": "like",
+              "image": "images/star.png",
+              "size": 44,
+              "color": "$accent|#FFD2B2",
+              "fill": "#00000000",
+              "tint": "$accent|#FFD2B2",
+              "imageOn": "images/star-on.png",
+              "when": "lockExtras"
+            },
+            {
+              "type": "space",
+              "size": 0,
+              "grow": true
+            },
+            {
+              "type": "button",
+              "action": "previous",
+              "image": "images/previous.png",
+              "size": 51,
+              "color": "#FFF9F4",
+              "fill": "#00000000",
+              "tint": "#FFF9F4"
+            },
+            {
+              "type": "space",
+              "size": 0,
+              "grow": true
+            },
+            {
+              "type": "button",
+              "action": "playPause",
+              "image": "images/play.png",
+              "size": 68,
+              "color": "#241519",
+              "fill": "$accent|#FFD2B2",
+              "tint": "#241519",
+              "when": "keyCap=sun",
+              "imageOn": "images/pause.png"
+            },
+            {
+              "type": "button",
+              "action": "playPause",
+              "image": "images/play.png",
+              "size": 68,
+              "color": "#17151C",
+              "fill": "#FFF9F6",
+              "tint": "#17151C",
+              "when": "keyCap=snow",
+              "imageOn": "images/pause.png"
+            },
+            {
+              "type": "button",
+              "action": "playPause",
+              "image": "images/play.png",
+              "size": 68,
+              "color": "#FFF9F4",
+              "fill": "#19FFFFFF",
+              "tint": "#FFF9F4",
+              "when": "keyCap=plain",
+              "imageOn": "images/pause.png"
+            },
+            {
+              "type": "space",
+              "size": 0,
+              "grow": true
+            },
+            {
+              "type": "button",
+              "action": "next",
+              "image": "images/next.png",
+              "size": 51,
+              "color": "#FFF9F4",
+              "fill": "#00000000",
+              "tint": "#FFF9F4"
+            },
+            {
+              "type": "space",
+              "size": 0,
+              "grow": true
+            },
+            {
+              "type": "button",
+              "action": "output",
+              "image": "images/output.png",
+              "size": 44,
+              "color": "#FFF9F4",
+              "fill": "#00000000",
+              "tint": "#FFF9F4",
+              "when": "lockExtras"
+            }
+          ]
+        },
+        {
+          "type": "space",
+          "size": 20,
+          "grow": false
+        }
+      ]
+    },
+    "customise": {
+      "title": "Khi khóa màn hình",
+      "settings": [
+        "lockArt",
+        "lockWords",
+        "lockTools",
+        "lockExtras",
+        "lockSeek"
+      ]
+    }
+  }
+}

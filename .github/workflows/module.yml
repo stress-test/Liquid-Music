@@ -1,4 +1,4 @@
-name: Cadenza Drip
+name: Liquid Music
 on:
   push:
     branches: [main]
@@ -19,9 +19,20 @@ jobs:
       - name: Kiểm thử công cụ đóng gói
         run: python3 -m unittest discover -s tools -v
       - name: Đóng gói từ mã nguồn
-        run: python3 tools/module.py build
+        run: |
+          python3 tools/module.py build
+          python3 tools/module.py build --module luma
       - name: Kiểm tra SHA-256 của các bản phát hành
         run: sha256sum -c SHA256SUMS
       - name: Đối chiếu mã nguồn với gói phát hành
-        if: github.event_name == 'workflow_dispatch'
-        run: python3 tools/module.py verify
+        if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
+        run: |
+          python3 tools/module.py verify
+          python3 tools/module.py verify --module luma
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Đọc ảnh và biên dịch shader của Luma bằng Skia
+        run: |
+          python -m pip install --only-binary=:all: skia-python==138.0
+          python tools/check_luma_art.py

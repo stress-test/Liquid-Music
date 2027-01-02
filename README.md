@@ -1,53 +1,49 @@
+<h1 align="center"><img src="luma/images/bloom.png" width="32" alt="Hoa Luma"> Luma</h1>
 <p align="center">
-  <img src="docs/assets/cadenza.webp" alt="Liquid Music · Cadenza Drip cho Mochy Music, thiết kế bởi NhatNe" width="100%">
+  Giao diện nghe nhạc cho Mochy Music · NhatNe<br>
+  <a href="https://github.com/stress-test/Liquid-Music/raw/refs/heads/main/Luma-1.0.0-NhatNe.mochyymodule.zip"><strong>Tải Luma 1.0.0 ↓</strong></a> · 441 KiB · <a href="#cài-đặt">Cài đặt</a> · <a href="docs/cadenza.md">Cadenza Drip</a>
 </p>
 
 <p align="center">
-  <strong>Cadenza Drip</strong> là giao diện cho Mochy Music với đĩa bạc hé ra từ bìa album.<br>
-  Đổi nền, chọn kiểu bìa và đặt nút phát về phía tay thuận ngay trong Cadenza Studio.
-</p>
-
-<p align="center">
-  <a href="https://github.com/stress-test/Liquid-Music/raw/refs/heads/main/Cadenza-Drip-3.0.0-NhatNe.mochyymodule.zip"><img src="docs/assets/download.png" alt="Tải Cadenza Drip 3.0.0 cho Mochy" width="229"></a><br>
-  <sub><strong>3.0.0</strong> · 748 KiB · Mochy Music 10.6.7 · Android 13+ cho đầy đủ hiệu ứng</sub>
-</p>
-
-<p align="center">
-  <a href="#cài-đặt">Cài đặt</a> · <a href="docs/guide.md">Hướng dẫn có hình</a> · <a href="CHANGELOG.md">Các phiên bản</a> · <a href="CONTRIBUTING.md">Phát triển</a>
+  <img src="docs/assets/luma.webp" alt="Luma trên trang chủ, trình phát với bìa album lớn và trang Radio" width="100%"><br>
+  <sub>Minh họa bố cục với dữ liệu mẫu. Bìa và màu nền thay đổi theo bản nhạc đang phát.</sub>
 </p>
 
 ## Cài đặt
 
-Bạn cần cài [Mochy Music cho Android](https://github.com/The-Mochy-Projects/Mochy-Music/releases/latest) trước. Cadenza Drip là tệp giao diện mở **bên trong Mochy**.
+Luma chạy trong [Mochy Music](https://github.com/The-Mochy-Projects/Mochy-Music/releases/latest). Hướng dẫn dùng tên nút của Mochy 10.6.7. Android 13 trở lên hỗ trợ đầy đủ hiệu ứng kính.
 
-1. [Tải ZIP Cadenza Drip 3.0.0](https://github.com/stress-test/Liquid-Music/raw/refs/heads/main/Cadenza-Drip-3.0.0-NhatNe.mochyymodule.zip) và **giữ nguyên tệp**, không giải nén.
-2. Mở Mochy, vào **Thư viện → ảnh đại diện góc trên bên phải → Cài đặt → Mô-đun**.
-3. Cuộn xuống cuối trang, nhấn **+ Thêm module**. Chọn ô **Thêm module từ tệp zip** bên trái.
-4. Vào **Tải xuống**, chọn `Cadenza-Drip-3.0.0-NhatNe.mochyymodule.zip` rồi nhấn **Thêm Cadenza Drip**.
-5. Trên trang Cadenza Drip, gạt công tắc **Bật**. Khi cài lần đầu, Mochy để công tắc này ở trạng thái tắt.
+1. [Tải Luma-1.0.0-NhatNe.mochyymodule.zip](https://github.com/stress-test/Liquid-Music/raw/refs/heads/main/Luma-1.0.0-NhatNe.mochyymodule.zip) và **giữ nguyên ZIP**.
+2. Mở **Cài đặt → Mô-đun** trong Mochy. Nếu đang dùng Cadenza, chạm bánh răng trên trang **Nghe**. Nếu dùng giao diện gốc, vào **Thư viện** và chạm ảnh đại diện góc trên bên phải.
+3. Nếu có **Cadenza Drip** hoặc **PearMochy** đang bật, mở **Giao diện**, tắt mô-đun đó rồi trở lại trang quản lý. Bạn có thể giữ cả hai gói trong máy.
+4. Cuộn xuống cuối trang, chọn **+ Thêm module → Thêm module từ tệp zip**. Chọn tệp Luma trong **Tải xuống**.
+5. Nhấn **Thêm Luma**, rồi gạt **Bật** trên trang Luma. Phát một bài và kéo thanh mini lên. Biểu tượng hoa phía trên bìa mở trang **Giao diện Luma**.
 
-**Kiểm tra** bằng cách quay lại màn hình nghe nhạc. Với bố cục mặc định, bạn sẽ thấy **Studio** ở giữa thanh dưới. Mở một bài và kéo thanh mini lên để xem đĩa bạc bên phải bìa album.
+<details>
+<summary>Mochy dùng tiếng Anh hoặc vẫn hiện trình phát cũ</summary>
 
-[Hình minh họa và tên nút tiếng Anh](docs/guide.md#cài-đặt-và-nâng-cấp) · [Đã bật nhưng giao diện chưa đổi](docs/guide.md#đã-bật-nhưng-giao-diện-chưa-đổi)
+- **Tiếng Anh** — Vào **Settings → Module Manager → + Add modules → Add zip module**, chọn ZIP rồi nhấn **Add Luma → Enable**.
+- **Giao diện cũ vẫn hiện** — Mở **Cài đặt → Mô-đun → Giao diện → Luma**. Nếu có nút **Đưa giao diện này lên trên cùng**, hãy chạm nút đó. Sau đó mở **Cài đặt → Giao diện Luma** và chạm **Luma** dưới hình xem trước.
+- **Quay lại Cadenza** — Tắt Luma trong **Giao diện** và bật lại Cadenza Drip. Hai mô-đun có mã riêng.
 
-<p align="center">
-  <img src="docs/assets/preview.webp" alt="Trang Nghe, trình phát với đĩa bạc bên phải bìa album và màn hình Cadenza Studio" width="100%">
-  <br>
-  <sub>Minh họa ba màn hình từ tài nguyên của mô-đun, dùng tên bài hát và nghệ sĩ mẫu.</sub>
-</p>
+</details>
 
-## Cadenza Studio
+## Chỉnh theo ý bạn
 
-Chạm **Studio** hoặc chữ **C** trên trình phát.
+Chạm **bông hoa** ở đầu trình phát để mở toàn bộ 80 tùy chọn, hoặc **hai thanh trượt** ở hàng dưới để chỉnh nhanh.
 
-- Muốn đĩa xoay như bản 2.x, chọn **Bìa và nút phát → Kiểu bìa → CD quay**.
-- Muốn chuyển nút phát sang tay phải, chọn **Bìa và nút phát → Nút phát → Bên phải**.
-- Muốn chỉnh độ khúc xạ, chọn **Liquid Glass → Chất kính → Tự chỉnh** để hiện nhóm **Thấu kính**.
+| Bạn muốn | Mở trong Giao diện Luma |
+| --- | --- |
+| Đổi giữa nền theo màu bìa, nền mờ và nền đen | **Nền trình phát → Luma, Sương hoặc Đêm** |
+| Đổi bìa tròn, vuông, bo mềm hoặc động | **Bìa và nút phát → Kiểu bìa** |
+| Đổi ảnh đầu trang hoặc ẩn ảnh | **Chỉnh nhanh → Ảnh đầu trang** |
+| Giảm hiệu ứng kính | **Liquid Glass → Chất kính → Nhẹ** |
+| Đổi nút chỉnh âm thành hẹn giờ ngủ | **Bìa và nút phát → Phím tắt → Hẹn giờ ngủ** |
 
-[Chỉnh giao diện khi nghe](docs/guide.md#chỉnh-ngay-khi-nghe) · [Tra 82 tùy chọn và giá trị mặc định](docs/settings.md) · [Tải bản cũ](CHANGELOG.md)
+Chạm **Golden Hour** để tìm nhạc acoustic hoặc **Night Drive** để tìm synthwave. Muốn nghe nhạc dựa trên bài hiện tại, chọn biểu tượng **Radio** ở giữa thanh điều hướng rồi nhấn **Tạo radio từ bài đang phát**.
 
-## Mã nguồn và hỗ trợ
+## Dự án
 
-[Thư mục mô-đun](module/) chứa cấu hình, hình ảnh, phông chữ và shader của bản 3.0.0. Xem [cách đóng gói và kiểm tra](CONTRIBUTING.md), [mã SHA-256](SHA256SUMS) hoặc [báo lỗi](https://github.com/stress-test/Liquid-Music/issues/new?template=bug.yml).
+[Mã nguồn Luma](luma/) · [Đóng gói và kiểm thử](CONTRIBUTING.md) · [Mọi phiên bản](CHANGELOG.md) · [SHA-256](SHA256SUMS) · [Báo lỗi](https://github.com/stress-test/Liquid-Music/issues/new?template=bug.yml)
 
-Thiết kế của **NhatNe**, kế thừa kỹ thuật kính từ Cadenza 1.x và Mochy. Cadenza ban đầu phát triển từ PearMochy. Phông Manrope đi kèm [giấy phép SIL Open Font License 1.1](module/fonts/OFL.txt).
+Luma kế thừa kỹ thuật kính và một số trang thư viện từ Cadenza Drip và Mochy. Phông [Manrope](luma/fonts/OFL.txt) và biểu tượng [Lucide](luma/images/LICENSE.txt) đi kèm giấy phép trong gói cài.

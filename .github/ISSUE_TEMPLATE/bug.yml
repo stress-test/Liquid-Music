@@ -1,4 +1,4 @@
-name: Báo lỗi Cadenza Drip
+name: Báo lỗi Liquid Music
 description: Gửi thông tin để nhóm có thể tái hiện lỗi trên Mochy Music.
 title: "[Lỗi] "
 body:
@@ -12,8 +12,8 @@ body:
   - type: input
     id: versions
     attributes:
-      label: Phiên bản Mochy Music và Cadenza Drip
-      placeholder: Mochy 10.6.7, Cadenza Drip 3.0.0
+      label: Phiên bản Mochy Music và tên, phiên bản mô-đun
+      placeholder: Mochy 10.6.7, Luma 1.0.0
     validations:
       required: true
   - type: textarea

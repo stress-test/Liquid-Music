@@ -1,0 +1,14 @@
+// A warm moving edge follows the syllables in the active line.
+uniform float2 size;
+uniform float lineOffset;
+uniform float lineProgress;
+half4 main(float2 p) {
+    float x = p.x / max(1.0,size.x);
+    float delta = x - (1.12*clamp(lineProgress,0.0,1.0)-0.06);
+    float sung = 1.0 - smoothstep(-0.044,0.044,delta);
+    float glow = 1.0/(1.0 + 165.0*delta*delta);
+    float3 paper = float3(1.0,0.962,0.90);
+    float3 color = mix(float3(0.71,0.66,0.70),paper,sung);
+    color = mix(color,float3(1.0,0.735,0.55),0.94*glow);
+    return half4(mix(color,paper,smoothstep(0.12,1.0,abs(lineOffset))),1.0);
+}

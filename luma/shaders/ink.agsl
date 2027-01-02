@@ -1,0 +1,9 @@
+// A feathered edge for Live Lyrics only. Only pixels already drawn by
+// the lyrics renderer are visible. Keep the centre of the line intact.
+uniform shader content;
+uniform float2 size;
+half4 main(float2 p) {
+    float y=p.y/max(size.y,1.0);
+    float m=smoothstep(0.0,0.085,y)*(1.0-smoothstep(0.79,1.0,y));
+    return content.eval(p)*half(m);
+}

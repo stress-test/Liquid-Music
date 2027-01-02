@@ -1,6 +1,17 @@
-[← Cadenza Drip](README.md)　/　Lịch sử phát hành
+[← Liquid Music](README.md)　/　Lịch sử phát hành
 
 # Các phiên bản
+
+## Luma
+
+[**Tải Luma 1.0.0**](https://github.com/stress-test/Liquid-Music/raw/refs/heads/main/Luma-1.0.0-NhatNe.mochyymodule.zip) · [Cách cài](README.md#cài-đặt)
+
+- Trình phát đặt bìa nhạc phía trên, nút phát ở giữa. Bố cục ngang chia bìa và điều khiển thành hai cột.
+- Trang chủ và Radio có hai ảnh tuyển tập mở tìm kiếm theo chủ đề. Có thể đổi hoặc ẩn ảnh ở trang chủ.
+- Ba nền trình phát, bốn kiểu bìa, sáu màu nhấn, lời bài hát chuyển màu và thanh kính thu gọn.
+- Mã riêng `nhatne_luma` giữ các tùy chỉnh của Cadenza tách biệt.
+
+## Cadenza Drip
 
 Chọn số phiên bản để tải trực tiếp gói cài cho Mochy. Các bản **Drip 2.x và 3.0.0** thay thế nhau khi cài. **Cadenza 1.1.0** dùng mã mô-đun riêng.
 
