@@ -20,7 +20,19 @@ Chọn số phiên bản để tải trực tiếp gói cài cho Mochy. Các b�
 - **Cadenza Studio** có ba nền, sáu kiểu bìa và tám nhóm thiết lập. Chọn **Studio** giữa thanh điều hướng để bắt đầu.
 - **Chỉnh nhanh** mở 12 thiết lập khi đang nghe. Chế độ **Sửa** cho phép chỉnh riêng năm vùng trên trình phát.
 
-[Xem cách chuyển từ Drip 2.x](docs/guide.md#cài-đặt-và-nâng-cấp) · [Kiểm thử và giới hạn](docs/guide.md#kiểm-thử-và-giới-hạn)
+[Xem cách chuyển từ Drip 2.x](docs/guide.md#cài-đặt-và-nâng-cấp)
+
+<details>
+<summary>Phạm vi kiểm thử bản 3.0.0</summary>
+
+Theo [ghi chú phát hành 3.0.0](https://github.com/stress-test/Liquid-Music/blob/c61f269fe0edb9601beef83cb2c90f68d6b90634/README.md), nhóm phát triển đã thực hiện các phép thử sau.
+
+- Đã kiểm tra ZIP bằng mã đọc, giải nén và phân tích giao diện của Mochy 10.6.7 trong môi trường thử Android 15 với Robolectric. Đã thử cài mới và nâng từ 2.0.0, 2.1.2, 2.1.3, giải mã 40 ảnh và biên dịch 5 shader.
+- Đã kiểm tra 7.776 tổ hợp hiển thị trình phát, 192 tổ hợp màn hình khóa và 120 cấu hình thanh điều hướng ở cấp mô hình. Thử chữ Việt dài trên thanh mini với cỡ chữ hệ thống từ 85% tới 200%, các hàng nút dọc và ngang, chuyển tab, danh sách rỗng và phép tính đổi hướng giữa chừng.
+- Đã dựng thử bằng Skia với bìa có ảnh, thiếu ảnh, đĩa hai bên và nền thay đổi phía sau kính. Khúc xạ phụ thuộc lớp nền Mochy cung cấp. Nền trình phát phủ dần lên kính trong khoảng 18% đầu của quãng kéo. Hiệu ứng bìa và kính đầy đủ cần Android 13 trở lên.
+- Các phép thử trên dùng thành phần của ứng dụng và dữ liệu mô phỏng. Chưa kiểm tra trọn quy trình chạm trong ứng dụng trên điện thoại thật hoặc đo khả năng duy trì 120 Hz.
+
+</details>
 
 ## Chi tiết bản 2.1.3
 

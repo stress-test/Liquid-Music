@@ -9,12 +9,26 @@
 
 <p align="center">
   <a href="https://github.com/stress-test/Liquid-Music/raw/refs/heads/main/Cadenza-Drip-3.0.0-NhatNe.mochyymodule.zip"><img src="docs/assets/download.png" alt="Tải Cadenza Drip 3.0.0 cho Mochy" width="229"></a><br>
-  <sub><strong>3.0.0</strong> · 748 KiB · Mochy Music 10.6.7 · Android 13+</sub>
+  <sub><strong>3.0.0</strong> · 748 KiB · Mochy Music 10.6.7 · Android 13+ cho đầy đủ hiệu ứng</sub>
 </p>
 
 <p align="center">
-  <a href="#cài-đặt">Cài đặt</a> · <a href="docs/guide.md">Tùy chỉnh</a> · <a href="CHANGELOG.md">Các phiên bản</a> · <a href="CONTRIBUTING.md">Phát triển</a>
+  <a href="#cài-đặt">Cài đặt</a> · <a href="docs/guide.md">Hướng dẫn có hình</a> · <a href="CHANGELOG.md">Các phiên bản</a> · <a href="CONTRIBUTING.md">Phát triển</a>
 </p>
+
+## Cài đặt
+
+Bạn cần cài [Mochy Music cho Android](https://github.com/The-Mochy-Projects/Mochy-Music/releases/latest) trước. Cadenza Drip là tệp giao diện mở **bên trong Mochy**.
+
+1. [Tải ZIP Cadenza Drip 3.0.0](https://github.com/stress-test/Liquid-Music/raw/refs/heads/main/Cadenza-Drip-3.0.0-NhatNe.mochyymodule.zip) và **giữ nguyên tệp**, không giải nén.
+2. Mở Mochy, vào **Thư viện → ảnh đại diện góc trên bên phải → Cài đặt → Mô-đun**.
+3. Cuộn xuống cuối trang, nhấn **+ Thêm module**. Chọn ô **Thêm module từ tệp zip** bên trái.
+4. Vào **Tải xuống**, chọn `Cadenza-Drip-3.0.0-NhatNe.mochyymodule.zip` rồi nhấn **Thêm Cadenza Drip**.
+5. Trên trang Cadenza Drip, gạt công tắc **Bật**. Khi cài lần đầu, Mochy để công tắc này ở trạng thái tắt.
+
+**Kiểm tra** bằng cách quay lại màn hình nghe nhạc. Với bố cục mặc định, bạn sẽ thấy **Studio** ở giữa thanh dưới. Mở một bài và kéo thanh mini lên để xem đĩa bạc bên phải bìa album.
+
+[Hình minh họa và tên nút tiếng Anh](docs/guide.md#cài-đặt-và-nâng-cấp) · [Đã bật nhưng giao diện chưa đổi](docs/guide.md#đã-bật-nhưng-giao-diện-chưa-đổi)
 
 <p align="center">
   <img src="docs/assets/preview.webp" alt="Trang Nghe, trình phát với đĩa bạc bên phải bìa album và màn hình Cadenza Studio" width="100%">
@@ -22,23 +36,15 @@
   <sub>Minh họa ba màn hình từ tài nguyên của mô-đun, dùng tên bài hát và nghệ sĩ mẫu.</sub>
 </p>
 
-## Cài đặt
-
-1. [Tải mô-đun 3.0.0](https://github.com/stress-test/Liquid-Music/raw/refs/heads/main/Cadenza-Drip-3.0.0-NhatNe.mochyymodule.zip) và giữ nguyên tệp ZIP. Mục **Code → Download ZIP** trên GitHub tải toàn bộ kho mã nguồn.
-2. Mở [Mochy Music](https://github.com/The-Mochy-Projects/Mochy-Music) → **Cài đặt → Mô-đun → Thêm module → Thêm từ tệp**. Chọn tệp vừa tải.
-3. Tắt **PearMochy** hoặc **Cadenza 1.x** nếu đang dùng, rồi chọn **Cadenza Drip → Bật**.
-
-Nếu trình phát cũ vẫn hiện, vào **Cài đặt → Cadenza Studio** và chọn **Cadenza** bên dưới hình xem trước. Bạn có thể nâng cấp trực tiếp từ Drip 2.x.
-
 ## Cadenza Studio
 
-Chạm **Studio** trên thanh điều hướng hoặc chữ **C** trên trình phát để mở **82 tùy chỉnh**.
+Chạm **Studio** hoặc chữ **C** trên trình phát.
 
-- **Bìa và nút phát** · Chọn phía đĩa lộ ra, đổi sang CD quay hoặc bìa vuông. Đặt nút phát bên trái hoặc bên phải.
-- **Liquid Glass** · Chọn **Nhẹ**, **Pha lê**, **Kính mờ** hoặc **Tự chỉnh** để thay đổi độ khúc xạ và độ uốn khi kéo.
-- **Chỉnh nhanh** · Chạm biểu tượng hai thanh trượt ở góc trên bên phải trình phát để đổi 12 thiết lập ngay khi nghe nhạc.
+- Muốn đĩa xoay như bản 2.x, chọn **Bìa và nút phát → Kiểu bìa → CD quay**.
+- Muốn chuyển nút phát sang tay phải, chọn **Bìa và nút phát → Nút phát → Bên phải**.
+- Muốn chỉnh độ khúc xạ, chọn **Liquid Glass → Chất kính → Tự chỉnh** để hiện nhóm **Thấu kính**.
 
-[Xem đủ tám nhóm tùy chỉnh](docs/guide.md) · [Tải các phiên bản trước](CHANGELOG.md)
+[Chỉnh giao diện khi nghe](docs/guide.md#chỉnh-ngay-khi-nghe) · [Tra 82 tùy chọn và giá trị mặc định](docs/settings.md) · [Tải bản cũ](CHANGELOG.md)
 
 ## Mã nguồn và hỗ trợ
 
