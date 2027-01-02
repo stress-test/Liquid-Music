@@ -1,0 +1,16 @@
+// Silver ink. Only the current line carries the specular sweep.
+uniform float2 size;
+uniform float lineOffset;
+uniform float lineProgress;
+half4 main(float2 p) {
+    float2 uv=p/max(size,float2(1.0));
+    float edge=clamp(lineProgress,0.0,1.0)*1.22-0.11;
+    float x=uv.x-edge;
+    float passed=1.0-smoothstep(-0.036,0.036,x);
+    float ridge=1.0/(1.0+190.0*(x+0.044-0.1*uv.y)*(x+0.044-0.1*uv.y));
+    float light=smoothstep(0.425,0.50,uv.y)*(1.0-smoothstep(0.51,0.87,uv.y));
+    float3 glint=mix(float3(0.66,0.73,0.85),float3(1.0),passed)+float3(0.23,0.28,0.34)*ridge;
+    float3 metal=glint-float3(0.16,0.13,0.08)*light;
+    float3 rgb=mix(metal,float3(0.67,0.71,0.81),smoothstep(0.05,0.97,abs(lineOffset)));
+    return half4(clamp(rgb,0.0,1.0),1.0);
+}

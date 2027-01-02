@@ -1,0 +1,27 @@
+name: Cadenza Drip
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  module:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Kiểm thử công cụ đóng gói
+        run: python3 -m unittest discover -s tools -v
+      - name: Đóng gói từ mã nguồn
+        run: python3 tools/module.py build
+      - name: Kiểm tra SHA-256 của các bản phát hành
+        run: sha256sum -c SHA256SUMS
+      - name: Đối chiếu mã nguồn với gói phát hành
+        if: github.event_name == 'workflow_dispatch'
+        run: python3 tools/module.py verify

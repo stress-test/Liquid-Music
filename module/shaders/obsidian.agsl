@@ -1,0 +1,27 @@
+// Soft studio light, keyed to the current cover. No time, beat or frame uniforms.
+uniform float2 size;
+layout(color) uniform half4 cover;
+layout(color) uniform half4 played;
+layout(color) uniform half4 remaining;
+float3 tone(float3 c) {
+    float y=dot(c,float3(0.213,0.715,0.072));
+    float peak=max(c.r,max(c.g,c.b));
+    return (0.22*y+0.78*c)/max(peak,0.34);
+}
+float light(float2 d) {
+    return 1.0/(1.0+dot(d,d));
+}
+half4 main(float2 p) {
+    float2 uv=p/max(size,float2(1.0));
+    float3 tint=tone(float3(cover.rgb));
+    float3 b=tone(float3(played.rgb));
+    float3 c=tone(float3(remaining.rgb));
+    float l=light((uv-float2(0.22,0.29))*float2(2.04,3.7));
+    float r=light((uv-float2(0.95,0.45))*float2(3.0,3.6));
+    float fade=1.0-smoothstep(0.34,1.04,uv.y);
+    float3 base=float3(0.02,0.022,0.032);
+    float3 art=0.135*tint+0.14*l*b+0.105*r*c+float3(0.03,0.033,0.043);
+    float lum=dot(art,float3(0.213,0.715,0.072));
+    float3 col=base+(art/(1.0+lum*1.12))*(0.18+0.82*fade);
+    return half4(col,1.0);
+}

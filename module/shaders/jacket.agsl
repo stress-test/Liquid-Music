@@ -1,0 +1,87 @@
+// Cadenza Studio / NhatNe. Optical disc and matte gatefold.
+// ContentScale.Fit centres the live sleeve in the native cover layer.
+// The single texture lookup follows the host carousel. No second animation clock.
+uniform shader content;
+uniform float2 size;
+uniform float flip;
+
+float bell(float x) { return 1.0/(1.0+x*x); }
+float boxdist(float2 p, float2 halfSize, float radius) {
+    float2 d=abs(p)-halfSize+radius;
+    return length(max(d,float2(0.0)))+min(0.0,max(d.x,d.y))-radius;
+}
+float reflectBand(float f) {
+    float a=f*f;
+    return a*a*(0.28+0.72*a*a);
+}
+half4 main(float2 p) {
+    float side=max(min(size.x/1.50,size.y),1.0);
+    float2 v=(p-size*0.5)/side;
+    float aa=0.78/side;
+    float sense=flip>0.5 ? -1.0:1.0;
+    float2 u=float2(v.x*sense,v.y);
+    float2 sleeve=u+float2(0.250,0.0);
+    float dist=boxdist(sleeve,float2(0.492),0.021);
+    float cover=1.0-smoothstep(-aa,aa,dist);
+    float2 d=u-float2(0.268,0.);
+    float r=length(d);
+    float edge=1.0-smoothstep(0.470-aa,0.470+aa,r);
+    if (edge+cover<0.0001) return half4(0.0);
+    float3 silver=float3(0.0);
+    if (edge>0.0 && cover<1.0) {
+        float2 n=d/max(0.00001,r);
+        float2 ray=float2(n.x*sense,n.y);
+        float beam=dot(ray,float2(0.656,-0.7547));
+        float bounce=dot(ray,float2(0.7547,0.656));
+        float light=reflectBand(beam);
+        float broad=reflectBand(bounce);
+        float facing=dot(ray,float2(0.9,-0.436));
+        float white=bell(6.2*dot(ray,float2(0.776,0.631)));
+        float body=0.295+0.44*light+0.35*broad+0.145*facing+0.26*white;
+        float a=dot(ray,float2(0.937,0.349))*8.3+2.6*r;
+        float3 spectrum=cos(float3(0.0,2.094,4.188)+a);
+        float grooves=0.009*cos(r*min(890.,side*2.1))+0.006*cos(r*min(407.,side*1.21));
+        float field=smoothstep(0.126,0.147,r)*(1.0-smoothstep(.444,.451,r));
+        silver=float3(0.957,0.972,1.0)*(body+grooves);
+        silver+=(.017+.061*light+.039*broad)*field*spectrum;
+        silver+=float3(.98)*bell((r-.452)*min(1400.,side*1.2))*.39;
+        silver*=1.-.33*bell((r-.459)*min(1300.,side));
+        silver+=.16*bell((r-.467)*min(1700.,side*1.35));
+        float ring=bell((r-.132)*min(1460.,side));
+        silver*=.87+.13*field;
+        silver+=.36*ring;
+        if(r<.130) {
+            float glass=.12+.57*white+.28*broad+.14*beam;
+            float band=bell((r-.117)*min(800.,side))+.9*bell((r-.074)*min(1000.,side));
+            silver=float3(.87,.92,1.)*(glass+.38*band);
+            silver=mix(float3(.016,.018,.021),silver,smoothstep(.055-aa,.055+aa,r));
+        }
+        // Contact occlusion under the lip, falling away from the sleeve.
+        silver*=.55+.45*smoothstep(.0,.13,dist);
+    }
+    float3 jacket=float3(0.0);
+    if (cover>0.0) {
+        float2 tex=float2(sleeve.x*sense,sleeve.y)/.984;
+        float2 at=size*.5+clamp(tex*side,float2(-.5*side+1.),float2(.5*side-1.));
+        float4 dye=float4(content.eval(at));
+        // An unloaded image is the host's translucent placeholder.
+        float2 q=float2(sleeve.x*sense,sleeve.y);
+        float rad=length(q);
+        float line=abs(rad-.161);
+        float mark=(1.-smoothstep(.017,.018+aa,line))*smoothstep(-.098,-.074,-q.x+abs(q.y)*.75);
+        float3 fallback=float3(.060,.069,.081)+.05*bell(3.*(q.x+q.y+.45));
+        fallback+=float3(.56,.61,.67)*mark*(.58+.35*bell((q.y-.08)*23.));
+        jacket=mix(fallback,dye.rgb/max(.001,dye.a),smoothstep(.2,.96,dye.a));
+        float fold=bell((sleeve.x+.466)*190.);
+        float seam=bell((sleeve.x+.458)*320.);
+        float top=bell((sleeve.y+.489)*min(740.,side));
+        float spine=bell((sleeve.x+.485)*min(780.,side));
+        jacket*=1.-.20*fold-.06*smoothstep(.38,.49,sleeve.y);
+        jacket+=.078*seam+.12*top+.12*spine;
+        jacket+=.041*bell((sleeve.x+.58*sleeve.y+.38)*5.);
+        jacket+=.08*bell(dist*min(990.,side));
+    }
+    float alpha=cover+edge*(1.-cover);
+    float3 c=clamp(jacket,0.,1.)*cover+clamp(silver,0.,1.)*(edge*(1.-cover));
+    return half4(c,alpha);
+}

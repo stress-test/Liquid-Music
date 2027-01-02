@@ -1,0 +1,36 @@
+name: Báo lỗi Cadenza Drip
+description: Gửi thông tin để nhóm có thể tái hiện lỗi trên Mochy Music.
+title: "[Lỗi] "
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Thiết bị và phiên bản Android
+      placeholder: Xiaomi 15 Ultra, Android 15
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Phiên bản Mochy Music và Cadenza Drip
+      placeholder: Mochy 10.6.7, Cadenza Drip 3.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Các bước để gặp lỗi
+      description: Nếu lỗi liên quan đến giao diện, hãy ghi thêm hướng màn hình, cỡ chữ và mức chi tiết kính.
+      placeholder: |
+        1. Mở một bài hát từ Thư viện.
+        2. Kéo thanh mini lên giữa màn hình.
+        3. Xoay ngang điện thoại.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Điều gì xảy ra và bạn mong đợi điều gì?
+      description: Nếu gửi ảnh hoặc video, hãy che thông tin riêng tư trước khi đăng.
+    validations:
+      required: true
