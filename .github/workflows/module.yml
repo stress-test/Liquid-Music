@@ -32,6 +32,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Cài thư viện đồ họa cho Skia
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libegl1 libgl1 libfontconfig1 libx11-6 libxext6
       - name: Đọc ảnh và biên dịch shader của Luma bằng Skia
         run: |
           python -m pip install --only-binary=:all: skia-python==138.0
